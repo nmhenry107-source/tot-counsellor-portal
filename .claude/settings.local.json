@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(export PATH=$PATH:/usr/local/bin:/opt/homebrew/bin:/usr/bin)",
+      "Read(//opt/homebrew/**)",
+      "Read(//opt/**)",
+      "Read(//usr/local/**)",
+      "Read(//Users/NB/.nvm/**)",
+      "Read(//Users/NB/**)",
+      "Read(//usr/**)",
+      "Bash(/usr/local/bin/node --version)",
+      "Bash(source ~/.zshrc)",
+      "Bash(source ~/.bashrc)",
+      "Bash(source ~/.profile)",
+      "Bash(echo \"PATH: $PATH\")",
+      "Bash(mdfind -name node)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(command -v npm)",
+      "Bash(ls /usr/local/bin/npm /opt/homebrew/bin/npm ~/.nvm/versions/node/*/bin/npm ~/.volta/bin/npm)",
+      "Bash(npm --version)",
+      "Bash(export PATH=\"/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin:$PATH\")",
+      "Bash(/usr/local/bin/npm install:*)",
+      "Bash(export PATH=\"/usr/local/bin:$PATH\")",
+      "Bash(npm install:*)",
+      "Bash(find ~/Downloads -name *.png -newer '/Users/NB/Webapp schools/package.json')",
+      "Bash(find ~/Downloads ~/Desktop ~/Documents -name *.png -o -name *.jpg -o -name *.svg)",
+      "mcp__4c8353e4-2ac4-4298-9a2f-7fb9b1f8b322__list_organizations"
+    ]
+  }
+}
