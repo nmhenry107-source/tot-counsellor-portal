@@ -3,7 +3,6 @@ import { useAuth } from '../../contexts/AuthContext'
 import { useCounsellorSchool } from '../../contexts/CounsellorContext'
 
 const COUNSELLOR_NAV = [
-  { label: 'Today',          to: '/teaportal/counsellor/today' },
   { label: 'My caseload',    to: '/teaportal/counsellor/caseload' },
   { label: 'Disclosures',    to: '/teaportal/counsellor/disclosures' },
   { label: 'Assessments',    to: '/teaportal/counsellor/assessments' },

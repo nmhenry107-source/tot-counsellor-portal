@@ -6,6 +6,7 @@ const EXPORT_TYPES = [
   { id: 'wellbeing', label: 'Wellbeing scores', desc: 'Opening and closing scores by child code. Schools can be filtered.' },
   { id: 'school-data', label: 'School data', desc: 'Attendance and behaviour impact data provided by schools at closing.' },
   { id: 'supervision', label: 'Supervision log', desc: 'Counsellor supervision dates, hours and cases discussed.' },
+  { id: 'feedback', label: 'School feedback', desc: 'DSL and teacher feedback responses received via the feedback form link.' },
 ]
 
 const SCHOOLS = ['All schools', 'Greenwood Primary', "St Mary's C of E", 'Riverside Academy']

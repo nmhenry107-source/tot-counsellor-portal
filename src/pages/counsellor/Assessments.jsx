@@ -9,17 +9,17 @@ const MEASURES = [
     name: 'RCADS',
     ageRange: 'Ages 8 to 18',
     description: 'Anxiety and low mood · child and parent versions',
-    note: 'Licence to check before building in',
-    noteType: 'warning',
+    note: 'Always recorded alongside goal-based outcomes',
+    noteType: 'normal',
     eligible: true,
   },
   {
     id: 'sdq',
     name: 'SDQ',
     ageRange: 'Ages 2 to 17',
-    description: 'Strengths and Difficulties (11+), parent and teacher versions',
-    note: 'Permission needed for digital use',
-    noteType: 'warning',
+    description: 'Strengths and Difficulties · parent and teacher versions',
+    note: 'Always recorded alongside goal-based outcomes',
+    noteType: 'normal',
     eligible: true,
   },
   {
@@ -27,8 +27,8 @@ const MEASURES = [
     name: 'Me and My Feelings',
     ageRange: 'Ages 8 and up',
     description: 'Emotional and behavioural difficulties · 16 short questions',
-    note: 'Licence to check before building in',
-    noteType: 'warning',
+    note: 'Always recorded alongside goal-based outcomes',
+    noteType: 'normal',
     eligible: true,
   },
   {
@@ -45,36 +45,36 @@ const MEASURES = [
     name: 'YP-CORE',
     ageRange: 'Ages 11 to 16',
     description: 'General wellbeing and distress · 10 questions',
-    note: 'Not for this age',
-    noteType: 'disabled',
-    eligible: false,
+    note: 'Always recorded alongside goal-based outcomes',
+    noteType: 'normal',
+    eligible: true,
   },
   {
     id: 'core10',
     name: 'CORE-10',
     ageRange: '16 and over',
     description: 'General wellbeing and distress · 10 questions',
-    note: 'Not for this age',
-    noteType: 'disabled',
-    eligible: false,
+    note: 'Always recorded alongside goal-based outcomes',
+    noteType: 'normal',
+    eligible: true,
   },
   {
     id: 'phq9',
     name: 'PHQ-9',
     ageRange: '13 and over',
     description: 'Low mood · 9 questions',
-    note: 'Not for this age',
-    noteType: 'disabled',
-    eligible: false,
+    note: 'Built-in safety check for self-harm question',
+    noteType: 'normal',
+    eligible: true,
   },
   {
     id: 'gad7',
     name: 'GAD-7',
     ageRange: '13 and over',
     description: 'Anxiety · 7 questions',
-    note: 'Not for this age',
-    noteType: 'disabled',
-    eligible: false,
+    note: 'Always recorded alongside goal-based outcomes',
+    noteType: 'normal',
+    eligible: true,
   },
 ]
 
@@ -86,14 +86,14 @@ export default function Assessments() {
     <div>
       {/* Breadcrumb */}
       <div className="breadcrumb">
-        <Link to="/teaportal/counsellor/today">Today</Link>
+        <Link to="/teaportal/counsellor/caseload">My caseload</Link>
         <span>/</span>
         <span style={{ color: '#3a3a3a' }}>Opening assessment</span>
       </div>
 
       <h1 className="page-title">Choose a screening measure · GRN-021</h1>
       <p className="page-subtitle">
-        Age 8 · Year 3 · Only measures that suit this age can be chosen, and the same one is used at closing.
+        Age 8 · Year 3 · Choose the most appropriate measure — the same one is used at both opening and closing.
       </p>
 
       {/* Grid of measures */}
@@ -144,7 +144,7 @@ export default function Assessments() {
       <div className="flex justify-end">
         <button
           className="btn-dark px-8 py-3"
-          onClick={() => navigate(`/teaportal/counsellor/assessments/GRN-021/results`)}
+          onClick={() => navigate(`/teaportal/counsellor/assessments/GRN-021/questions?measure=${selected}`)}
         >
           Start with GRN-021
         </button>

@@ -7,13 +7,13 @@ import Layout from './components/layout/Layout'
 import Login from './pages/auth/Login'
 
 // Counsellor
-import CounsellorDashboard  from './pages/counsellor/Dashboard'
 import Caseload             from './pages/counsellor/Caseload'
 import ChildProfile         from './pages/counsellor/ChildProfile'
 import Session              from './pages/counsellor/Session'
 import DisclosureList       from './pages/counsellor/DisclosureList'
 import Disclosure           from './pages/counsellor/Disclosure'
 import Assessments          from './pages/counsellor/Assessments'
+import AssessmentForm       from './pages/counsellor/AssessmentForm'
 import AssessmentResults    from './pages/counsellor/AssessmentResults'
 import Supervision          from './pages/counsellor/Supervision'
 
@@ -45,7 +45,7 @@ function ProtectedRoute({ children, roles }) {
 
   if (roles && !roles.includes(user.role)) {
     if (user.role === 'admin') return <Navigate to="/teaportal/admin/overview" replace />
-    return <Navigate to="/teaportal/counsellor/today" replace />
+    return <Navigate to="/teaportal/counsellor/caseload" replace />
   }
 
   return children
@@ -62,7 +62,7 @@ function PortalRoot() {
   }
   if (!user) return <Navigate to="/teaportal/login" replace />
   if (user.role === 'admin') return <Navigate to="/teaportal/admin/overview" replace />
-  return <Navigate to="/teaportal/counsellor/today" replace />
+  return <Navigate to="/teaportal/counsellor/caseload" replace />
 }
 
 export default function App() {
@@ -81,16 +81,16 @@ export default function App() {
           <CounsellorProvider>
           <Layout>
             <Routes>
-              <Route path="today"                     element={<CounsellorDashboard />} />
               <Route path="caseload"                  element={<Caseload />} />
               <Route path="caseload/:code"            element={<ChildProfile />} />
               <Route path="session/:code"             element={<Session />} />
               <Route path="disclosures"               element={<DisclosureList />} />
               <Route path="disclosure"                element={<Disclosure />} />
-              <Route path="assessments"               element={<Assessments />} />
-              <Route path="assessments/:code/results" element={<AssessmentResults />} />
+              <Route path="assessments"                        element={<Assessments />} />
+              <Route path="assessments/:code/questions"       element={<AssessmentForm />} />
+              <Route path="assessments/:code/results"         element={<AssessmentResults />} />
               <Route path="supervision"               element={<Supervision />} />
-              <Route path="*"                         element={<Navigate to="/teaportal/counsellor/today" replace />} />
+              <Route path="*"                         element={<Navigate to="/teaportal/counsellor/caseload" replace />} />
             </Routes>
           </Layout>
           </CounsellorProvider>

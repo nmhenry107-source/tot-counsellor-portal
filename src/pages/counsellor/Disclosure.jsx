@@ -16,6 +16,7 @@ export default function Disclosure() {
   const [followUp, setFollowUp]   = useState('waiting')
   const [action, setAction]       = useState('')
   const [nextReview, setNextReview] = useState('')
+  const [disclosureStatus, setDisclosureStatus] = useState('open')
   const [saved, setSaved]         = useState(false)
 
   const handleSave = () => {
@@ -159,6 +160,30 @@ export default function Disclosure() {
               value={nextReview}
               onChange={e => setNextReview(e.target.value)}
             />
+          </div>
+
+          <div>
+            <label className="label">Disclosure status</label>
+            <div className="flex gap-2 mt-1">
+              {[
+                { value: 'open',      label: 'Open' },
+                { value: 'follow-up', label: 'Follow-up' },
+                { value: 'closed',    label: 'Closed' },
+              ].map(opt => (
+                <button
+                  key={opt.value}
+                  type="button"
+                  onClick={() => setDisclosureStatus(opt.value)}
+                  className="flex-1 py-2 rounded-xl text-xs font-medium transition-all"
+                  style={disclosureStatus === opt.value
+                    ? { background: '#2d3d26', color: '#fff' }
+                    : { background: '#f3f4f6', color: '#6a655f' }
+                  }
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
           </div>
 
           <button

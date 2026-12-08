@@ -6,12 +6,13 @@ export default function Login() {
   const { signIn } = useAuth()
   const navigate = useNavigate()
 
-  const [email, setEmail]       = useState('')
-  const [password, setPassword] = useState('')
-  const [error, setError]       = useState('')
-  const [loading, setLoading]   = useState(false)
+  const [email, setEmail]           = useState('')
+  const [password, setPassword]     = useState('')
+  const [error, setError]           = useState('')
+  const [loading, setLoading]       = useState(false)
+  const [showForgot, setShowForgot] = useState(false)
 
-  const handleSubmit = async (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault()
     setError('')
     setLoading(true)
@@ -37,7 +38,7 @@ export default function Login() {
             style={{ width: 140, height: 88, background: 'white', boxShadow: '0 2px 12px rgba(45,61,38,0.08)' }}
           >
             <img
-              src="/tot-logo.png"
+              src={`${import.meta.env.BASE_URL}tot-logo.png`}
               alt="Tea of Therapy"
               style={{ width: 120, height: 72, objectFit: 'contain' }}
               onError={e => {
@@ -59,60 +60,104 @@ export default function Login() {
             Tea of Therapy Portal
           </p>
 
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div>
-              <label className="label">Email address</label>
-              <input
-                type="email"
-                className="input"
-                placeholder="you@school.sch.uk"
-                value={email}
-                onChange={e => setEmail(e.target.value)}
-                required
-                autoFocus
-              />
-            </div>
-            <div>
-              <label className="label">Password</label>
-              <input
-                type="password"
-                className="input"
-                placeholder="••••••••"
-                value={password}
-                onChange={e => setPassword(e.target.value)}
-                required
-              />
-            </div>
+          {!showForgot ? (
+            <>
+              <form onSubmit={handleLogin} className="space-y-4">
+                <div>
+                  <label className="label">Email address</label>
+                  <input
+                    type="email"
+                    className="input"
+                    placeholder="you@school.sch.uk"
+                    value={email}
+                    onChange={e => setEmail(e.target.value)}
+                    required
+                    autoFocus
+                  />
+                </div>
+                <div>
+                  <label className="label">Password</label>
+                  <input
+                    type="password"
+                    className="input"
+                    placeholder="••••••••"
+                    value={password}
+                    onChange={e => setPassword(e.target.value)}
+                    required
+                  />
+                </div>
 
-            {error && (
-              <div
-                className="rounded-xl px-4 py-3 text-sm"
-                style={{ background: '#fef2f2', color: '#991b1b' }}
-              >
-                {error}
+                {error && (
+                  <div className="rounded-xl px-4 py-3 text-sm" style={{ background: '#fef2f2', color: '#991b1b' }}>
+                    {error}
+                  </div>
+                )}
+
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="btn-primary w-full mt-2"
+                  style={{ padding: '12px', fontSize: '15px' }}
+                >
+                  {loading ? 'Signing in…' : 'Sign in'}
+                </button>
+              </form>
+
+              <div className="mt-4 text-center">
+                <button
+                  onClick={() => { setShowForgot(true); setError('') }}
+                  className="text-xs font-medium transition-colors"
+                  style={{ color: '#87aa6a' }}
+                >
+                  Forgot password?
+                </button>
               </div>
-            )}
-
-            <button
-              type="submit"
-              disabled={loading}
-              className="btn-primary w-full mt-2"
-              style={{ padding: '12px', fontSize: '15px' }}
-            >
-              {loading ? 'Signing in…' : 'Sign in'}
-            </button>
-          </form>
+            </>
+          ) : (
+            <div className="space-y-4">
+              <p className="text-sm" style={{ color: '#6a655f' }}>
+                Enter your email address and we'll send you a link to reset your password.
+              </p>
+              <div>
+                <label className="label">Email address</label>
+                <input
+                  type="email"
+                  className="input"
+                  placeholder="you@school.sch.uk"
+                  value={email}
+                  onChange={e => setEmail(e.target.value)}
+                  autoFocus
+                />
+              </div>
+              <button
+                className="btn-primary w-full"
+                style={{ padding: '12px', fontSize: '15px' }}
+                onClick={() => { setShowForgot(false); setError('') }}
+              >
+                Send reset link
+              </button>
+              <div className="text-center">
+                <button
+                  onClick={() => { setShowForgot(false); setError('') }}
+                  className="text-xs"
+                  style={{ color: '#a0998f' }}
+                >
+                  ← Back to sign in
+                </button>
+              </div>
+            </div>
+          )}
 
           <div className="mt-6 pt-4" style={{ borderTop: '1px solid #e8e0d4' }}>
             <p className="text-xs text-center" style={{ color: '#a0998f' }}>
               Trouble signing in? Contact{' '}
-              <span style={{ color: '#87aa6a' }}>support@teaoftherapy.com</span>
+              <span style={{ color: '#87aa6a' }}>hello@teaoftherapy.com</span>
             </p>
           </div>
         </div>
 
         <p className="text-xs text-center mt-6" style={{ color: '#a0998f' }}>
-          © Tea of Therapy LTD · Confidential clinical system
+          © Tea of Therapy CIC · Confidential clinical system
         </p>
       </div>
     </div>
