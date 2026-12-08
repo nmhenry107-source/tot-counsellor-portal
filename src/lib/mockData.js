@@ -4,7 +4,7 @@ export const MOCK_USERS = [
   // ── Real accounts ────────────────────────────────────────────────────────
   { id: 'admin-1',      email: 'hello@teaoftherapy.com',    password: 'TotAdmin2025!',       role: 'admin',      name: 'Nicole Henry' },
   { id: 'school-1',    email: 'nmhenry92@outlook.com',      password: 'TOTSchool2025!',      role: 'school',     name: 'Nicole Henry', school_id: 'school-1', sub_role: 'head' },
-  { id: 'counsellor-1',email: 'nmbrowne@hotmail.co.uk',     password: 'TOTCounsellor2025!',  role: 'counsellor', name: 'Nicole Browne', counsellor_id: 'c-1' },
+  { id: 'counsellor-1',email: 'nmhenry92@outlook.com',      password: 'TOTCounsellor2025!',  role: 'counsellor', name: 'Nicole Browne', counsellor_id: 'c-1' },
   { id: 'counsellor-2',email: 'nh@thenicolehenry.com',      password: 'TOTCounsellor2025!',  role: 'counsellor', name: 'Nicole Henry',  counsellor_id: 'c-2' },
   { id: 'teacher-1',   email: 'nmhenry107@gmail.com',       password: 'TOTTeacher2025!',     role: 'school',     name: 'Nicole Henry', school_id: 'school-1', sub_role: 'teacher' },
   // ── Student account (My Space) — real identity for login/safeguarding, but
