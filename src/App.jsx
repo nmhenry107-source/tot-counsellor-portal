@@ -1,5 +1,6 @@
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { useAuth } from './contexts/AuthContext'
+import { CounsellorProvider } from './contexts/CounsellorContext'
 import Layout from './components/layout/Layout'
 
 // Auth
@@ -77,6 +78,7 @@ export default function App() {
       {/* Counsellor */}
       <Route path="/teaportal/counsellor/*" element={
         <ProtectedRoute roles={['counsellor', 'admin']}>
+          <CounsellorProvider>
           <Layout>
             <Routes>
               <Route path="today"                     element={<CounsellorDashboard />} />
@@ -91,6 +93,7 @@ export default function App() {
               <Route path="*"                         element={<Navigate to="/teaportal/counsellor/today" replace />} />
             </Routes>
           </Layout>
+          </CounsellorProvider>
         </ProtectedRoute>
       } />
 
