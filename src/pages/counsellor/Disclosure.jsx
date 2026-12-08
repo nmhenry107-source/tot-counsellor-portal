@@ -1,0 +1,179 @@
+import { useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+
+const CATEGORIES = ['Neglect', 'Emotional', 'Physical', 'Online', 'Other']
+
+export default function Disclosure() {
+  const navigate = useNavigate()
+
+  const [date, setDate]           = useState(() => new Date().toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }))
+  const [time, setTime]           = useState(() => new Date().toTimeString().slice(0, 5))
+  const [words, setWords]         = useState('')
+  const [category, setCategory]   = useState('Emotional')
+  const [dsl, setDsl]             = useState('')
+  const [timePassed, setTimePassed] = useState('')
+  const [schoolRef, setSchoolRef] = useState('')
+  const [followUp, setFollowUp]   = useState('waiting')
+  const [action, setAction]       = useState('')
+  const [nextReview, setNextReview] = useState('')
+  const [saved, setSaved]         = useState(false)
+
+  const handleSave = () => {
+    setSaved(true)
+    setTimeout(() => navigate('/teaportal/counsellor/today'), 1500)
+  }
+
+  return (
+    <div>
+      {/* Breadcrumb */}
+      <div className="breadcrumb">
+        <Link to="/teaportal/counsellor/today">Today</Link>
+        <span>/</span>
+        <span style={{ color: '#3a3a3a' }}>Disclosure</span>
+      </div>
+
+      <h1 className="page-title mb-2">Record a disclosure · GRN-017</h1>
+
+      {/* Safety banner */}
+      <div className="safety-banner">
+        <strong>First, tell the DSL today</strong> through the school's own safeguarding system.
+        This form records what happened and what was done. It never replaces the school's process.
+      </div>
+
+      {/* Two column form */}
+      <div className="grid grid-cols-2 gap-5">
+        {/* Left: What was said */}
+        <div className="card space-y-4">
+          <h2 className="text-lg font-bold" style={{ fontFamily: "'Playfair Display', Georgia, serif", color: '#2d3d26' }}>
+            What was said
+          </h2>
+
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="label">Date</label>
+              <input className="input" value={date} onChange={e => setDate(e.target.value)} />
+            </div>
+            <div>
+              <label className="label">Time</label>
+              <input className="input" value={time} onChange={e => setTime(e.target.value)} />
+            </div>
+          </div>
+
+          <div>
+            <label className="label">The child's words, as they said them</label>
+            <textarea
+              className="textarea"
+              rows={10}
+              placeholder="[Child's exact words go here]"
+              value={words}
+              onChange={e => setWords(e.target.value)}
+            />
+          </div>
+
+          <div>
+            <label className="label">Category</label>
+            <div className="flex flex-wrap gap-2 mt-1">
+              {CATEGORIES.map(c => (
+                <button
+                  key={c}
+                  className={`theme-pill ${category === c ? 'active' : ''}`}
+                  onClick={() => setCategory(c)}
+                >
+                  {c}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Right: What happened next */}
+        <div className="card space-y-4">
+          <h2 className="text-lg font-bold" style={{ fontFamily: "'Playfair Display', Georgia, serif", color: '#2d3d26' }}>
+            What happened next
+          </h2>
+
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="label">Passed to (DSL)</label>
+              <input
+                className="input"
+                placeholder="Mrs Patel, DSL"
+                value={dsl}
+                onChange={e => setDsl(e.target.value)}
+              />
+            </div>
+            <div>
+              <label className="label">Time passed on</label>
+              <input
+                className="input"
+                placeholder="14:10, same day"
+                value={timePassed}
+                onChange={e => setTimePassed(e.target.value)}
+              />
+            </div>
+          </div>
+
+          <div>
+            <label className="label">School system reference</label>
+            <input
+              className="input"
+              placeholder="Logged on the school's system, ref 4471"
+              value={schoolRef}
+              onChange={e => setSchoolRef(e.target.value)}
+            />
+          </div>
+
+          <div>
+            <label className="label">Follow-up</label>
+            <div className="flex gap-2">
+              <button
+                className={`toggle-pill ${followUp === 'received' ? 'active' : ''}`}
+                onClick={() => setFollowUp('received')}
+              >
+                Feedback received
+              </button>
+              <button
+                className={`toggle-pill ${followUp === 'waiting' ? 'active' : ''}`}
+                onClick={() => setFollowUp('waiting')}
+              >
+                Still waiting
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label className="label">Action the school took</label>
+            <input
+              className="input"
+              placeholder="Parent meeting held; referred to Early Help"
+              value={action}
+              onChange={e => setAction(e.target.value)}
+            />
+          </div>
+
+          <div>
+            <label className="label">Next review</label>
+            <input
+              className="input"
+              placeholder="Thu 21 Jan"
+              value={nextReview}
+              onChange={e => setNextReview(e.target.value)}
+            />
+          </div>
+
+          <button
+            className="btn-primary w-full py-3 mt-2"
+            onClick={handleSave}
+          >
+            {saved ? '✓ Saved — returning to today…' : 'Send to DSL and save'}
+          </button>
+
+          <p className="text-xs" style={{ color: '#a0998f' }}>
+            The DSL gets a secure link to a formatted record, ready to add to the school's system.
+            Speaking to the DSL in person still comes first.
+          </p>
+        </div>
+      </div>
+    </div>
+  )
+}

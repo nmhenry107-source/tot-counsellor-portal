@@ -8,17 +8,20 @@ export default {
     extend: {
       colors: {
         tot: {
-          // Sage greens (from sofa/brand)
-          green:   '#9fbd84',   // primary sage
-          mid:     '#87aa6a',   // mid sage
+          // Forest greens — primary brand (matches teaoftherapy.com)
+          forest:  '#2d3d26',   // darkest green (hero/footer)
+          dark:    '#3a5c2e',   // primary button green
+          // Sage greens — accent
+          green:   '#9fbd84',   // sage (mid)
+          mid:     '#87aa6a',   // sage-dark
           light:   '#c6d9b5',   // pale sage
           sage:    '#c6d9b5',   // alias
           mist:    '#eef4e8',   // very pale sage bg
           // Warm cream page background
           cream:   '#fff7ed',
-          // Orange accent (tea mug / brand highlight)
-          orange:  '#f28c52',
-          peach:   '#f6a87a',
+          // Coral — kept for backward compat on referral/parents contexts
+          orange:  '#3a5c2e',   // remapped → forest green
+          peach:   '#f6a87a',   // kept for parents page accent only
           // Neutrals
           gold:    '#d8b46a',
           pink:    '#e8c7be',

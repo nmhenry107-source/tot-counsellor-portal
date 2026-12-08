@@ -5,27 +5,31 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node -e \"const fs=require('fs'),path=require('path');fs.rmSync('public/teaportal/assets',{recursive:true,force:true});fs.cpSync('dist/assets','public/teaportal/assets',{recursive:true});fs.copyFileSync('dist/index.html','public/teaportal/index.html');console.log('Portal copied to public/teaportal/')\"",
+    "build:portal": "node -e \"const fs=require('fs');fs.renameSync('public/index.html','public/index.html.bak')\" && vite build && node -e \"const fs=require('fs');fs.renameSync('public/index.html.bak','public/index.html')\"",
     "preview": "vite preview"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.39.0",
     "@stripe/stripe-js": "^3.0.0",
+    "@supabase/supabase-js": "^2.39.0",
+    "date-fns": "^3.3.1",
+    "jspdf": "^2.5.1",
+    "jspdf-autotable": "^3.8.2",
     "lucide-react": "^0.344.0",
+    "qrcode.react": "^4.2.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "react-router-dom": "^6.22.0",
     "react-hook-form": "^7.51.0",
-    "date-fns": "^3.3.1",
-    "recharts": "^2.12.0",
-    "jspdf": "^2.5.1",
-    "jspdf-autotable": "^3.8.2"
+    "react-router-dom": "^6.22.0",
+    "recharts": "^2.12.0"
   },
   "devDependencies": {
     "@types/react": "^18.2.56",
     "@types/react-dom": "^18.2.19",
     "@vitejs/plugin-react": "^4.2.1",
     "autoprefixer": "^10.4.17",
+    "ffmpeg-static": "^5.3.0",
+    "playwright": "^1.59.1",
     "postcss": "^8.4.35",
     "tailwindcss": "^3.4.1",
     "vite": "^5.1.3"

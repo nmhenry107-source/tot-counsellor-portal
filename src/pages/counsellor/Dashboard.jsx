@@ -1,153 +1,145 @@
-import React from 'react'
-import { Link } from 'react-router-dom'
-import Layout from '../../components/layout/Layout'
-import StatCard from '../../components/ui/StatCard'
-import { statusBadge, urgencyBadge } from '../../components/ui/Badge'
-import { Users, BookOpen, PoundSterling, ArrowRight, AlertCircle } from 'lucide-react'
-import {
-  MOCK_REFERRALS, MOCK_SESSIONS, MOCK_COUNSELLOR_PAYMENTS, MOCK_COUNSELLORS,
-} from '../../lib/mockData'
+import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../contexts/AuthContext'
+
+const TODAY_SESSIONS = [
+  { time: '9:00',  code: 'GRN-014', year: 'Year 5', session: 4, total: 8, type: 'normal',   room: null },
+  { time: '10:00', code: 'GRN-021', year: 'Year 3', session: 1, total: 8, type: 'opening',  room: null },
+  { time: '11:15', code: 'GRN-009', year: 'Year 6', session: 8, total: 8, type: 'closing',  room: null },
+  { time: '13:30', code: 'GRN-017', year: 'Year 4', session: 2, total: 8, type: 'normal',   room: 'Willow' },
+  { time: '14:30', code: 'GRN-012', year: 'Year 6', session: 6, total: 8, type: 'normal',   room: 'Willow' },
+  { time: '15:30', code: null,      year: null,     session: null, total: null, type: 'liaison', room: null },
+]
+
+const TODO_ITEMS = [
+  { type: 'urgent', title: 'Disclosure follow-up', desc: 'GRN-017 · check what action the DSL took (logged Thursday)' },
+  { type: 'normal', title: 'Session notes',         desc: 'GRN-012 and GRN-005 from last week' },
+  { type: 'normal', title: 'Get attendance data',   desc: 'GRN-021 before first session (ask the attendance officer)' },
+  { type: 'normal', title: 'Half-term progress notes', desc: 'Due Friday 12 February for all 9 children' },
+]
+
+function getGreeting() {
+  const h = new Date().getHours()
+  if (h < 12) return 'Good morning'
+  if (h < 17) return 'Good afternoon'
+  return 'Good evening'
+}
 
 export default function CounsellorDashboard() {
   const { user } = useAuth()
-  const counsellorId = user?.counsellor_id || 'c-1'
-  const counsellor = MOCK_COUNSELLORS.find(c => c.id === counsellorId)
-  const myReferrals = MOCK_REFERRALS.filter(r => r.counsellor_id === counsellorId)
-  const mySessions = MOCK_SESSIONS.filter(s => s.counsellor_id === counsellorId)
-  const payment = MOCK_COUNSELLOR_PAYMENTS.find(p => p.counsellor_id === counsellorId && p.month === 11)
+  const navigate = useNavigate()
+  const firstName = user?.name?.split(' ')[0] || 'Counsellor'
 
-  // Sessions reaching review (session 6)
-  const atReview = myReferrals.filter(r => r.sessions_completed === 6 && r.status === 'at_review')
+  const today = new Date()
+  const dayName  = today.toLocaleDateString('en-GB', { weekday: 'long' })
+  const dateStr  = today.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })
 
   return (
-    <Layout
-      title={`Welcome, ${counsellor?.name?.split(' ')[0] || 'Counsellor'}`}
-      subtitle="Tea of Therapy — Counsellor Portal"
-    >
-      {/* Review alert */}
-      {atReview.length > 0 && (
-        <div className="bg-blue-50 border border-blue-100 rounded-xl px-4 py-3 mb-5 flex items-center gap-3">
-          <AlertCircle size={16} className="text-blue-500 flex-shrink-0" />
-          <p className="text-sm text-blue-700">
-            <strong>{atReview.length} student(s)</strong> have reached session 6 and require a half-term review.
-            Please complete the review form before proceeding.
+    <div>
+      {/* Header row */}
+      <div className="flex items-start justify-between mb-6">
+        <div>
+          <h1 className="page-title">{getGreeting()}, {firstName}</h1>
+          <p className="text-sm italic mt-0.5" style={{ color: '#87aa6a' }}>
+            Thank you for turning up with patience, warmth and hope. It shows.
           </p>
-          <Link to="/counsellor/students" className="text-blue-700 text-xs font-semibold hover:underline ml-auto whitespace-nowrap">
-            Review now →
-          </Link>
+          <p className="text-sm mt-1" style={{ color: '#6a655f' }}>
+            Greenfield Primary · Full day · {dayName} {dateStr}
+          </p>
         </div>
-      )}
-
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-        <StatCard label="My Students" value={myReferrals.filter(r => r.status === 'active' || r.status === 'at_review').length} icon={Users} color="green" />
-        <StatCard label="Sessions (Nov)" value={counsellor?.sessions_this_month || 0} sub="of 8–10 recommended" icon={BookOpen} color="blue" />
-        <StatCard label="Gross Pay (Nov)" value={`£${payment ? payment.gross_pay.toLocaleString() : '—'}`} icon={PoundSterling} color="purple" />
-        <StatCard label="Net Pay (Nov)" value={`£${payment ? payment.net_pay.toLocaleString() : '—'}`} sub="after supervision" icon={PoundSterling} color="green" />
+        <button
+          className="btn-primary shrink-0"
+          onClick={() => navigate('/teaportal/counsellor/disclosure')}
+        >
+          Record a disclosure
+        </button>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* My students */}
-        <div className="card">
-          <div className="flex items-center justify-between px-5 py-4 border-b border-gray-50">
-            <h3 className="font-semibold text-gray-800">My Active Students</h3>
-            <Link to="/counsellor/students" className="text-tot-green text-xs font-medium hover:underline flex items-center gap-1">
-              View all <ArrowRight size={12} />
-            </Link>
-          </div>
-          <div className="divide-y divide-gray-50">
-            {myReferrals.filter(r => r.status !== 'closed').map(r => (
-              <div key={r.id} className="px-5 py-3.5">
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <span className="font-medium text-sm">{r.initials}</span>
-                      <span className="text-xs text-gray-400">{r.year_group} · {r.school_name}</span>
-                      {urgencyBadge(r.urgency)}
-                    </div>
-                    <div className="flex items-center gap-3 mt-1">
-                      <p className="text-xs text-gray-500 capitalize">{r.presenting_concern.replace('_', ' ')}</p>
-                      <div className="flex items-center gap-1.5">
-                        <div className="w-16 h-1.5 bg-gray-100 rounded-full overflow-hidden">
-                          <div
-                            className="h-full bg-tot-light rounded-full"
-                            style={{ width: `${(r.sessions_completed / r.sessions_allocated) * 100}%` }}
-                          />
-                        </div>
-                        <span className="text-xs text-gray-500">{r.sessions_completed}/{r.sessions_allocated}</span>
-                      </div>
-                    </div>
-                  </div>
-                  {statusBadge(r.status)}
-                </div>
-              </div>
-            ))}
-            {myReferrals.filter(r => r.status !== 'closed').length === 0 && (
-              <p className="px-5 py-8 text-center text-sm text-gray-400">No active students assigned.</p>
-            )}
-          </div>
+      {/* Stat tiles */}
+      <div className="grid grid-cols-4 gap-4 mb-6">
+        <div className="stat-tile">
+          <div className="stat-number">5</div>
+          <div className="stat-label">sessions today</div>
         </div>
+        <div className="stat-tile">
+          <div className="stat-number">1</div>
+          <div className="stat-label">new referral to meet</div>
+        </div>
+        <div className="stat-tile">
+          <div className="stat-number">2</div>
+          <div className="stat-label">session notes due</div>
+        </div>
+        <div className="stat-tile">
+          <div className="stat-number urgent">1</div>
+          <div className="stat-label">disclosure follow-up</div>
+        </div>
+      </div>
 
-        {/* Recent sessions */}
-        <div className="card">
-          <div className="flex items-center justify-between px-5 py-4 border-b border-gray-50">
-            <h3 className="font-semibold text-gray-800">Recent Sessions</h3>
-            <Link to="/counsellor/sessions" className="text-tot-green text-xs font-medium hover:underline flex items-center gap-1">
-              All sessions <ArrowRight size={12} />
-            </Link>
-          </div>
-          <div className="divide-y divide-gray-50">
-            {mySessions.slice(-5).reverse().map(s => {
-              const referral = myReferrals.find(r => r.id === s.referral_id)
-              return (
-                <div key={s.id} className="px-5 py-3.5">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <span className="text-sm font-medium">{referral?.initials}</span>
-                        <span className="text-xs text-gray-400">Session {s.session_number}</span>
-                      </div>
-                      <p className="text-xs text-gray-400 mt-0.5">{s.date}</p>
-                    </div>
-                    <span className="badge-green text-xs">Delivered</span>
+      {/* Main two-column layout */}
+      <div className="grid grid-cols-5 gap-5">
+        {/* Today's sessions — wider */}
+        <div className="col-span-3 card">
+          <h2 className="text-xl font-bold mb-4" style={{ fontFamily: "'Playfair Display', Georgia, serif", color: '#2d3d26' }}>
+            Today's sessions
+          </h2>
+          <div className="space-y-2">
+            {TODAY_SESSIONS.map((s, i) => {
+              if (s.type === 'liaison') {
+                return (
+                  <div
+                    key={i}
+                    className="flex items-center gap-4 rounded-xl px-5 py-4"
+                    style={{ border: '2px dashed #c6d9b5' }}
+                  >
+                    <span className="text-sm font-semibold w-12 shrink-0" style={{ color: '#6a655f' }}>{s.time}</span>
+                    <span className="flex-1 text-sm" style={{ color: '#a0998f' }}>Staff liaison and notes time</span>
                   </div>
+                )
+              }
+              return (
+                <div key={i} className="session-row">
+                  <span className="session-time">{s.time}</span>
+                  <span className="session-info">
+                    <span className="font-semibold">{s.code}</span>
+                    {' · '}{s.year}{' · '}Session {s.session} of {s.total}
+                  </span>
+                  {s.type === 'opening' && (
+                    <span className="badge-green shrink-0">Opening assessment</span>
+                  )}
+                  {s.type === 'closing' && (
+                    <span className="badge-amber shrink-0">Closing evaluation</span>
+                  )}
+                  {s.type === 'normal' && s.room && (
+                    <span className="text-sm shrink-0" style={{ color: '#a0998f' }}>Room: {s.room}</span>
+                  )}
+                  {s.type === 'normal' && !s.room && (
+                    <button
+                      className="btn-dark shrink-0 text-xs py-2 px-4"
+                      onClick={() => navigate(`/teaportal/counsellor/session/${s.code}`)}
+                    >
+                      Start session
+                    </button>
+                  )}
                 </div>
               )
             })}
-            {mySessions.length === 0 && (
-              <p className="px-5 py-8 text-center text-sm text-gray-400">No sessions logged yet.</p>
-            )}
-          </div>
-          <div className="px-5 py-4 border-t border-gray-50">
-            <Link to="/counsellor/sessions" className="btn-primary text-sm w-full flex items-center justify-center gap-2">
-              + Log New Session
-            </Link>
           </div>
         </div>
-      </div>
 
-      {/* Pay preview */}
-      {payment && (
-        <div className="card p-5 mt-6">
-          <h3 className="font-semibold text-gray-800 mb-4">November 2024 — Pay Summary</h3>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            {[
-              { label: 'Sessions', value: payment.sessions_delivered },
-              { label: 'Pay (×£35)', value: `£${payment.gross_pay.toLocaleString()}` },
-              { label: 'Net Pay', value: `£${payment.net_pay.toLocaleString()}` },
-            ].map(s => (
-              <div key={s.label} className="bg-gray-50 rounded-xl p-4 text-center">
-                <p className="text-xl font-bold text-gray-800">{s.value}</p>
-                <p className="text-xs text-gray-500 mt-1">{s.label}</p>
+        {/* To do — narrower */}
+        <div className="col-span-2 card">
+          <h2 className="text-xl font-bold mb-4" style={{ fontFamily: "'Playfair Display', Georgia, serif", color: '#2d3d26' }}>
+            To do
+          </h2>
+          <div className="space-y-3">
+            {TODO_ITEMS.map((item, i) => (
+              <div key={i} className={`todo-item ${item.type}`}>
+                <div className="todo-title">{item.title}</div>
+                <div className="todo-desc">{item.desc}</div>
               </div>
             ))}
           </div>
-          <div className="mt-3 flex items-center justify-between">
-            <p className="text-xs text-gray-400">£35 per session · supervision & insurance provided by TOT</p>
-            <span className={payment.status === 'paid' ? 'badge-green' : 'badge-amber'}>{payment.status}</span>
-          </div>
         </div>
-      )}
-    </Layout>
+      </div>
+    </div>
   )
 }
