@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tea of Therapy — Children's Wellbeing</title>
+  <meta name="description" content="Tea of Therapy partners with schools across England, supports families, and empowers counsellors — creating a wraparound wellbeing ecosystem for every child." />
+  <link rel="stylesheet" href="tot.css" />
+  <link rel="icon" href="favicon.svg" />
+  <style>
+    /* ── Hero background blobs ── */
+    .hero-wrap {
+      position: relative;
+      background: var(--cream);
+      overflow: hidden;
+    }
+
+    .hero-wrap::before {
+      content: '';
+      position: absolute;
+      top: -120px; right: -140px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(159,189,132,0.18) 0%, transparent 65%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-wrap::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -100px;
+      width: 420px; height: 420px;
+      background: radial-gradient(circle, rgba(232,199,190,0.22) 0%, transparent 65%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    /* ── About section ── */
+    .about-section {
+      background: var(--white);
+      padding: 96px 60px;
+    }
+
+    .about-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 72px;
+      align-items: flex-start;
+    }
+
+    .mission-quote {
+      border-left: 4px solid var(--sage);
+      padding-left: 24px;
+      margin-bottom: 32px;
+    }
+
+    .mission-quote p {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-style: italic;
+      color: var(--charcoal);
+      line-height: 1.7;
+    }
+
+    .about-text {
+      font-size: 0.95rem;
+      color: var(--warm-dark);
+      line-height: 1.75;
+      margin-bottom: 20px;
+    }
+
+    .approach-list {
+      list-style: none;
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .approach-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--charcoal);
+    }
+
+    .approach-list li::before {
+      content: '';
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--sage);
+      flex-shrink: 0;
+    }
+
+    /* ── Pillars block ── */
+    .pillars-block {
+      background: var(--cream);
+      border-radius: 24px;
+      padding: 36px;
+    }
+
+    .pillars-block h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--charcoal);
+      margin-bottom: 6px;
+    }
+
+    .pillars-sub {
+      font-size: 0.82rem;
+      color: var(--warm-dark);
+      margin-bottom: 24px;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .pillar-card {
+      background: var(--white);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      border: 1px solid rgba(159,189,132,0.15);
+      transition: transform 0.2s;
+    }
+
+    .pillar-card:hover { transform: translateY(-2px); }
+
+    .pillar-card:last-child {
+      grid-column: span 2;
+    }
+
+    .pillar-letter {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--sage-dark);
+      display: block;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .pillar-word {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      font-weight: 600;
+      color: var(--warm-dark);
+    }
+
+    .values-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .value-chip {
+      font-size: 0.78rem;
+      padding: 5px 14px;
+      border-radius: 100px;
+      background: rgba(159,189,132,0.15);
+      color: var(--sage-dark);
+      font-weight: 500;
+    }
+
+    @media (max-width: 1024px) {
+      .about-inner {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 0;
+      }
+
+      .about-section { padding: 72px 32px; }
+    }
+
+    @media (max-width: 680px) {
+      .about-section { padding: 60px 20px; }
+      .pillars-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* ── Hero authority line ── */
+    .hero-authority {
+      margin-top: 20px;
+      font-size: 0.83rem;
+      color: var(--warm-dark);
+      font-style: italic;
+      line-height: 1.5;
+    }
+
+    /* ── Pick Your Lane ── */
+    .lane-section {
+      background: var(--charcoal);
+      padding: 96px 60px;
+    }
+    .lane-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+    .lane-intro {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .lane-intro .section-label { color: var(--sage-light); opacity: 0.8; }
+    .lane-intro h2 { color: #fff; }
+    .lane-intro h2 em { color: var(--sage-light); }
+    .lane-intro p { color: rgba(255,255,255,0.65); font-size: 1rem; max-width: 560px; margin: 12px auto 0; }
+    .lane-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      margin-bottom: 36px;
+    }
+    .lane-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(159,189,132,0.2);
+      border-radius: 20px;
+      padding: 36px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .lane-card.featured-lane {
+      background: rgba(159,189,132,0.12);
+      border-color: rgba(159,189,132,0.4);
+    }
+    .lane-num {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--sage-light);
+    }
+    .lane-card h3 {
+      font-size: 1.25rem;
+      color: #fff;
+      margin: 0;
+    }
+    .lane-card h3 em { color: var(--sage-light); font-style: italic; }
+    .lane-card p {
+      color: rgba(255,255,255,0.7);
+      font-size: 0.93rem;
+      line-height: 1.7;
+      margin: 0;
+      flex: 1;
+    }
+    .lane-link {
+      display: inline-block;
+      background: var(--sage-dark);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 11px 22px;
+      border-radius: 100px;
+      text-decoration: none;
+      align-self: flex-start;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .lane-link:hover { background: var(--forest, #2d3d26); transform: translateX(2px); }
+    .lane-soft-cta {
+      text-align: center;
+      color: rgba(255,255,255,0.6);
+      font-size: 0.9rem;
+    }
+    .lane-soft-cta a { color: var(--sage-light); font-weight: 600; text-decoration: underline; }
+    @media (max-width: 768px) {
+      .lane-section { padding: 72px 32px; }
+      .lane-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) { .lane-section { padding: 60px 20px; } }
+
+    /* ── The Reality ── */
+    .reality-section {
+      background: var(--cream);
+      padding: 96px 60px;
+    }
+    .reality-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .reality-inner h2 { margin-bottom: 28px; }
+    .reality-inner p {
+      font-size: 1.05rem;
+      color: var(--warm-dark);
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+    .reality-inner p strong { color: var(--charcoal); font-weight: 700; }
+    @media (max-width: 768px) { .reality-section { padding: 72px 32px; } }
+    @media (max-width: 480px) { .reality-section { padding: 60px 20px; } }
+
+    /* ── About Nicole (full) ── */
+    .nicole-section {
+      background: var(--white);
+      padding: 96px 60px;
+    }
+    .nicole-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 72px;
+      align-items: flex-start;
+    }
+    .nicole-quote-block {
+      background: var(--sage-dark);
+      border-radius: 24px;
+      padding: 40px 36px;
+      color: #fff;
+      position: sticky;
+      top: 92px;
+    }
+    .nicole-quote-block blockquote {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-style: italic;
+      line-height: 1.65;
+      margin: 0 0 20px;
+      color: #fff;
+    }
+    .nicole-quote-block blockquote::before { content: '\201C'; font-size: 2rem; line-height: 0; vertical-align: -0.4em; opacity: 0.5; margin-right: 4px; }
+    .nicole-quote-meta { font-size: 0.85rem; color: rgba(255,255,255,0.7); }
+    .nicole-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 28px;
+    }
+    .nicole-stat {
+      background: rgba(255,255,255,0.1);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+    }
+    .nicole-stat strong { display: block; font-size: 1.5rem; font-weight: 800; color: #fff; }
+    .nicole-stat span { font-size: 0.75rem; color: rgba(255,255,255,0.7); text-transform: uppercase; letter-spacing: 0.06em; }
+    .nicole-body h2 { margin-bottom: 20px; }
+    .nicole-body p {
+      font-size: 0.97rem;
+      color: var(--warm-dark);
+      line-height: 1.8;
+      margin-bottom: 18px;
+    }
+    .nicole-body p strong { color: var(--charcoal); }
+    .nicole-sig {
+      margin-top: 28px;
+      font-style: italic;
+      font-size: 0.9rem;
+      color: var(--warm-dark);
+    }
+    .nicole-cta {
+      display: inline-block;
+      margin-top: 28px;
+      background: var(--sage-dark);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 14px 28px;
+      border-radius: 100px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .nicole-cta:hover { background: #2d3d26; transform: translateY(-2px); }
+    @media (max-width: 1024px) {
+      .nicole-inner { grid-template-columns: 1fr; gap: 40px; }
+      .nicole-quote-block { position: static; }
+      .nicole-section { padding: 72px 32px; }
+    }
+    @media (max-width: 480px) { .nicole-section { padding: 60px 20px; } }
+
+    /* ── Photo mosaic section ── */
+    .moments-section {
+      background: var(--cream);
+      padding: 0;
+      overflow: hidden;
+    }
+    .moments-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr 1.1fr;
+      grid-template-rows: 280px 280px;
+      gap: 6px;
+      max-height: 566px;
+    }
+    .moment-photo {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .moment-photo img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94);
+      display: block;
+    }
+    .moment-photo:hover img { transform: scale(1.07); }
+    .moment-photo .moment-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(45,61,38,0.6) 0%, transparent 55%);
+      opacity: 0;
+      transition: opacity 0.4s;
+      display: flex;
+      align-items: flex-end;
+      padding: 20px;
+    }
+    .moment-photo:hover .moment-overlay { opacity: 1; }
+    .moment-label {
+      color: white;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .moment-photo.tall { grid-row: span 2; }
+    .moment-photo.wide { grid-column: span 2; }
+    @media (max-width: 768px) {
+      .moments-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 220px 220px 220px;
+        max-height: none;
+      }
+      .moment-photo.tall { grid-row: span 1; }
+      .moment-photo.wide { grid-column: span 2; }
+    }
+    @media (max-width: 480px) {
+      .moments-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+      .moment-photo { height: 240px; }
+      .moment-photo.wide { grid-column: span 1; }
+    }
+
+    /* ── Emotional quote band ── */
+    .emotion-band {
+      position: relative;
+      min-height: 400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .emotion-band-bg {
+      position: absolute; inset: 0;
+      background-image: url('primary-running-field.png');
+      background-size: cover;
+      background-position: center 30%;
+      transform: scale(1.05);
+      transition: transform 8s ease;
+    }
+    .emotion-band:hover .emotion-band-bg { transform: scale(1); }
+    .emotion-band-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(45,61,38,0.82) 0%, rgba(45,61,38,0.65) 100%);
+    }
+    .emotion-band-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 64px 40px;
+      max-width: 720px;
+    }
+    .emotion-band-content .eq { font-size: 2rem; margin-bottom: 16px; display: block; }
+    .emotion-band-content blockquote {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.3rem, 3vw, 1.9rem);
+      font-style: italic;
+      color: white;
+      line-height: 1.55;
+      margin: 0 0 24px;
+      font-weight: 700;
+    }
+    .emotion-band-content cite {
+      font-size: 0.9rem;
+      color: #c6d9b5;
+      font-style: normal;
+      font-weight: 500;
+    }
+    .emotion-band-btns { margin-top: 32px; display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .emotion-band-btns a.eb-primary {
+      background: white;
+      color: #2d3d26;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 14px 28px;
+      border-radius: 100px;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .emotion-band-btns a.eb-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+    .emotion-band-btns a.eb-ghost {
+      color: white;
+      border: 1.5px solid rgba(255,255,255,0.5);
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 14px 28px;
+      border-radius: 100px;
+      text-decoration: none;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .emotion-band-btns a.eb-ghost:hover { background: rgba(255,255,255,0.12); border-color: white; }
+
+    /* ── Testimonial slider ── */
+    .tslider-wrap {
+      position: relative;
+      max-width: 760px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .tslider-track {
+      display: flex;
+      transition: transform 0.5s cubic-bezier(0.4,0,0.2,1);
+    }
+    .tslider-track .tcard {
+      min-width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+    .tslider-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 32px;
+    }
+    .tslider-btn {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      border: 1.5px solid #c6d9b5;
+      background: white;
+      color: #7a9e65;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+    .tslider-btn:hover { background: #eef4e8; border-color: #7a9e65; }
+    .tslider-dots { display: flex; gap: 8px; align-items: center; }
+    .tslider-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #c6d9b5;
+      cursor: pointer;
+      transition: all 0.25s;
+      border: none;
+      padding: 0;
+    }
+    .tslider-dot.active { background: #7a9e65; width: 22px; border-radius: 4px; }
+
+    /* ── Count-up trust strip ── */
+    .trust-num { transition: opacity 0.3s; }
+
+    /* ── Enhanced card hover ── */
+    .scard {
+      transition: transform 0.25s, box-shadow 0.25s !important;
+    }
+    .scard:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 48px rgba(45,61,38,0.12) !important;
+    }
+    .tcard {
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .tcard:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(45,61,38,0.1);
+    }
+    .blog-card {
+      transition: transform 0.25s, box-shadow 0.25s !important;
+    }
+    .blog-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 40px rgba(45,61,38,0.1) !important;
+    }
+
+    /* ── Floating hero cards pulse ── */
+    @keyframes float-a {
+      0%,100% { transform: translateY(0px); }
+      50%      { transform: translateY(-10px); }
+    }
+    @keyframes float-b {
+      0%,100% { transform: translateY(0px); }
+      50%      { transform: translateY(-7px); }
+    }
+    @keyframes float-c {
+      0%,100% { transform: translateY(0px); }
+      50%      { transform: translateY(-12px); }
+    }
+    .hcard.s1 { animation: float-a 4s ease-in-out infinite; }
+    .hcard.s2 { animation: float-b 5s ease-in-out infinite 0.8s; }
+    .hcard.s3 { animation: float-c 4.5s ease-in-out infinite 1.5s; }
+  </style>
+</head>
+<body>
+
+<!-- ── Navigation ─────────────────────────────────────────────── -->
+<nav id="site-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">Tea of <span>Therapy</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="educators.html">For Schools</a></li>
+      <li><a href="children.html">For Parents</a></li>
+      <li><a href="counsellors.html">For Counsellors</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button onclick="document.getElementById('homeContactModal').classList.add('open')" class="nav-cta" style="cursor:pointer;">Get in Touch</button>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ── Mobile Menu ─────────────────────────────────────────────── -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about">About</a>
+  <a href="educators.html">For Schools</a>
+  <a href="children.html">For Parents</a>
+  <a href="counsellors.html">For Counsellors</a>
+  <a href="contact.html">Contact</a>
+  <button onclick="document.getElementById('homeContactModal').classList.add('open')" class="mobile-cta" style="cursor:pointer;">Get in Touch</button>
+</div>
+
+<!-- ── Hero ───────────────────────────────────────────────────── -->
+<div class="hero-wrap">
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span class="dot"></span>
+        BACP Accredited &middot; UK-wide
+      </div>
+      <h1>Where <em>mental health</em> meets everyday school life</h1>
+      <p class="hero-sub">Tea of Therapy partners with primary and secondary schools across London and Greater London to support schools with the emotional wellbeing of students with our trusted, qualified counsellors.</p>
+      <div class="hero-actions">
+        <a href="educators.html" class="btn-primary">Partner with us &rarr;</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img src="primary-running-school.png" alt="Primary school children running happily outside their school" style="width:100%;height:100%;object-fit:cover;border-radius:28px;box-shadow:0 24px 72px rgba(45,61,38,0.18);" />
+    </div>
+  </div>
+</div>
+
+<!-- ── Client Logos ─────────────────────────────────────────────── -->
+<div class="clients-section">
+  <p class="clients-label">Trusted by primary and secondary schools across London</p>
+  <div class="clients-track-wrap">
+    <div class="clients-track">
+      <!-- Set 1 -->
+      <div class="client-logo accent-sage"><span class="logo-name">The Sydney Russell School</span><span class="logo-type">Secondary</span></div>
+      <div class="client-logo"><span class="logo-name">Vicarage Primary</span><span class="logo-type">Primary</span></div>
+      <div class="client-logo accent-coral"><span class="logo-name">Holy Trinity CE Primary</span><span class="logo-type">Primary</span></div>
+      <div class="client-logo accent-gold"><span class="logo-name">St Ann's CoE Primary</span><span class="logo-type">Primary</span></div>
+      <div class="client-logo accent-sage"><span class="logo-name">St Michael's CE Primary</span><span class="logo-type">Primary</span></div>
+      <div class="client-logo"><span class="logo-name">Tollgate Primary</span><span class="logo-type">Primary</span></div>
+      <div class="client-logo accent-coral"><span class="logo-name">Meridian Angel Primary</span><span class="logo-type">Primary</span></div>
+      <div class="client-logo accent-gold"><span class="logo-name">East Bergholt High School</span><span class="logo-type">Secondary</span></div>
+      <div class="client-logo accent-sage"><span class="logo-name">Gallions Primary School</span><span class="logo-type">Primary</span></div>
+      <div class="client-logo"><span class="logo-name">St Joseph's Catholic School</span><span class="logo-type">Secondary</span></div>
+      <div class="client-logo accent-coral"><span class="logo-name">St Joseph's Catholic Primary</span><span class="logo-type">Primary</span></div>
+      <div class="client-logo accent-gold"><span class="logo-name">Our Lady of Victories</span><span class="logo-type">Primary</span></div>
+      <div class="client-logo accent-sage"><span class="logo-name">New City Primary School</span><span class="logo-type">Primary</span></div>
+      <div class="client-logo"><span class="logo-name">Monega Primary School</span><span class="logo-type">Primary</span></div>
+      <div class="client-logo accent-coral"><span class="logo-name">Ravenscroft Primary</span><span class="logo-type">Primary</span></div>
+      <div class="client-logo accent-gold"><span class="logo-name">Boleyn Trust</span><span class="logo-type">Trust</span></div>
+      <!-- Set 2 (duplicate for infinite scroll) -->
+      <div class="client-logo accent-sage"><span class="logo-name">The Sydney Russell School</span><span class="logo-type">Secondary</span></div>
+      <div class="client-logo"><span class="logo-name">Vicarage Primary</span><span class="logo-type">Primary</span></div>
+      <div class="client-logo accent-coral"><span class="logo-name">Holy Trinity CE Primary</span><span class="logo-type">Primary</span></div>
+      <div class="client-logo accent-gold"><span class="logo-name">St Ann's CoE Primary</span><span class="logo-type">Primary</span></div>
+      <div class="client-logo accent-sage"><span class="logo-name">St Michael's CE Primary</span><span class="logo-type">Primary</span></div>
+      <div class="client-logo"><span class="logo-name">Tollgate Primary</span><span class="logo-type">Primary</span></div>
+      <div class="client-logo accent-coral"><span class="logo-name">Meridian Angel Primary</span><span class="logo-type">Primary</span></div>
+      <div class="client-logo accent-gold"><span class="logo-name">East Bergholt High School</span><span class="logo-type">Secondary</span></div>
+      <div class="client-logo accent-sage"><span class="logo-name">Gallions Primary School</span><span class="logo-type">Primary</span></div>
+      <div class="client-logo"><span class="logo-name">St Joseph's Catholic School</span><span class="logo-type">Secondary</span></div>
+      <div class="client-logo accent-coral"><span class="logo-name">St Joseph's Catholic Primary</span><span class="logo-type">Primary</span></div>
+      <div class="client-logo accent-gold"><span class="logo-name">Our Lady of Victories</span><span class="logo-type">Primary</span></div>
+      <div class="client-logo accent-sage"><span class="logo-name">New City Primary School</span><span class="logo-type">Primary</span></div>
+      <div class="client-logo"><span class="logo-name">Monega Primary School</span><span class="logo-type">Primary</span></div>
+      <div class="client-logo accent-coral"><span class="logo-name">Ravenscroft Primary</span><span class="logo-type">Primary</span></div>
+      <div class="client-logo accent-gold"><span class="logo-name">Boleyn Trust</span><span class="logo-type">Trust</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Trust Strip ─────────────────────────────────────────────── -->
+<div class="trust-strip">
+  <div class="trust-grid">
+    <div class="trust-item reveal">
+      <span class="trust-num">6,000+</span>
+      <span class="trust-label">Students supported</span>
+    </div>
+    <div class="trust-item reveal">
+      <span class="trust-num">14+</span>
+      <span class="trust-label">School partnerships</span>
+    </div>
+    <div class="trust-item reveal">
+      <span class="trust-num">8 yrs</span>
+      <span class="trust-label">Experience in schools</span>
+    </div>
+    <div class="trust-item reveal">
+      <span class="trust-num">BACP</span>
+      <span class="trust-label">Accredited practitioners</span>
+    </div>
+    <div class="trust-item reveal">
+      <span class="trust-num">London</span>
+      <span class="trust-label">London-wide — primary &amp; secondary</span>
+    </div>
+  </div>
+</div>
+
+<!-- ── About Section ───────────────────────────────────────────── -->
+<section class="about-section" id="about">
+  <div class="about-inner">
+    <div>
+      <span class="section-label reveal">About Us</span>
+      <h2 class="section-title reveal">Relationship-led wellbeing, <em>rooted in schools</em></h2>
+
+      <div class="mission-quote reveal">
+        <p>"Every young person deserves a safe space long before things reach breaking point."</p>
+      </div>
+
+      <p class="about-text reveal">Tea of Therapy is a specialist children's mental health organisation working directly within schools across England. We embed our practitioners into school communities — building trusted relationships with students, staff, and families so that support is always close at hand.</p>
+
+      <p class="about-text reveal">Founded on the belief that early intervention changes lives, we combine evidence-based therapeutic approaches with a genuine, human-centred touch. We don't just deliver sessions — we become part of the school fabric.</p>
+
+      <ul class="approach-list reveal">
+        <li>Relationship-led practice at every level</li>
+        <li>Trauma-informed and child-centred approaches</li>
+        <li>Data-driven — we track and report on every outcome</li>
+        <li>Culturally aware and inclusive by design</li>
+        <li>Safeguarding-first, always</li>
+      </ul>
+    </div>
+
+    <div class="reveal">
+      <div class="pillars-block">
+        <h3>The T.H.E.R.A.P.Y Pillars</h3>
+        <p class="pillars-sub">The values that guide everything we do</p>
+        <div class="pillars-grid">
+          <div class="pillar-card">
+            <span class="pillar-letter">T</span>
+            <span class="pillar-word">Trustworthy</span>
+          </div>
+          <div class="pillar-card">
+            <span class="pillar-letter">H</span>
+            <span class="pillar-word">Honest</span>
+          </div>
+          <div class="pillar-card">
+            <span class="pillar-letter">E</span>
+            <span class="pillar-word">Empathetic</span>
+          </div>
+          <div class="pillar-card">
+            <span class="pillar-letter">R</span>
+            <span class="pillar-word">Respectful</span>
+          </div>
+          <div class="pillar-card">
+            <span class="pillar-letter">A</span>
+            <span class="pillar-word">Accountable</span>
+          </div>
+          <div class="pillar-card">
+            <span class="pillar-letter">P</span>
+            <span class="pillar-word">Patience</span>
+          </div>
+          <div class="pillar-card">
+            <span class="pillar-letter">Y</span>
+            <span class="pillar-word">Youthful</span>
+          </div>
+        </div>
+        <p class="pillars-sub" style="margin-bottom: 14px;">Our core values</p>
+        <div class="values-chips">
+          <span class="value-chip">Relationship-led</span>
+          <span class="value-chip">Trauma-informed</span>
+          <span class="value-chip">Child-centred</span>
+          <span class="value-chip">Data-driven</span>
+          <span class="value-chip">Culturally aware</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Who We Serve ─────────────────────────────────────────────── -->
+<section class="serve-section">
+  <div class="serve-header">
+    <span class="section-label reveal">Who We Support</span>
+    <h2 class="section-title reveal">Wellbeing for everyone <em>in the school community</em></h2>
+    <p class="section-sub reveal" style="margin: 0 auto;">From school leaders to parents to counsellors — we have a route in for you.</p>
+  </div>
+  <div class="serve-grid">
+    <div class="scard schools reveal">
+      <div class="scard-icon">🏫</div>
+      <h3>For Schools</h3>
+      <p>Embed a qualified, DBS-checked therapist into your London primary or secondary school, address the absence, refusal, and behaviour concerns you're seeing day to day, and give you the data to evidence impact to governors, Ofsted, and parents.</p>
+      <div class="scard-tags">
+        <span class="scard-tag">Embedded counselling</span>
+        <span class="scard-tag">Weekly sessions</span>
+        <span class="scard-tag">Termly impact reports</span>
+      </div>
+      <a href="educators.html" class="scard-link">Learn more &rarr;</a>
+    </div>
+    <div class="scard parents reveal">
+      <div class="scard-icon">👨‍👩‍👧</div>
+      <h3>For Parents</h3>
+      <p>Worried about your child? You don't have to navigate this alone. Tell us what's going on and we'll match your child with a specialist counsellor who truly understands young people.</p>
+      <div class="scard-tags">
+        <span class="scard-tag">Age 5–18</span>
+        <span class="scard-tag">In-person &amp; online</span>
+        <span class="scard-tag">48hr response</span>
+      </div>
+      <a href="children.html" class="scard-link">Get support &rarr;</a>
+    </div>
+    <div class="scard counsellors reveal">
+      <div class="scard-icon">💼</div>
+      <h3>For Counsellors</h3>
+      <p>Join a growing network of skilled practitioners working in schools across England. We offer peer supervision, flexible hours, and a community that genuinely values your wellbeing too.</p>
+      <div class="scard-tags">
+        <span class="scard-tag">UK school roles</span>
+        <span class="scard-tag">Peer supervision</span>
+        <span class="scard-tag">BACP welcome</span>
+      </div>
+      <a href="mailto:hello@teaoftherapy.com" class="scard-link">Join the team &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── Testimonials ─────────────────────────────────────────────── -->
+<section class="testimonials-section">
+  <div class="inner">
+    <span class="section-label" style="display:block; text-align:center;">What people say</span>
+    <h2 class="section-title reveal" style="text-align:center;">Trusted by schools, <em>loved by families</em></h2>
+    <p class="section-sub reveal" style="text-align:center; margin: 0 auto 56px;">Real words from the people we work with every day.</p>
+    <div class="tslider-wrap">
+      <div class="tslider-track" id="tsliderTrack">
+        <div class="tcard">
+          <div class="tcard-stars">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+          </div>
+          <p class="tcard-quote">"Tea of Therapy didn't just place a counsellor — they changed our entire school culture around mental health. Students who never would have sought help now walk up to our counsellor in the corridor. The difference is remarkable."</p>
+          <div class="tcard-author">
+            <div class="tcard-avatar green">SE</div>
+            <div>
+              <div class="tcard-name">Sarah Evans</div>
+              <div class="tcard-role">Head of Wellbeing, East London School</div>
+            </div>
+          </div>
+        </div>
+        <div class="tcard">
+          <div class="tcard-stars">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+          </div>
+          <p class="tcard-quote">"My daughter was really struggling and I didn't know where to turn. Within 48 hours of filling in the form, we had a match. Three months later she's a completely different child — confident, happy, communicating. I cannot thank Tea of Therapy enough."</p>
+          <div class="tcard-author">
+            <div class="tcard-avatar gold">MK</div>
+            <div>
+              <div class="tcard-name">Michelle K.</div>
+              <div class="tcard-role">Parent, London</div>
+            </div>
+          </div>
+        </div>
+        <div class="tcard">
+          <div class="tcard-stars">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+          </div>
+          <p class="tcard-quote">"Working with Tea of Therapy is unlike any other school counselling role I've had. The peer supervision, the support from the team, the genuine care for practitioners — it makes you a better counsellor. Highly recommend to any qualified therapist."</p>
+          <div class="tcard-author">
+            <div class="tcard-avatar coral">DP</div>
+            <div>
+              <div class="tcard-name">David Patel</div>
+              <div class="tcard-role">Counsellor, Tea of Therapy Network</div>
+            </div>
+          </div>
+        </div>
+        <div class="tcard">
+          <div class="tcard-stars">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+          </div>
+          <p class="tcard-quote">"As a headteacher, the hardest part used to be knowing a child needed support but not having the resource to help. Tea of Therapy solved that. The referral system, the tracking, the outcomes data — it's everything we needed and couldn't find anywhere else."</p>
+          <div class="tcard-author">
+            <div class="tcard-avatar green">JT</div>
+            <div>
+              <div class="tcard-name">James Thompson</div>
+              <div class="tcard-role">Headteacher, Essex</div>
+            </div>
+          </div>
+        </div>
+        <div class="tcard">
+          <div class="tcard-stars">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+          </div>
+          <p class="tcard-quote">"My son had been refusing school for months. After just six sessions with his counsellor he started going back. The counsellor understood him in a way that no one else had. We finally feel like we have our boy back."</p>
+          <div class="tcard-author">
+            <div class="tcard-avatar gold">RA</div>
+            <div>
+              <div class="tcard-name">Rachel A.</div>
+              <div class="tcard-role">Parent, Birmingham</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="tslider-controls">
+      <button class="tslider-btn" id="tPrev" aria-label="Previous">&#8592;</button>
+      <div class="tslider-dots" id="tDots"></div>
+      <button class="tslider-btn" id="tNext" aria-label="Next">&#8594;</button>
+    </div>
+  </div>
+</section>
+
+<!-- ── Blog ─────────────────────────────────────────────────────── -->
+<section class="blog-section">
+  <div class="blog-header reveal">
+    <div>
+      <span class="section-label">Insights &amp; Resources</span>
+      <h2 class="section-title" style="margin-bottom:0;">From the Tea of Therapy <em>journal &amp; podcast</em></h2>
+    </div>
+  </div>
+  <div class="blog-grid">
+    <div class="blog-card reveal">
+      <div class="blog-card-img" style="background:#2d3d26;display:flex;align-items:center;justify-content:center;">
+        <div style="text-align:center;padding:24px;">
+          <div style="font-size:3.5rem;line-height:1;margin-bottom:8px;">🎙️</div>
+          <div style="font-size:0.75rem;font-weight:700;color:rgba(255,255,255,0.6);letter-spacing:0.1em;text-transform:uppercase;">The Wellbeing Table</div>
+        </div>
+      </div>
+      <div class="blog-card-body">
+        <span class="blog-tag" style="background:#2d3d26;color:#fff;">Podcast</span>
+        <div class="blog-date">New episodes every other Tuesday</div>
+        <h3 class="blog-title">The Wellbeing Table</h3>
+        <p class="blog-excerpt">Every child. Every story. Every voice matters. Nicole sits down with school leaders, clinicians, advocates, and people with lived experience for the conversations that shift youth mental health support from surviving to sustainable.</p>
+        <a href="https://thenicolehenry.com/podcast.html" class="blog-link" target="_blank" rel="noopener">Pull up a chair — listen now &rarr;</a>
+      </div>
+    </div>
+    <div class="blog-card reveal">
+      <div class="blog-card-img" style="background:#e8c7be;padding:0;overflow:hidden;">
+        <img src="blog-depression.png" alt="Student in school uniform supported by a counsellor" loading="lazy" style="width:100%;height:100%;object-fit:cover;" />
+      </div>
+      <div class="blog-card-body">
+        <span class="blog-tag blush">Mental Health</span>
+        <div class="blog-date">March 2025</div>
+        <h3 class="blog-title">Recognising the Signs of Depression in Children</h3>
+        <p class="blog-excerpt">Depression in young people often looks different from adult depression. Learn the key signs to watch for and how to open up a conversation with your child.</p>
+        <a href="article-depression.html" class="blog-link">Read article &rarr;</a>
+      </div>
+    </div>
+    <div class="blog-card reveal">
+      <div class="blog-card-img" style="background:#c6d9b5;padding:0;overflow:hidden;">
+        <img src="blog-online-safety.png" alt="Children on tablets and devices at home" loading="lazy" style="width:100%;height:100%;object-fit:cover;" />
+      </div>
+      <div class="blog-card-body">
+        <span class="blog-tag sage">Online Safety</span>
+        <div class="blog-date">February 2025</div>
+        <h3 class="blog-title">Online Safety and Children's Mental Health</h3>
+        <p class="blog-excerpt">Social media and online platforms can have a significant impact on young people's wellbeing. Here's what research tells us and how to support your child.</p>
+        <a href="article-online-safety.html" class="blog-link">Read article &rarr;</a>
+      </div>
+    </div>
+    <div class="blog-card reveal">
+      <div class="blog-card-img" style="background:#d8b46a;padding:0;overflow:hidden;">
+        <img src="blog-creativity.png" alt="Colourful children's handprints representing creativity and expression" loading="lazy" style="width:100%;height:100%;object-fit:cover;" />
+      </div>
+      <div class="blog-card-body">
+        <span class="blog-tag gold">Creativity</span>
+        <div class="blog-date">January 2025</div>
+        <h3 class="blog-title">The Role of Art and Creativity in Children's Mental Health</h3>
+        <p class="blog-excerpt">Creative expression can be a powerful therapeutic tool for young people. Explore how art, music, and play support emotional regulation and self-expression.</p>
+        <a href="article-creativity.html" class="blog-link">Read article &rarr;</a>
+      </div>
+    </div>
+    <div class="blog-card reveal">
+      <div class="blog-card-img" style="background:#f6a87a;padding:0;overflow:hidden;">
+        <img src="blog-bereavement.png" alt="Young person experiencing loss and isolation" loading="lazy" style="width:100%;height:100%;object-fit:cover;" />
+      </div>
+      <div class="blog-card-body">
+        <span class="blog-tag coral">Bereavement</span>
+        <div class="blog-date">December 2024</div>
+        <h3 class="blog-title">Supporting Children Through Bereavement and Loss</h3>
+        <p class="blog-excerpt">Grief looks different in every child. This guide helps parents and educators understand how children process loss and how to offer meaningful support.</p>
+        <a href="article-bereavement.html" class="blog-link">Read article &rarr;</a>
+      </div>
+    </div>
+    <div class="blog-card reveal">
+      <div class="blog-card-img" style="background:#9fbd84;padding:0;overflow:hidden;">
+        <img src="blog-anxiety.png" alt="Young girl covering her ears in a classroom showing signs of anxiety" loading="lazy" style="width:100%;height:100%;object-fit:cover;" />
+      </div>
+      <div class="blog-card-body">
+        <span class="blog-tag green">Anxiety</span>
+        <div class="blog-date">November 2024</div>
+        <h3 class="blog-title">How to Talk to Your Child About Anxiety</h3>
+        <p class="blog-excerpt">Opening conversations about anxiety with your child can feel daunting. Here are practical, age-appropriate ways to start the dialogue and provide reassurance.</p>
+        <a href="article-anxiety.html" class="blog-link">Read article &rarr;</a>
+      </div>
+    </div>
+    <div class="blog-card reveal">
+      <div class="blog-card-img" style="background:#eef4e8;padding:0;overflow:hidden;">
+        <img src="blog-adhd.png" alt="Young person with additional needs smiling and engaged in creative work at school" loading="lazy" style="width:100%;height:100%;object-fit:cover;" />
+      </div>
+      <div class="blog-card-body">
+        <span class="blog-tag" style="background:#eef4e8;color:#7a9e65;">ADHD</span>
+        <div class="blog-date">April 2025</div>
+        <h3 class="blog-title">Understanding ADHD in Children: A Guide for Parents and Schools</h3>
+        <p class="blog-excerpt">ADHD is more than just being "busy" or "distracted." Understand what it really means, how it affects children emotionally, and how the right support changes everything.</p>
+        <a href="article-adhd.html" class="blog-link">Read article &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Emotional Quote Band ──────────────────────────────────────── -->
+<div class="emotion-band">
+  <div class="emotion-band-bg"></div>
+  <div class="emotion-band-overlay"></div>
+  <div class="emotion-band-content">
+    <span class="eq">🍵</span>
+    <blockquote>"When a child feels safe enough to be honest, healing becomes possible. That's the space we create — every single day."</blockquote>
+    <cite>— Nicole Henry, Founder, Tea of Therapy &amp; host of The Wellbeing Table podcast</cite>
+    <div class="emotion-band-btns">
+      <a href="children.html" class="eb-primary">Get support for your child &rarr;</a>
+      <a href="educators.html" class="eb-ghost">Partner with us</a>
+    </div>
+  </div>
+</div>
+
+<!-- ── CTA Band ─────────────────────────────────────────────────── -->
+<section class="cta-section">
+  <h2 class="reveal">Ready to transform <em>wellbeing</em> in your school?</h2>
+  <p class="cta-sub reveal">Join 14+ London primary and secondary schools already working with Tea of Therapy.</p>
+  <div class="cta-actions reveal">
+    <button onclick="document.getElementById('homeContactModal').classList.add('open')" class="btn-portal">Get in touch &rarr;</button>
+    <a href="children.html" class="btn-ghost">Get support for your child</a>
+  </div>
+</section>
+
+<!-- ── Footer ─────────────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="index.html" class="footer-logo">Tea of <span>Therapy</span></a>
+      <p>Where mental health meets everyday school life. Specialist children's counselling, embedded in primary and secondary schools across London.</p>
+      <p>London and Greater London areas</p>
+      <p style="margin-top:6px;">Company Reg. 12896692</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="educators.html">For Schools</a></li>
+        <li><a href="children.html">For Parents</a></li>
+        <li><a href="counsellors.html">Join as Counsellor</a></li>
+        <li><a href="https://amzn.eu/d/0aChn0KX" target="_blank" rel="noopener noreferrer">🎨 Colouring Book</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="https://thenicolehenry.com/podcast.html" target="_blank" rel="noopener">Podcast</a></li>
+        <li><a href="counsellors.html">For Counsellors</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="brochure.pdf">Download Brochure</a></li>
+        <li><a href="/teaportal/login">Counsellor Portal</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:hello@teaoftherapy.com">hello@teaoftherapy.com</a></li>
+        <li><a href="contact.html">Send a message</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Safeguarding Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Tea of Therapy CIC. Company Reg. 12896692. All rights reserved.</p>
+    <div style="display:flex;gap:20px;">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Safeguarding</a>
+      <a href="#">BACP Member</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Homepage Contact Modal ────────────────────────────────────── -->
+<div id="homeContactModal" style="position:fixed;inset:0;z-index:9999;align-items:center;justify-content:center;padding:20px;">
+  <div style="position:absolute;inset:0;background:rgba(45,61,38,0.6);backdrop-filter:blur(4px);" onclick="document.getElementById('homeContactModal').classList.remove('open')"></div>
+  <div style="position:relative;background:#fff;border-radius:24px;padding:44px 40px;max-width:520px;width:100%;box-shadow:0 32px 80px rgba(0,0,0,0.2);max-height:90vh;overflow-y:auto;">
+    <button onclick="document.getElementById('homeContactModal').classList.remove('open')" style="position:absolute;top:16px;right:20px;background:none;border:none;font-size:1.5rem;color:#888;cursor:pointer;line-height:1;">&times;</button>
+    <h3 style="font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:#3a3a3a;margin:0 0 6px;">Get in touch</h3>
+    <p style="font-size:0.88rem;color:#6b7280;margin:0 0 24px;">Tell us a little about yourself and we'll get back to you within one working day.</p>
+    <form id="homeContactForm" action="https://formspree.io/f/xrejlvrk" method="POST" style="display:flex;flex-direction:column;gap:14px;">
+      <div>
+        <label style="display:block;font-size:0.82rem;font-weight:600;color:#3a3a3a;margin-bottom:5px;">Your name <span style="color:#c0392b;">*</span></label>
+        <input type="text" name="name" required placeholder="Full name" style="width:100%;padding:11px 14px;border:1.5px solid #d1d5db;border-radius:10px;font-size:0.92rem;font-family:'DM Sans',sans-serif;box-sizing:border-box;outline:none;transition:border-color 0.2s;" onfocus="this.style.borderColor='#7a9e65'" onblur="this.style.borderColor='#d1d5db'" />
+      </div>
+      <div>
+        <label style="display:block;font-size:0.82rem;font-weight:600;color:#3a3a3a;margin-bottom:5px;">Email address <span style="color:#c0392b;">*</span></label>
+        <input type="email" name="email" required placeholder="you@example.com" style="width:100%;padding:11px 14px;border:1.5px solid #d1d5db;border-radius:10px;font-size:0.92rem;font-family:'DM Sans',sans-serif;box-sizing:border-box;outline:none;transition:border-color 0.2s;" onfocus="this.style.borderColor='#7a9e65'" onblur="this.style.borderColor='#d1d5db'" />
+      </div>
+      <div>
+        <label style="display:block;font-size:0.82rem;font-weight:600;color:#3a3a3a;margin-bottom:5px;">I am a… <span style="color:#c0392b;">*</span></label>
+        <select name="role" required style="width:100%;padding:11px 14px;border:1.5px solid #d1d5db;border-radius:10px;font-size:0.92rem;font-family:'DM Sans',sans-serif;box-sizing:border-box;outline:none;background:#fff;transition:border-color 0.2s;" onfocus="this.style.borderColor='#7a9e65'" onblur="this.style.borderColor='#d1d5db'">
+          <option value="">Select one…</option>
+          <option value="School / SLT">School / SLT</option>
+          <option value="Parent or carer">Parent or carer</option>
+          <option value="Counsellor">Counsellor</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div>
+        <label style="display:block;font-size:0.82rem;font-weight:600;color:#3a3a3a;margin-bottom:5px;">Message <span style="color:#c0392b;">*</span></label>
+        <textarea name="message" required rows="4" placeholder="How can we help?" style="width:100%;padding:11px 14px;border:1.5px solid #d1d5db;border-radius:10px;font-size:0.92rem;font-family:'DM Sans',sans-serif;box-sizing:border-box;outline:none;resize:vertical;transition:border-color 0.2s;" onfocus="this.style.borderColor='#7a9e65'" onblur="this.style.borderColor='#d1d5db'"></textarea>
+      </div>
+      <button type="submit" style="padding:14px;background:#2d3d26;color:#fff;border:none;border-radius:100px;font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:600;cursor:pointer;margin-top:4px;transition:background 0.2s;">Send message &rarr;</button>
+      <p style="font-size:0.78rem;color:#9ca3af;text-align:center;margin:0;">We aim to respond within one working day.</p>
+    </form>
+    <div id="homeContactSuccess" style="display:none;text-align:center;padding:20px 0;">
+      <div style="font-size:2.5rem;margin-bottom:12px;">🍵</div>
+      <h3 style="font-size:1.1rem;font-weight:700;color:#3a3a3a;margin:0 0 8px;">Message received!</h3>
+      <p style="font-size:0.9rem;color:#6b7280;margin:0;">Thank you for getting in touch. We'll be back with you within one working day.</p>
+    </div>
+  </div>
+</div>
+<style>
+  #homeContactModal { display: none; }
+  #homeContactModal.open { display: flex; }
+</style>
+
+<script>
+  // ── Scroll reveal ──────────────────────────────────────────────
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('on'), i * 70);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => io.observe(el));
+
+  // ── Nav shadow ─────────────────────────────────────────────────
+  window.addEventListener('scroll', () => {
+    document.getElementById('site-nav').style.boxShadow =
+      window.scrollY > 40 ? '0 4px 28px rgba(58,58,58,0.07)' : 'none';
+  }, { passive: true });
+
+  // ── Hamburger ──────────────────────────────────────────────────
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+    });
+  });
+  window.addEventListener('scroll', () => {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+  }, { passive: true });
+
+  // ── Active nav ─────────────────────────────────────────────────
+  (function() {
+    const path = window.location.pathname.split('/').pop() || 'index.html';
+    document.querySelectorAll('.nav-links a, .mobile-menu a').forEach(a => {
+      const href = a.getAttribute('href').split('/').pop();
+      if (href === path) a.classList.add('active');
+    });
+  })();
+
+  // ── Count-up animation ─────────────────────────────────────────
+  function animateCount(el) {
+    const text  = el.textContent.trim();
+    const num   = parseFloat(text.replace(/[^0-9.]/g, ''));
+    const suffix = text.replace(/[0-9.]/g, '');
+    if (isNaN(num)) return;
+    const duration = 1800, steps = 60;
+    const step = num / steps;
+    let current = 0, tick = 0;
+    const timer = setInterval(() => {
+      tick++;
+      current = Math.min(step * tick, num);
+      const display = Number.isInteger(num) ? Math.round(current) : current.toFixed(1);
+      el.textContent = display + suffix;
+      if (tick >= steps) clearInterval(timer);
+    }, duration / steps);
+  }
+  const countIO = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        animateCount(e.target);
+        countIO.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.trust-num').forEach(el => countIO.observe(el));
+
+  // ── Testimonial slider ─────────────────────────────────────────
+  (function() {
+    const track   = document.getElementById('tsliderTrack');
+    const dotsWrap = document.getElementById('tDots');
+    if (!track) return;
+    const cards   = track.querySelectorAll('.tcard');
+    const total   = cards.length;
+    let current   = 0, autoTimer;
+
+    // Build dots
+    cards.forEach((_, i) => {
+      const d = document.createElement('button');
+      d.className = 'tslider-dot' + (i === 0 ? ' active' : '');
+      d.setAttribute('aria-label', 'Slide ' + (i + 1));
+      d.addEventListener('click', () => goTo(i));
+      dotsWrap.appendChild(d);
+    });
+
+    function goTo(n) {
+      current = (n + total) % total;
+      track.style.transform = `translateX(-${current * 100}%)`;
+      dotsWrap.querySelectorAll('.tslider-dot').forEach((d, i) => {
+        d.classList.toggle('active', i === current);
+      });
+      resetAuto();
+    }
+
+    function resetAuto() {
+      clearInterval(autoTimer);
+      autoTimer = setInterval(() => goTo(current + 1), 5000);
+    }
+
+    document.getElementById('tPrev').addEventListener('click', () => goTo(current - 1));
+    document.getElementById('tNext').addEventListener('click', () => goTo(current + 1));
+
+    // Swipe support
+    let startX = 0;
+    track.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+    track.addEventListener('touchend', e => {
+      const diff = startX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 50) goTo(diff > 0 ? current + 1 : current - 1);
+    });
+
+    resetAuto();
+  })();
+
+  // ── Homepage contact modal ─────────────────────────────────────
+  document.getElementById('homeContactForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const btn = this.querySelector('button[type="submit"]');
+    btn.textContent = 'Sending…';
+    btn.disabled = true;
+    try {
+      const res = await fetch(this.action, {
+        method: 'POST',
+        body: new FormData(this),
+        headers: { 'Accept': 'application/json' }
+      });
+      if (res.ok) {
+        this.style.display = 'none';
+        document.getElementById('homeContactSuccess').style.display = 'block';
+      } else {
+        btn.textContent = 'Try again';
+        btn.disabled = false;
+      }
+    } catch {
+      btn.textContent = 'Try again';
+      btn.disabled = false;
+    }
+  });
+
+  // ── Parallax on emotion band bg ────────────────────────────────
+  const emotionBg = document.querySelector('.emotion-band-bg');
+  if (emotionBg) {
+    window.addEventListener('scroll', () => {
+      const band = document.querySelector('.emotion-band');
+      if (!band) return;
+      const rect = band.getBoundingClientRect();
+      const offset = rect.top / window.innerHeight;
+      emotionBg.style.transform = `scale(1.05) translateY(${offset * 30}px)`;
+    }, { passive: true });
+  }
+</script>
+</body>
+</html>
