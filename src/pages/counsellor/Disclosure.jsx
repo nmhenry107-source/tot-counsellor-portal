@@ -165,12 +165,11 @@ export default function Disclosure() {
             className="btn-primary w-full py-3 mt-2"
             onClick={handleSave}
           >
-            {saved ? '✓ Saved — returning to today…' : 'Send to DSL and save'}
+            {saved ? '✓ Saved — email sent to DSL…' : 'Save and email DSL'}
           </button>
 
           <p className="text-xs" style={{ color: '#a0998f' }}>
-            The DSL gets a secure link to a formatted record, ready to add to the school's system.
-            Speaking to the DSL in person still comes first.
+            A formatted record is emailed to the school's DSL automatically. Speaking to the DSL in person still comes first.
           </p>
         </div>
       </div>

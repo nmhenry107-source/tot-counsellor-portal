@@ -25,11 +25,6 @@ import AdminDisclosures from './pages/admin/Disclosures'
 import AdminReports     from './pages/admin/Reports'
 import ExportData       from './pages/admin/ExportData'
 
-// School
-import SchoolOverview     from './pages/school/Overview'
-import SchoolReferrals    from './pages/school/Referrals'
-import SchoolSafeguarding from './pages/school/Safeguarding'
-import SchoolReports      from './pages/school/Reports'
 
 function ProtectedRoute({ children, roles }) {
   const { user, loading } = useAuth()
@@ -49,7 +44,6 @@ function ProtectedRoute({ children, roles }) {
 
   if (roles && !roles.includes(user.role)) {
     if (user.role === 'admin') return <Navigate to="/teaportal/admin/overview" replace />
-    if (user.role === 'school') return <Navigate to="/teaportal/school/overview" replace />
     return <Navigate to="/teaportal/counsellor/today" replace />
   }
 
@@ -66,8 +60,7 @@ function PortalRoot() {
     )
   }
   if (!user) return <Navigate to="/teaportal/login" replace />
-  if (user.role === 'admin')  return <Navigate to="/teaportal/admin/overview" replace />
-  if (user.role === 'school') return <Navigate to="/teaportal/school/overview" replace />
+  if (user.role === 'admin') return <Navigate to="/teaportal/admin/overview" replace />
   return <Navigate to="/teaportal/counsellor/today" replace />
 }
 
@@ -119,22 +112,7 @@ export default function App() {
         </ProtectedRoute>
       } />
 
-      {/* School */}
-      <Route path="/teaportal/school/*" element={
-        <ProtectedRoute roles={['school', 'admin']}>
-          <Layout>
-            <Routes>
-              <Route path="overview"      element={<SchoolOverview />} />
-              <Route path="referrals"    element={<SchoolReferrals />} />
-              <Route path="safeguarding" element={<SchoolSafeguarding />} />
-              <Route path="reports"      element={<SchoolReports />} />
-              <Route path="*"            element={<Navigate to="/teaportal/school/overview" replace />} />
-            </Routes>
-          </Layout>
-        </ProtectedRoute>
-      } />
-
-      <Route path="*" element={<Navigate to="/teaportal" replace />} />
+<Route path="*" element={<Navigate to="/teaportal" replace />} />
     </Routes>
   )
 }

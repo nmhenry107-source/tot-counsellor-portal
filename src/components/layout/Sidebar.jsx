@@ -19,22 +19,11 @@ const ADMIN_NAV = [
   { label: 'Export data',    to: '/teaportal/admin/export' },
 ]
 
-const SCHOOL_NAV = [
-  { label: 'Overview',       to: '/teaportal/school/overview' },
-  { label: 'Referrals',      to: '/teaportal/school/referrals' },
-  { label: 'Safeguarding',   to: '/teaportal/school/safeguarding' },
-  { label: 'Reports',        to: '/teaportal/school/reports' },
-]
-
 export default function Sidebar() {
   const { user, signOut } = useAuth()
   const navigate = useNavigate()
 
-  const nav = user?.role === 'admin'
-    ? ADMIN_NAV
-    : user?.role === 'school'
-    ? SCHOOL_NAV
-    : COUNSELLOR_NAV
+  const nav = user?.role === 'admin' ? ADMIN_NAV : COUNSELLOR_NAV
 
   const handleSignOut = async () => {
     await signOut()
@@ -45,11 +34,7 @@ export default function Sidebar() {
     ? user.name.split(' ').map((n, i) => i === 0 ? n : n[0] + '.').join(' ')
     : '—'
 
-  const roleLabel = user?.role === 'admin'
-    ? 'Admin'
-    : user?.role === 'school'
-    ? (user.sub_role === 'teacher' ? 'Teacher' : 'DSL / Head')
-    : 'Counsellor'
+  const roleLabel = user?.role === 'admin' ? 'Admin' : 'Counsellor'
 
   return (
     <aside
