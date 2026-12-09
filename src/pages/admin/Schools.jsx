@@ -1,65 +1,13 @@
 import React, { useState } from 'react'
 import { X, Send, Copy, Check, Mail } from 'lucide-react'
 
-const COUNSELLORS = [
-  { id: 'c-1', name: 'Nicole Browne' },
-  { id: 'c-2', name: 'Nicole Henry' },
-]
+const COUNSELLORS = []
 
 const CURRENT_YEAR = 2026
 
 const makeToken = () => Math.random().toString(36).slice(2, 10).toUpperCase()
 
-const INITIAL_SCHOOLS = [
-  {
-    id: 1,
-    name: 'Greenwood Primary',
-    type: 'Primary',
-    package: 'Full day · 5 children',
-    counsellorId: 'c-1',
-    activeChildren: 5,
-    waitingChildren: 2,
-    nextSession: 'Tue 10 Dec',
-    status: 'Active',
-    dslEmail: 'dsl@greenwood.sch.uk',
-    teacherEmail: '',
-    feedbackLinks: [
-      {
-        id: 'fb-1', year: 2026, term: 'Autumn 2026',
-        sentDate: '15 Oct 2026', dslEmail: 'dsl@greenwood.sch.uk',
-        token: 'AX7KP2QM',
-      },
-    ],
-  },
-  {
-    id: 2,
-    name: "St Mary's C of E",
-    type: 'Primary',
-    package: 'Half day · 3 children',
-    counsellorId: 'c-1',
-    activeChildren: 3,
-    waitingChildren: 1,
-    nextSession: 'Thu 12 Dec',
-    status: 'Active',
-    dslEmail: 'dsl@stmarys.sch.uk',
-    teacherEmail: '',
-    feedbackLinks: [],
-  },
-  {
-    id: 3,
-    name: 'Riverside Academy',
-    type: 'Secondary',
-    package: 'Full day · 5 children',
-    counsellorId: null,
-    activeChildren: 0,
-    waitingChildren: 0,
-    nextSession: '—',
-    status: 'Onboarding',
-    dslEmail: '',
-    teacherEmail: '',
-    feedbackLinks: [],
-  },
-]
+const INITIAL_SCHOOLS = []
 
 const PACKAGES     = ['Half day · 3 children', 'Full day · 5 children', '1.5 days · 8 children', '2 days · 10 children']
 const TYPES        = ['Primary', 'Secondary', 'Through school', 'Special', 'Independent']

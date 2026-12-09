@@ -1,29 +1,4 @@
-const DISCLOSURES = [
-  {
-    id: 1,
-    code: 'GRN-016',
-    date: '14 Nov 2024',
-    sharedBy: 'Nicole B.',
-    category: 'Emotional abuse',
-    dslNotified: true,
-    dslTime: '14 Nov · 3:45pm',
-    followUp: 'Referred to social services',
-    nextReview: '21 Nov 2024',
-    closed: false,
-  },
-  {
-    id: 2,
-    code: 'GRN-012',
-    date: '28 Oct 2024',
-    sharedBy: 'Nicole B.',
-    category: 'Self-harm risk',
-    dslNotified: true,
-    dslTime: '28 Oct · 2:00pm',
-    followUp: 'Parental meeting arranged. CAMHS referral made.',
-    nextReview: null,
-    closed: true,
-  },
-]
+const DISCLOSURES = []
 
 export default function SchoolSafeguarding() {
   return (

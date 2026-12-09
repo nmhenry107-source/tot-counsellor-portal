@@ -1,44 +1,4 @@
-const DISCLOSURES = [
-  {
-    id: 1,
-    code: 'GRN-016',
-    school: 'Greenwood Primary',
-    counsellor: 'Nicole B.',
-    date: '14 Nov 2024',
-    category: 'Emotional abuse',
-    dslNotified: true,
-    followUp: 'Referred to social services',
-    nextReview: '21 Nov 2024',
-    closed: false,
-    urgent: true,
-  },
-  {
-    id: 2,
-    code: 'GRN-012',
-    school: 'Greenwood Primary',
-    counsellor: 'Nicole B.',
-    date: '28 Oct 2024',
-    category: 'Self-harm risk',
-    dslNotified: true,
-    followUp: 'Parental meeting arranged. CAMHS referral made.',
-    nextReview: null,
-    closed: true,
-    urgent: false,
-  },
-  {
-    id: 3,
-    code: 'STM-007',
-    school: 'St Mary\'s C of E',
-    counsellor: 'Nicole B.',
-    date: '1 Oct 2024',
-    category: 'Neglect',
-    dslNotified: true,
-    followUp: 'Early help assessment opened.',
-    nextReview: null,
-    closed: true,
-    urgent: false,
-  },
-]
+const DISCLOSURES = []
 
 export default function AdminDisclosures() {
   return (

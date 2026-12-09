@@ -1,17 +1,13 @@
 import { useAuth } from '../../contexts/AuthContext'
 
 const STATS = [
-  { label: 'Children currently seen', value: '8', note: 'this term' },
-  { label: 'Sessions completed', value: '24', note: 'this term' },
-  { label: 'Attendance rate', value: '89%', note: 'counselling sessions' },
-  { label: 'Avg wellbeing change', value: '+1.4', note: 'opening → closing score', highlight: true },
+  { label: 'Children currently seen', value: '—', note: 'this term' },
+  { label: 'Sessions completed', value: '—', note: 'this term' },
+  { label: 'Attendance rate', value: '—', note: 'counselling sessions' },
+  { label: 'Avg wellbeing change', value: '—', note: 'opening → closing score', highlight: true },
 ]
 
-const RECENT_REFERRALS = [
-  { code: 'GRN-021', year: 'Year 4', date: '2 Dec', status: 'Waiting', statusClass: 'badge-amber' },
-  { code: 'GRN-019', year: 'Year 7', date: '18 Nov', status: 'Active', statusClass: 'badge-green' },
-  { code: 'GRN-016', year: 'Year 3', date: '10 Nov', status: 'Active', statusClass: 'badge-green' },
-]
+const RECENT_REFERRALS = []
 
 export default function SchoolOverview() {
   const { user } = useAuth()
@@ -58,11 +54,11 @@ export default function SchoolOverview() {
                 className="rounded-full flex items-center justify-center shrink-0 font-bold text-sm"
                 style={{ width: 44, height: 44, background: '#c6d9b5', color: '#2d3d26' }}
               >
-                NB
+                —
               </div>
               <div>
-                <div className="font-semibold text-sm" style={{ color: '#3a3a3a' }}>Nicole Browne</div>
-                <div className="text-xs mt-0.5" style={{ color: '#6a655f' }}>Integrative counsellor · BACP member</div>
+                <div className="font-semibold text-sm" style={{ color: '#3a3a3a' }}>Your counsellor</div>
+                <div className="text-xs mt-0.5" style={{ color: '#6a655f' }}>Details will appear once assigned</div>
               </div>
             </div>
             <div className="space-y-2">

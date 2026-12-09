@@ -3,22 +3,15 @@ import jsPDF from 'jspdf'
 import autoTable from 'jspdf-autotable'
 
 const ALL_KPI = [
-  { label: 'Children seen', value: '19', sub: 'this term' },
-  { label: 'Sessions completed', value: '62', sub: 'this term' },
-  { label: 'Avg attendance rate', value: '89%', sub: 'counselling sessions' },
-  { label: 'Avg wellbeing change', value: '+2.4', sub: 'opening → closing', highlight: true },
-  { label: 'School attendance improvement', value: '+2.9%', sub: 'half-term before vs after', highlight: true },
-  { label: 'Behaviour incidents reduction', value: '−2.0', sub: 'per pupil per term avg', highlight: true },
+  { label: 'Children seen', value: '—', sub: 'this term' },
+  { label: 'Sessions completed', value: '—', sub: 'this term' },
+  { label: 'Avg attendance rate', value: '—', sub: 'counselling sessions' },
+  { label: 'Avg wellbeing change', value: '—', sub: 'opening → closing', highlight: true },
+  { label: 'School attendance improvement', value: '—', sub: 'half-term before vs after', highlight: true },
+  { label: 'Behaviour incidents reduction', value: '—', sub: 'per pupil per term avg', highlight: true },
 ]
 
-const SCHOOL_BREAKDOWN = [
-  { school: 'Greenwood Primary',  children: 8, sessions: 24, wellbeing: '+2.6', attendance: '+3.2%',
-    kpi: { children: '8', sessions: '24', rate: '91%', wellbeing: '+2.6', school_att: '+3.2%', behaviour: '−2.1' } },
-  { school: "St Mary's C of E",   children: 7, sessions: 21, wellbeing: '+2.1', attendance: '+2.5%',
-    kpi: { children: '7', sessions: '21', rate: '86%', wellbeing: '+2.1', school_att: '+2.5%', behaviour: '−1.8' } },
-  { school: 'Riverside Academy',  children: 4, sessions: 17, wellbeing: '+2.5', attendance: '+3.0%',
-    kpi: { children: '4', sessions: '17', rate: '88%', wellbeing: '+2.5', school_att: '+3.0%', behaviour: '−2.1' } },
-]
+const SCHOOL_BREAKDOWN = []
 
 const SCHOOLS = ['All schools', ...SCHOOL_BREAKDOWN.map(s => s.school)]
 const TERM    = 'Autumn term 2026'

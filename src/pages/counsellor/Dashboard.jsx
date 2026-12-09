@@ -1,21 +1,9 @@
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../contexts/AuthContext'
 
-const TODAY_SESSIONS = [
-  { time: '9:00',  code: 'GRN-014', year: 'Year 5', session: 4, total: 8, type: 'normal',   room: null },
-  { time: '10:00', code: 'GRN-021', year: 'Year 3', session: 1, total: 8, type: 'opening',  room: null },
-  { time: '11:15', code: 'GRN-009', year: 'Year 6', session: 8, total: 8, type: 'closing',  room: null },
-  { time: '13:30', code: 'GRN-017', year: 'Year 4', session: 2, total: 8, type: 'normal',   room: 'Willow' },
-  { time: '14:30', code: 'GRN-012', year: 'Year 6', session: 6, total: 8, type: 'normal',   room: 'Willow' },
-  { time: '15:30', code: null,      year: null,     session: null, total: null, type: 'liaison', room: null },
-]
+const TODAY_SESSIONS = []
 
-const TODO_ITEMS = [
-  { type: 'urgent', title: 'Disclosure follow-up', desc: 'GRN-017 · check what action the DSL took (logged Thursday)' },
-  { type: 'normal', title: 'Session notes',         desc: 'GRN-012 and GRN-005 from last week' },
-  { type: 'normal', title: 'Get attendance data',   desc: 'GRN-021 before first session (ask the attendance officer)' },
-  { type: 'normal', title: 'Half-term progress notes', desc: 'Due Friday 12 February for all 9 children' },
-]
+const TODO_ITEMS = []
 
 function getGreeting() {
   const h = new Date().getHours()
@@ -43,7 +31,7 @@ export default function CounsellorDashboard() {
             Thank you for turning up with patience, warmth and hope. It shows.
           </p>
           <p className="text-sm mt-1" style={{ color: '#6a655f' }}>
-            Greenfield Primary · Full day · {dayName} {dateStr}
+            {dayName} {dateStr}
           </p>
         </div>
         <button

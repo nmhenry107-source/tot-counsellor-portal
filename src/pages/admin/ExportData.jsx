@@ -9,7 +9,7 @@ const EXPORT_TYPES = [
   { id: 'feedback', label: 'School feedback', desc: 'DSL and teacher feedback responses received via the feedback form link.' },
 ]
 
-const SCHOOLS = ['All schools', 'Greenwood Primary', "St Mary's C of E", 'Riverside Academy']
+const SCHOOLS = ['All schools']
 
 export default function ExportData() {
   const [selected, setSelected] = useState('kpi')

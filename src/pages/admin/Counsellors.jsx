@@ -1,44 +1,7 @@
 import { useState } from 'react'
 import { X } from 'lucide-react'
 
-const INITIAL_COUNSELLORS = [
-  {
-    id: 1,
-    name: 'Nicole Browne',
-    initials: 'NB',
-    email: 'nmbrowne@hotmail.co.uk',
-    qualification: 'BA (Hons) Integrative Counselling',
-    membership: 'BACP',
-    membershipNo: 'BACP-123456',
-    schools: ['Greenwood Primary', 'St Mary\'s C of E'],
-    activeCaseload: 8,
-    lastSupervision: '5 Jan 2025',
-    nextSupervision: '2 Feb 2025',
-    supervisionHours: 1.5,
-    supervisionAllowance: 1.5,
-    dbsExpiry: 'Mar 2026',
-    status: 'Active',
-    checks: { dbs: true, insurance: true, references: true, qualification: true, membership: true },
-  },
-  {
-    id: 2,
-    name: 'Jordan Mills',
-    initials: 'JM',
-    email: 'jordan.mills@email.com',
-    qualification: 'MA Counselling & Psychotherapy',
-    membership: 'BACP',
-    membershipNo: 'BACP-789012',
-    schools: [],
-    activeCaseload: 0,
-    lastSupervision: '—',
-    nextSupervision: '—',
-    supervisionHours: 0,
-    supervisionAllowance: 1,
-    dbsExpiry: 'Oct 2026',
-    status: 'Interview',
-    checks: { dbs: true, insurance: false, references: false, qualification: true, membership: true },
-  },
-]
+const INITIAL_COUNSELLORS = []
 
 const CHECK_LABELS = {
   dbs: 'DBS check', insurance: 'Professional insurance', references: 'References',

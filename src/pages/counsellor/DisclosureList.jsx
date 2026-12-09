@@ -2,11 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useCounsellorSchool } from '../../contexts/CounsellorContext'
 
-const INITIAL_DISCLOSURES = [
-  { id: 1, code: 'GRN-017', date: 'Thu 7 Jan',  category: 'Emotional', status: 'Follow-up', schoolId: 'school-1' },
-  { id: 2, code: 'GRN-009', date: 'Mon 2 Nov',  category: 'Physical',  status: 'Closed',    schoolId: 'school-1' },
-  { id: 3, code: 'STM-007', date: 'Fri 15 Nov', category: 'Neglect',   status: 'Open',      schoolId: 'school-2' },
-]
+const INITIAL_DISCLOSURES = []
 
 const STATUS_STYLES = {
   'Open':      { bg: '#fee2e2', text: '#991b1b' },

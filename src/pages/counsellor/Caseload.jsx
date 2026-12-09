@@ -4,25 +4,9 @@ import { Search, X, FileText, CheckCircle, XCircle } from 'lucide-react'
 import { useAuth } from '../../contexts/AuthContext'
 import { useCounsellorSchool } from '../../contexts/CounsellorContext'
 
-const ALL_CHILDREN = [
-  // Greenwood Primary
-  { code: 'GRN-014', initials: 'A.B.', year: 'Year 5', issue: 'Friendships', session: 4, total: 8, status: 'active',  age: 9,  schoolId: 'school-1' },
-  { code: 'GRN-021', initials: 'M.T.', year: 'Year 3', issue: 'Anxiety',     session: 1, total: 8, status: 'active',  age: 8,  schoolId: 'school-1' },
-  { code: 'GRN-009', initials: 'E.K.', year: 'Year 6', issue: 'Bereavement', session: 8, total: 8, status: 'active',  age: 10, schoolId: 'school-1' },
-  { code: 'GRN-017', initials: 'J.P.', year: 'Year 4', issue: 'Family',      session: 2, total: 8, status: 'on hold', age: 9,  schoolId: 'school-1' },
-  { code: 'GRN-012', initials: 'S.H.', year: 'Year 6', issue: 'Self-esteem', session: 6, total: 8, status: 'active',  age: 11, schoolId: 'school-1' },
-  { code: 'GRN-005', initials: 'C.R.', year: 'Year 2', issue: 'Anger',       session: 3, total: 6, status: 'closed',  age: 7,  schoolId: 'school-1' },
-  // St Mary's C of E
-  { code: 'STM-003', initials: 'L.W.', year: 'Year 4', issue: 'Anxiety',     session: 2, total: 8, status: 'active',  age: 9,  schoolId: 'school-2' },
-  { code: 'STM-007', initials: 'P.A.', year: 'Year 5', issue: 'Family',      session: 5, total: 8, status: 'active',  age: 10, schoolId: 'school-2' },
-  { code: 'STM-011', initials: 'R.B.', year: 'Year 3', issue: 'Bullying',    session: 1, total: 8, status: 'on hold', age: 8,  schoolId: 'school-2' },
-]
+const ALL_CHILDREN = []
 
-const INITIAL_TODOS = [
-  { id: 1, type: 'urgent', title: 'Disclosure follow-up', desc: 'GRN-017 · check what action the DSL took (logged Thursday)', done: false },
-  { id: 2, type: 'normal', title: 'Session notes overdue', desc: 'GRN-012 and GRN-005 from last week', done: false },
-  { id: 3, type: 'normal', title: 'Get attendance data', desc: 'GRN-021 before first session (ask the attendance officer)', done: false },
-]
+const INITIAL_TODOS = []
 
 const STATUS_STYLES = {
   'active':  { bg: '#eef4e8', text: '#2d3d26', label: 'Active' },

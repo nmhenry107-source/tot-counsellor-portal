@@ -9,18 +9,9 @@ const KPI_TILES = [
   { label: 'School attendance change', value: '[+0%]',  highlight: true  },
 ]
 
-const SCHOOLS = [
-  { name: 'Riverside Primary',    pkg: 'One day',  counsellor: 'Amara J.', q: '4 of 6 replied' },
-  { name: 'Oakfield Academy',     pkg: 'Two days', counsellor: 'Daniel O.', q: 'Not sent yet' },
-  { name: "St Mark's C of E Primary", pkg: 'Half day', counsellor: 'Amara J.', q: '2 of 3 replied' },
-]
+const SCHOOLS = []
 
-const ATTENTION = [
-  { text: 'Disclosure follow-up overdue', sub: 'RIV-017 · Riverside Primary · Amara J.', urgent: true },
-  { text: 'Session notes overdue',         sub: '3 sessions · Oakfield Academy',           urgent: false },
-  { text: 'Supervision due',              sub: 'Daniel O. · last session 5 weeks ago',    urgent: false },
-  { text: 'Closing data missing',          sub: 'Attendance for 2 closed cases',           urgent: false },
-]
+const ATTENTION = []
 
 export default function AdminDashboard() {
   const navigate = useNavigate()
@@ -31,7 +22,7 @@ export default function AdminDashboard() {
       <div className="flex items-start justify-between mb-6">
         <div>
           <h1 className="page-title">Spring term overview</h1>
-          <p className="page-subtitle">All schools · Sample data for the mockup</p>
+          <p className="page-subtitle">All schools</p>
         </div>
         <button className="btn-dark shrink-0">Export KPI data</button>
       </div>
