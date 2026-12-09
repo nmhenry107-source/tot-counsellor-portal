@@ -1,8 +1,7 @@
 // Mock data for demo mode (used when Supabase is not configured)
 
 export const MOCK_USERS = [
-  { id: 'admin-1',       email: 'hello@teaoftherapy.com',  password: 'TotAdmin2025!',      role: 'admin',      name: 'Nicole Henry' },
-  { id: 'counsellor-1', email: 'nmhenry92@outlook.com',    password: 'TOTCounsellor2025!', role: 'counsellor', name: 'Nicole Browne', counsellor_id: 'c-1' },
+  { id: 'admin-1', email: 'hello@teaoftherapy.com', password: 'TotAdmin2025!', role: 'admin', name: 'Nicole Henry' },
 ]
 
 export const MOCK_SCHOOLS = []
