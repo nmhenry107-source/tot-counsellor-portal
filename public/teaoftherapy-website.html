@@ -1,0 +1,2188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tea of Therapy — Children's Wellbeing</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sage:       #9fbd84;
+    --sage-light: #c6d9b5;
+    --sage-dark:  #7a9e65;
+    --gold:       #d8b46a;
+    --blush:      #e8c7be;
+    --warm-dark:  #6a655f;
+    --charcoal:   #3a3a3a;
+    --coral:      #f28c52;
+    --coral-light:#f6a87a;
+    --cream:      #fff7ed;
+    --white:      #ffffff;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 0 60px;
+    height: 72px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255,247,237,0.94);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(159,189,132,0.18);
+    transition: box-shadow 0.3s;
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--charcoal);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .nav-logo .leaf { color: var(--sage); }
+
+  .nav-links {
+    display: flex;
+    gap: 34px;
+    list-style: none;
+    align-items: center;
+  }
+  .nav-links a {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--warm-dark);
+    text-decoration: none;
+    letter-spacing: 0.025em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--sage-dark); }
+
+  .nav-cta {
+    background: var(--charcoal) !important;
+    color: white !important;
+    padding: 10px 22px;
+    border-radius: 50px;
+    font-weight: 600 !important;
+    font-size: 0.85rem !important;
+    white-space: nowrap;
+    transition: background 0.2s, transform 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--sage-dark) !important; transform: translateY(-1px); }
+
+  /* Mobile hamburger */
+  .nav-hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 6px;
+    background: none;
+    border: none;
+    z-index: 200;
+  }
+  .nav-hamburger span {
+    display: block;
+    width: 24px; height: 2px;
+    background: var(--charcoal);
+    border-radius: 2px;
+    transition: all 0.3s ease;
+  }
+  .nav-hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+  .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+  .nav-hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 72px; left: 0; right: 0;
+    background: rgba(255,247,237,0.98);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(159,189,132,0.2);
+    padding: 24px 28px 32px;
+    z-index: 999;
+    flex-direction: column;
+    gap: 0;
+    box-shadow: 0 8px 40px rgba(58,58,58,0.1);
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--warm-dark);
+    text-decoration: none;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(106,101,95,0.1);
+    transition: color 0.2s;
+  }
+  .mobile-menu a:last-child { border-bottom: none; padding-bottom: 0; }
+  .mobile-menu a:hover { color: var(--sage-dark); }
+  .mobile-menu .mob-cta {
+    background: var(--charcoal);
+    color: white !important;
+    padding: 14px 24px;
+    border-radius: 50px;
+    text-align: center;
+    margin-top: 16px;
+    font-weight: 600;
+    border-bottom: none !important;
+  }
+  .mobile-menu .mob-cta:hover { background: var(--sage-dark) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    padding: 140px 60px 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-blob-1 {
+    position: absolute;
+    top: -180px; right: -180px;
+    width: 680px; height: 680px;
+    background: radial-gradient(circle, rgba(159,189,132,0.16) 0%, transparent 68%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .hero-blob-2 {
+    position: absolute;
+    bottom: -80px; left: 5%;
+    width: 420px; height: 420px;
+    background: radial-gradient(circle, rgba(232,199,190,0.22) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .hero-content { position: relative; z-index: 2; }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(159,189,132,0.13);
+    border: 1px solid rgba(159,189,132,0.38);
+    color: var(--sage-dark);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 7px 16px;
+    border-radius: 50px;
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.15s forwards;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 4.2vw, 3.8rem);
+    font-weight: 700;
+    line-height: 1.14;
+    color: var(--charcoal);
+    margin-bottom: 26px;
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.3s forwards;
+  }
+  .hero h1 em { font-style: italic; color: var(--sage); }
+
+  .hero-sub {
+    font-size: 1.08rem;
+    line-height: 1.78;
+    color: var(--warm-dark);
+    max-width: 490px;
+    margin-bottom: 44px;
+    font-weight: 300;
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.45s forwards;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.6s forwards;
+  }
+
+  .btn-primary {
+    background: var(--charcoal);
+    color: white;
+    padding: 15px 32px;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.93rem;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.25s ease;
+    letter-spacing: 0.02em;
+  }
+  .btn-primary:hover { background: var(--sage-dark); transform: translateY(-2px); box-shadow: 0 12px 30px rgba(122,158,101,0.3); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--charcoal);
+    padding: 15px 32px;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.93rem;
+    font-weight: 600;
+    border: 2px solid rgba(106,101,95,0.28);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.25s ease;
+  }
+  .btn-outline:hover { border-color: var(--sage); color: var(--sage-dark); transform: translateY(-2px); }
+
+  /* Hero visual */
+  .hero-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    animation: fadeIn 1.1s ease 0.4s forwards;
+  }
+
+  .card-stack {
+    position: relative;
+    width: 380px;
+    height: 470px;
+  }
+
+  .hcard {
+    position: absolute;
+    border-radius: 22px;
+    padding: 24px 26px;
+    box-shadow: 0 18px 50px rgba(58,58,58,0.1);
+  }
+
+  .hcard.main {
+    width: 310px;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--charcoal);
+    color: white;
+    text-align: center;
+    padding: 44px 32px;
+    z-index: 3;
+  }
+  .hcard.main .tea-icon { font-size: 2.6rem; display: block; margin-bottom: 16px; }
+  .hcard.main h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--cream);
+  }
+  .hcard.main p { font-size: 0.83rem; color: rgba(255,247,237,0.65); line-height: 1.65; }
+
+  .hcard.s1 { top: 6px; right: 6px; background: var(--sage); color: white; z-index: 2; width: 158px; --r: 3deg; }
+  .hcard.s2 { bottom: 16px; left: 2px; background: var(--gold); color: white; z-index: 2; width: 152px; --r: -2deg; }
+  .hcard.s3 { bottom: 72px; right: -4px; background: var(--blush); color: var(--charcoal); z-index: 2; width: 148px; --r: 1.5deg; }
+
+  .hcard .num { font-family: 'Playfair Display', serif; font-size: 2.1rem; font-weight: 700; display: block; }
+  .hcard .lbl { font-size: 0.76rem; opacity: 0.85; font-weight: 500; }
+  .hcard.s3 .num { color: var(--coral); font-size: 1.9rem; }
+  .hcard.s3 .lbl { color: var(--warm-dark); opacity: 1; }
+
+  /* ── CLIENTS STRIP ── */
+  .clients-section {
+    background: white;
+    padding: 52px 60px;
+    border-top: 1px solid rgba(106,101,95,0.07);
+    border-bottom: 1px solid rgba(106,101,95,0.07);
+    overflow: hidden;
+  }
+
+  .clients-label {
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(106,101,95,0.45);
+    margin-bottom: 32px;
+  }
+
+  .clients-track-wrap {
+    overflow: hidden;
+    mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+  }
+
+  .clients-track {
+    display: flex;
+    gap: 0;
+    animation: scroll-clients 36s linear infinite;
+    width: max-content;
+  }
+
+  .clients-track:hover { animation-play-state: paused; }
+
+  .client-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 44px;
+    border-right: 1px solid rgba(106,101,95,0.1);
+    min-width: 180px;
+    height: 64px;
+    transition: opacity 0.2s;
+    opacity: 0.55;
+    cursor: default;
+  }
+  .client-logo:hover { opacity: 1; }
+
+  .client-logo .logo-name {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--charcoal);
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+
+  .client-logo .logo-type {
+    font-size: 0.68rem;
+    color: var(--warm-dark);
+    font-weight: 400;
+    margin-top: 2px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .client-logo.accent-sage .logo-name { color: var(--sage-dark); }
+  .client-logo.accent-coral .logo-name { color: var(--coral); }
+  .client-logo.accent-gold .logo-name { color: #b8922e; }
+
+  @keyframes scroll-clients {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ── TRUST NUMBERS ── */
+  .trust-strip {
+    background: var(--cream);
+    padding: 64px 60px;
+    display: grid;
+    grid-template-columns: repeat(5,1fr);
+    gap: 0;
+    position: relative;
+  }
+  .trust-strip::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(159,189,132,0.06) 0%, rgba(232,199,190,0.08) 100%);
+    pointer-events: none;
+  }
+
+  .trust-item {
+    text-align: center;
+    padding: 0 24px;
+    border-right: 1px solid rgba(106,101,95,0.12);
+    position: relative;
+  }
+  .trust-item:last-child { border-right: none; }
+
+  .trust-item .n {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--charcoal);
+    display: block;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .trust-item .l {
+    font-size: 0.78rem;
+    color: var(--warm-dark);
+    font-weight: 400;
+    line-height: 1.4;
+  }
+
+  /* ── SECTION SHARED ── */
+  .section-label {
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 14px;
+    display: block;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.2vw, 2.7rem);
+    font-weight: 700;
+    line-height: 1.18;
+    color: var(--charcoal);
+    margin-bottom: 18px;
+  }
+  .section-sub {
+    font-size: 1rem;
+    line-height: 1.78;
+    color: var(--warm-dark);
+    font-weight: 300;
+    max-width: 500px;
+  }
+
+  /* ── PORTAL SECTION ── */
+  .portal-section {
+    background: linear-gradient(135deg, #1e2a1a 0%, #2d3d26 45%, #1a2820 100%);
+    padding: 110px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .portal-section::before {
+    content: '';
+    position: absolute;
+    top: -180px; right: -120px;
+    width: 620px; height: 620px;
+    background: radial-gradient(circle, rgba(159,189,132,0.13) 0%, transparent 65%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .portal-section::after {
+    content: '';
+    position: absolute;
+    bottom: -130px; left: -80px;
+    width: 480px; height: 480px;
+    background: radial-gradient(circle, rgba(216,180,106,0.07) 0%, transparent 65%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .portal-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .portal-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(159,189,132,0.14);
+    border: 1px solid rgba(159,189,132,0.32);
+    color: var(--sage-light);
+    font-size: 0.73rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 7px 16px;
+    border-radius: 50px;
+    margin-bottom: 22px;
+  }
+  .portal-section .section-label { color: var(--sage-light); }
+  .portal-section .section-title { color: #fff; font-size: clamp(1.9rem, 3vw, 2.6rem); }
+  .portal-section .section-title em { font-style: italic; color: var(--sage-light); }
+  .portal-section .section-sub { color: rgba(255,255,255,0.52); margin-bottom: 38px; }
+
+  .portal-features { display: flex; flex-direction: column; gap: 16px; margin-bottom: 42px; }
+  .portal-feature { display: flex; align-items: flex-start; gap: 14px; }
+  .pf-icon {
+    width: 40px; height: 40px; border-radius: 11px;
+    background: rgba(159,189,132,0.12);
+    border: 1px solid rgba(159,189,132,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0; margin-top: 1px;
+  }
+  .pf-text h4 { font-size: 0.93rem; font-weight: 600; color: #fff; margin-bottom: 3px; }
+  .pf-text p { font-size: 0.81rem; color: rgba(255,255,255,0.44); line-height: 1.55; font-weight: 300; }
+
+  .portal-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+
+  .btn-portal {
+    background: var(--sage);
+    color: white;
+    padding: 14px 30px;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.25s ease;
+  }
+  .btn-portal:hover { background: var(--sage-dark); transform: translateY(-2px); box-shadow: 0 12px 28px rgba(159,189,132,0.28); }
+
+  .btn-ghost {
+    background: transparent;
+    color: rgba(255,255,255,0.72);
+    padding: 14px 30px;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border: 1.5px solid rgba(255,255,255,0.2);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.25s ease;
+  }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.5); color: white; transform: translateY(-2px); }
+
+  /* Pricing */
+  .portal-pricing { display: flex; flex-direction: column; gap: 20px; position: relative; z-index: 1; }
+  .pricing-label {
+    font-size: 0.74rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: rgba(255,255,255,0.32); margin-bottom: 16px;
+  }
+
+  .plan {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 22px;
+    padding: 30px 34px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .plan:hover { background: rgba(255,255,255,0.07); border-color: rgba(159,189,132,0.3); transform: translateY(-3px); }
+  .plan.featured { background: rgba(159,189,132,0.1); border-color: rgba(159,189,132,0.4); }
+  .plan.featured::after {
+    content: '⭐ Most Popular';
+    position: absolute; top: 16px; right: 20px;
+    font-size: 0.7rem; font-weight: 700; color: var(--sage-light); letter-spacing: 0.05em;
+  }
+
+  .plan-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+  .plan-icon {
+    width: 46px; height: 46px; border-radius: 13px;
+    display: flex; align-items: center; justify-content: center; font-size: 1.3rem;
+    background: rgba(255,255,255,0.06);
+  }
+  .plan.featured .plan-icon { background: rgba(159,189,132,0.2); }
+  .plan-name { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 600; color: #fff; display: block; }
+  .plan-sub { font-size: 0.76rem; color: rgba(255,255,255,0.38); font-weight: 400; }
+  .plan-desc { font-size: 0.85rem; color: rgba(255,255,255,0.48); line-height: 1.65; margin-bottom: 18px; font-weight: 300; }
+  .plan-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .plan-list li { display: flex; align-items: center; gap: 10px; font-size: 0.81rem; color: rgba(255,255,255,0.58); }
+  .plan-list li::before { content: '✓'; color: var(--sage-light); font-weight: 700; font-size: 0.82rem; flex-shrink: 0; }
+
+  /* ── WHO WE SERVE ── */
+  .serve-section {
+    background: var(--charcoal);
+    padding: 100px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .serve-section::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -80px;
+    width: 480px; height: 480px;
+    background: radial-gradient(circle, rgba(159,189,132,0.07) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .serve-section .section-label { color: var(--sage-light); }
+  .serve-section .section-title { color: var(--cream); }
+  .serve-section .section-sub { color: rgba(255,247,237,0.55); }
+  .serve-head { max-width: 580px; margin-bottom: 64px; }
+
+  .serve-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 26px; }
+
+  .scard {
+    background: rgba(255,247,237,0.045);
+    border: 1px solid rgba(255,247,237,0.09);
+    border-radius: 24px;
+    padding: 42px 34px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.35s ease;
+    cursor: pointer;
+  }
+  .scard:hover { background: rgba(255,247,237,0.08); border-color: rgba(159,189,132,0.28); transform: translateY(-6px); }
+  .scard::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; border-radius: 24px 24px 0 0; }
+  .scard.schools::before { background: var(--sage); }
+  .scard.parents::before { background: var(--gold); }
+  .scard.counsellors::before { background: var(--coral); }
+
+  .scard-icon { width: 58px; height: 58px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.55rem; margin-bottom: 26px; }
+  .scard.schools .scard-icon { background: rgba(159,189,132,0.14); }
+  .scard.parents .scard-icon { background: rgba(216,180,106,0.14); }
+  .scard.counsellors .scard-icon { background: rgba(242,140,82,0.14); }
+
+  .scard h3 { font-family: 'Playfair Display', serif; font-size: 1.38rem; font-weight: 600; color: var(--cream); margin-bottom: 12px; }
+  .scard p { font-size: 0.9rem; line-height: 1.72; color: rgba(255,247,237,0.5); margin-bottom: 26px; font-weight: 300; }
+
+  .scard-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 30px; }
+  .scard-tag { font-size: 0.74rem; font-weight: 500; padding: 5px 13px; border-radius: 50px; border: 1px solid rgba(255,247,237,0.14); color: rgba(255,247,237,0.55); }
+
+  .scard-link { display: inline-flex; align-items: center; gap: 8px; font-size: 0.86rem; font-weight: 600; text-decoration: none; transition: gap 0.2s; }
+  .scard.schools .scard-link { color: var(--sage-light); }
+  .scard.parents .scard-link { color: var(--gold); }
+  .scard.counsellors .scard-link { color: var(--coral-light); }
+  .scard-link:hover { gap: 14px; }
+
+  /* ── SCHOOLS ── */
+  .schools-section {
+    background: var(--cream);
+    padding: 100px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    max-width: 100%;
+  }
+
+  .feat-list { list-style: none; margin-top: 32px; display: flex; flex-direction: column; gap: 22px; }
+  .feat-list li { display: flex; gap: 16px; align-items: flex-start; }
+  .feat-icon {
+    width: 38px; height: 38px; background: rgba(159,189,132,0.14); border-radius: 11px;
+    display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; margin-top: 2px;
+  }
+  .feat-text h4 { font-size: 0.93rem; font-weight: 600; color: var(--charcoal); margin-bottom: 4px; }
+  .feat-text p { font-size: 0.83rem; color: var(--warm-dark); line-height: 1.65; font-weight: 300; }
+
+  .school-visual { position: relative; }
+  .quote-card {
+    background: var(--sage);
+    border-radius: 26px;
+    padding: 50px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+  .quote-card::after {
+    content: '\201C';
+    position: absolute;
+    bottom: -36px; right: 24px;
+    font-family: 'Playfair Display', serif;
+    font-size: 14rem;
+    color: rgba(255,255,255,0.08);
+    line-height: 1;
+    pointer-events: none;
+  }
+  .quote-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.28rem;
+    font-style: italic;
+    line-height: 1.68;
+    margin-bottom: 22px;
+    position: relative;
+    z-index: 1;
+  }
+  .quote-author { font-size: 0.83rem; font-weight: 600; opacity: 0.78; position: relative; z-index: 1; }
+
+  .mini-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+  .mstat { background: white; border-radius: 16px; padding: 24px; text-align: center; box-shadow: 0 8px 28px rgba(58,58,58,0.06); }
+  .mstat .n { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--charcoal); display: block; }
+  .mstat .l { font-size: 0.76rem; color: var(--warm-dark); font-weight: 500; }
+
+  /* ── PARENTS ── */
+  .parent-section {
+    background: var(--blush);
+    padding: 100px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .parent-section::before {
+    content: '';
+    position: absolute;
+    top: -180px; left: -80px;
+    width: 560px; height: 560px;
+    background: radial-gradient(circle, rgba(242,140,82,0.08) 0%, transparent 65%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .parent-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; position: relative; z-index: 1; }
+
+  .form-card { background: white; border-radius: 28px; padding: 48px; box-shadow: 0 28px 72px rgba(58,58,58,0.1); }
+  .form-card h3 { font-family: 'Playfair Display', serif; font-size: 1.48rem; font-weight: 600; color: var(--charcoal); margin-bottom: 8px; }
+  .form-card > p { font-size: 0.87rem; color: var(--warm-dark); margin-bottom: 32px; line-height: 1.65; font-weight: 300; }
+
+  .field { margin-bottom: 16px; }
+  .field label { display: block; font-size: 0.78rem; font-weight: 600; color: var(--charcoal); margin-bottom: 6px; letter-spacing: 0.02em; }
+  .field input, .field select, .field textarea {
+    width: 100%; padding: 13px 17px;
+    border: 1.5px solid rgba(106,101,95,0.18); border-radius: 12px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: var(--charcoal);
+    background: var(--cream); transition: border-color 0.2s; outline: none; resize: none; appearance: none;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--sage); }
+
+  .form-btn {
+    width: 100%; background: var(--coral); color: white; padding: 15px;
+    border-radius: 12px; font-family: 'DM Sans', sans-serif; font-size: 0.94rem; font-weight: 600;
+    border: none; cursor: pointer; transition: all 0.25s; margin-top: 8px;
+  }
+  .form-btn:hover { background: #e07840; transform: translateY(-2px); box-shadow: 0 10px 28px rgba(242,140,82,0.32); }
+
+  /* ── COUNSELLORS ── */
+  .counsellors-section {
+    background: var(--cream);
+    padding: 100px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  .chip {
+    background: white; border: 1.5px solid rgba(159,189,132,0.28);
+    color: var(--warm-dark); font-size: 0.81rem; font-weight: 500;
+    padding: 8px 18px; border-radius: 50px; display: flex; align-items: center; gap: 6px;
+  }
+
+  .upload-zone {
+    border: 2px dashed rgba(159,189,132,0.38);
+    border-radius: 22px; padding: 50px; text-align: center;
+    background: rgba(159,189,132,0.04); transition: all 0.25s; cursor: pointer;
+  }
+  .upload-zone:hover { border-color: var(--sage); background: rgba(159,189,132,0.08); }
+  .upload-icon { font-size: 2.5rem; display: block; margin-bottom: 16px; }
+  .upload-zone h4 { font-size: 1rem; font-weight: 600; color: var(--charcoal); margin-bottom: 8px; }
+  .upload-zone p { font-size: 0.83rem; color: var(--warm-dark); font-weight: 300; }
+  .upload-btn {
+    display: inline-block; margin-top: 20px;
+    background: var(--sage); color: white; padding: 12px 28px; border-radius: 50px;
+    font-size: 0.87rem; font-weight: 600; cursor: pointer; transition: all 0.2s; border: none; font-family: 'DM Sans', sans-serif;
+  }
+  .upload-btn:hover { background: var(--sage-dark); transform: translateY(-1px); }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials-section {
+    background: white;
+    padding: 100px 60px;
+    text-align: center;
+  }
+  .testimonials-section .section-label,
+  .testimonials-section .section-title { text-align: center; }
+  .testimonials-section .section-sub { max-width: 520px; margin: 0 auto 60px; text-align: center; }
+
+  .tgrid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+
+  .tcard {
+    background: var(--cream);
+    border-radius: 22px;
+    padding: 36px 32px;
+    text-align: left;
+    border: 1px solid rgba(106,101,95,0.08);
+    transition: all 0.3s;
+  }
+  .tcard:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(58,58,58,0.07); }
+
+  .tcard-stars { color: var(--gold); font-size: 0.85rem; margin-bottom: 18px; letter-spacing: 2px; }
+  .tcard-text { font-family: 'Playfair Display', serif; font-size: 1rem; font-style: italic; line-height: 1.72; color: var(--charcoal); margin-bottom: 24px; }
+  .tcard-author { display: flex; align-items: center; gap: 12px; }
+  .tcard-avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; font-weight: 600; flex-shrink: 0;
+  }
+  .tcard-avatar.green  { background: rgba(159,189,132,0.2); color: var(--sage-dark); }
+  .tcard-avatar.gold   { background: rgba(216,180,106,0.2); color: #a07a20; }
+  .tcard-avatar.coral  { background: rgba(242,140,82,0.18); color: var(--coral); }
+  .tcard-name { font-size: 0.87rem; font-weight: 600; color: var(--charcoal); }
+  .tcard-role { font-size: 0.76rem; color: var(--warm-dark); font-weight: 400; margin-top: 2px; }
+
+  /* ── CONTACT SECTION ── */
+  .contact-section {
+    background: var(--cream);
+    padding: 100px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .contact-section::before {
+    content: '';
+    position: absolute;
+    bottom: -150px; right: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(159,189,132,0.1) 0%, transparent 65%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .contact-inner {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 80px;
+    align-items: start;
+    position: relative;
+    z-index: 1;
+  }
+  .contact-info { padding-top: 8px; }
+  .contact-info h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3vw, 2.6rem);
+    font-weight: 700;
+    color: var(--charcoal);
+    line-height: 1.2;
+    margin-bottom: 18px;
+  }
+  .contact-info h2 em { font-style: italic; color: var(--sage); }
+  .contact-info > p {
+    font-size: 0.97rem;
+    line-height: 1.78;
+    color: var(--warm-dark);
+    font-weight: 300;
+    margin-bottom: 40px;
+  }
+  .contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+  .contact-detail {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .contact-detail-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: rgba(159,189,132,0.12);
+    border: 1px solid rgba(159,189,132,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .contact-detail-text h4 {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--charcoal);
+    letter-spacing: 0.03em;
+    margin-bottom: 3px;
+  }
+  .contact-detail-text a,
+  .contact-detail-text p {
+    font-size: 0.9rem;
+    color: var(--warm-dark);
+    font-weight: 300;
+    text-decoration: none;
+    line-height: 1.5;
+  }
+  .contact-detail-text a:hover { color: var(--sage-dark); }
+
+  .contact-enquiry-types {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .enquiry-chip {
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 50px;
+    border: 1.5px solid rgba(159,189,132,0.3);
+    color: var(--warm-dark);
+    background: white;
+  }
+
+  /* Contact form card */
+  .contact-form-card {
+    background: white;
+    border-radius: 28px;
+    padding: 48px;
+    box-shadow: 0 24px 70px rgba(58,58,58,0.08);
+    border: 1px solid rgba(106,101,95,0.06);
+  }
+  .contact-form-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.45rem;
+    font-weight: 600;
+    color: var(--charcoal);
+    margin-bottom: 6px;
+  }
+  .contact-form-card > p {
+    font-size: 0.87rem;
+    color: var(--warm-dark);
+    font-weight: 300;
+    line-height: 1.6;
+    margin-bottom: 28px;
+  }
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .enquiry-type-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .enquiry-btn {
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 50px;
+    border: 1.5px solid rgba(106,101,95,0.2);
+    background: var(--cream);
+    color: var(--warm-dark);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+  }
+  .enquiry-btn:hover,
+  .enquiry-btn.active {
+    border-color: var(--sage);
+    background: rgba(159,189,132,0.1);
+    color: var(--sage-dark);
+  }
+  .contact-submit {
+    width: 100%;
+    background: var(--sage);
+    color: white;
+    padding: 16px;
+    border-radius: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: all 0.25s;
+    margin-top: 8px;
+    letter-spacing: 0.02em;
+  }
+  .contact-submit:hover {
+    background: var(--sage-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(159,189,132,0.32);
+  }
+  .form-note {
+    font-size: 0.76rem;
+    color: var(--warm-dark);
+    opacity: 0.6;
+    text-align: center;
+    margin-top: 12px;
+    font-weight: 300;
+  }
+  .form-success {
+    display: none;
+    text-align: center;
+    padding: 40px 20px;
+  }
+  .form-success .success-icon { font-size: 3rem; margin-bottom: 16px; display: block; }
+  .form-success h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--charcoal);
+    margin-bottom: 10px;
+  }
+  .form-success p { font-size: 0.9rem; color: var(--warm-dark); font-weight: 300; line-height: 1.65; }
+
+  /* ── CTA BAND ── */
+  .cta-section {
+    background: var(--charcoal);
+    padding: 90px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 50%, rgba(159,189,132,0.1) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .cta-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem,3.5vw,2.9rem);
+    font-weight: 700;
+    color: white;
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
+  }
+  .cta-section h2 em { font-style: italic; color: var(--sage-light); }
+  .cta-section p { font-size: 1rem; color: rgba(255,255,255,0.55); margin-bottom: 42px; font-weight: 300; position: relative; z-index: 1; }
+  .cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; position: relative; z-index: 1; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #282828;
+    padding: 72px 60px 40px;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    padding-bottom: 52px;
+    border-bottom: 1px solid rgba(255,247,237,0.08);
+  }
+  .footer-brand p {
+    font-size: 0.86rem; color: rgba(255,247,237,0.45); line-height: 1.72;
+    font-weight: 300; margin-top: 16px; max-width: 250px;
+  }
+  .footer-col h5 {
+    font-size: 0.76rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: rgba(255,247,237,0.35); margin-bottom: 20px;
+  }
+  .footer-col a {
+    display: block; font-size: 0.88rem; color: rgba(255,247,237,0.6);
+    text-decoration: none; margin-bottom: 12px; font-weight: 300; transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--sage-light); }
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center; padding-top: 28px;
+  }
+  .footer-bottom p { font-size: 0.8rem; color: rgba(255,247,237,0.28); font-weight: 300; }
+  .footer-bottom a { color: rgba(255,247,237,0.28); text-decoration: none; }
+  .footer-bottom a:hover { color: rgba(255,247,237,0.55); }
+  .footer-tea { font-size: 1.4rem; }
+
+  /* ── ABOUT SECTION ── */
+  .about-section {
+    background: white;
+    padding: 100px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .about-section::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -80px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(159,189,132,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .about-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .about-mission {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-style: italic;
+    line-height: 1.72;
+    color: var(--charcoal);
+    border-left: 3px solid var(--sage);
+    padding-left: 24px;
+    margin: 24px 0 32px;
+  }
+  .about-body {
+    font-size: 0.95rem;
+    line-height: 1.82;
+    color: var(--warm-dark);
+    font-weight: 300;
+    margin-bottom: 32px;
+  }
+  .approach-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 8px;
+  }
+  .approach-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 0.9rem;
+    color: var(--warm-dark);
+    font-weight: 300;
+    line-height: 1.6;
+  }
+  .approach-list li strong { color: var(--charcoal); font-weight: 600; }
+  .approach-dot {
+    width: 8px; height: 8px;
+    background: var(--sage);
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 7px;
+  }
+
+  /* THERAPY pillars */
+  .pillars-block {
+    background: var(--cream);
+    border-radius: 28px;
+    padding: 44px 40px;
+    border: 1px solid rgba(159,189,132,0.2);
+  }
+  .pillars-block h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--charcoal);
+    margin-bottom: 6px;
+  }
+  .pillars-block .pillars-sub {
+    font-size: 0.82rem;
+    color: var(--warm-dark);
+    font-weight: 300;
+    margin-bottom: 28px;
+    line-height: 1.5;
+  }
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 32px;
+  }
+  .pillar {
+    background: white;
+    border-radius: 14px;
+    padding: 18px 20px;
+    border: 1px solid rgba(106,101,95,0.08);
+    transition: all 0.25s;
+  }
+  .pillar:hover { border-color: rgba(159,189,132,0.4); transform: translateY(-2px); }
+  .pillar .letter {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--sage);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .pillar .word {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--charcoal);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .values-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 28px;
+  }
+  .val-chip {
+    background: white;
+    border: 1.5px solid rgba(159,189,132,0.3);
+    color: var(--warm-dark);
+    font-size: 0.79rem;
+    font-weight: 500;
+    padding: 6px 16px;
+    border-radius: 50px;
+  }
+
+  /* ── BLOG SECTION ── */
+  .blog-section {
+    background: var(--cream);
+    padding: 100px 60px;
+  }
+  .blog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 52px;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .blog-header-left { max-width: 500px; }
+  .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .blog-card {
+    background: white;
+    border-radius: 22px;
+    overflow: hidden;
+    border: 1px solid rgba(106,101,95,0.07);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+  }
+  .blog-card:hover { transform: translateY(-6px); box-shadow: 0 20px 52px rgba(58,58,58,0.09); }
+  .blog-card-img {
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .blog-card-img.bg-sage   { background: linear-gradient(135deg, rgba(159,189,132,0.22) 0%, rgba(198,217,181,0.35) 100%); }
+  .blog-card-img.bg-blush  { background: linear-gradient(135deg, rgba(232,199,190,0.35) 0%, rgba(246,168,122,0.2) 100%); }
+  .blog-card-img.bg-gold   { background: linear-gradient(135deg, rgba(216,180,106,0.22) 0%, rgba(232,199,190,0.25) 100%); }
+  .blog-card-img.bg-green  { background: linear-gradient(135deg, rgba(30,42,26,0.08) 0%, rgba(159,189,132,0.18) 100%); }
+  .blog-card-img.bg-coral  { background: linear-gradient(135deg, rgba(242,140,82,0.15) 0%, rgba(232,199,190,0.25) 100%); }
+
+  .blog-tag {
+    position: absolute;
+    top: 14px; left: 14px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 50px;
+    background: white;
+    color: var(--warm-dark);
+  }
+  .blog-body { padding: 24px 26px 28px; flex: 1; display: flex; flex-direction: column; }
+  .blog-date { font-size: 0.74rem; color: var(--warm-dark); font-weight: 400; margin-bottom: 10px; opacity: 0.7; }
+  .blog-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--charcoal);
+    line-height: 1.45;
+    margin-bottom: 12px;
+    flex: 1;
+  }
+  .blog-excerpt {
+    font-size: 0.83rem;
+    color: var(--warm-dark);
+    line-height: 1.65;
+    font-weight: 300;
+    margin-bottom: 18px;
+  }
+  .blog-read {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--sage-dark);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: gap 0.2s;
+  }
+  .blog-card:hover .blog-read { gap: 10px; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes cardFloat {
+    0%,100% { transform: translateY(0) rotate(var(--r,0deg)); }
+    50%      { transform: translateY(-9px) rotate(var(--r,0deg)); }
+  }
+
+  .hcard.s1 { --r: 3deg; animation: cardFloat 6s ease-in-out 0s infinite; }
+  .hcard.s2 { --r: -2deg; animation: cardFloat 6s ease-in-out 2s infinite; }
+  .hcard.s3 { --r: 1.5deg; animation: cardFloat 6s ease-in-out 4s infinite; }
+  .hcard.main { animation: cardFloat 8s ease-in-out 1s infinite; --r: 0deg; }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+  .reveal.on { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    nav { padding: 0 32px; }
+    .hero, .portal-inner, .schools-section, .parent-inner, .counsellors-section { grid-template-columns: 1fr; gap: 48px; }
+    .hero { padding: 110px 32px 72px; min-height: auto; }
+    .hero-visual { display: none; }
+    .serve-grid { grid-template-columns: 1fr 1fr; }
+    .trust-strip { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .trust-item { border-right: none; border-bottom: 1px solid rgba(106,101,95,0.1); padding: 20px 0; }
+    .trust-item:last-child, .trust-item:nth-child(3) { border-bottom: none; }
+    .tgrid { grid-template-columns: 1fr 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+    section, .portal-section, .serve-section, .schools-section,
+    .parent-section, .counsellors-section, .testimonials-section, .cta-section,
+    .about-section, .blog-section, .contact-section { padding: 72px 32px; }
+    .contact-inner { grid-template-columns: 1fr; gap: 48px; }
+    .form-row { grid-template-columns: 1fr; }
+    .clients-section { padding: 44px 32px; }
+    .portal-inner { gap: 52px; }
+    .about-inner { grid-template-columns: 1fr; gap: 48px; }
+    .blog-grid { grid-template-columns: 1fr 1fr; }
+    .pillars-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  @media (max-width: 860px) {
+    .nav-links { display: none; }
+    .nav-hamburger { display: flex; }
+    nav { padding: 0 24px; }
+  }
+
+  @media (max-width: 680px) {
+    nav { padding: 0 20px; }
+    .hero { padding: 90px 20px 60px; }
+    .serve-grid, .tgrid { grid-template-columns: 1fr; }
+    .trust-strip { grid-template-columns: repeat(2, 1fr); gap: 0; }
+    .trust-item { border-right: none; border-bottom: 1px solid rgba(106,101,95,0.09); padding: 20px 12px; }
+    .footer-top { grid-template-columns: 1fr; }
+    section, .portal-section, .serve-section, .schools-section,
+    .parent-section, .counsellors-section, .testimonials-section, .cta-section,
+    .about-section, .blog-section, .contact-section { padding: 60px 20px; }
+    .contact-form-card { padding: 32px 24px; }
+    .clients-section { padding: 36px 20px; }
+    .cta-btns { flex-direction: column; align-items: center; }
+    .cta-btns a { width: 100%; justify-content: center; }
+    .blog-grid { grid-template-columns: 1fr; }
+    .pillars-grid { grid-template-columns: 1fr 1fr; }
+    .blog-header { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="site-nav">
+  <a href="#" class="nav-logo">Tea of Therapy <span class="leaf">🍵</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#portal">TEA Portal</a></li>
+    <li><a href="#schools">For Schools</a></li>
+    <li><a href="#parents">For Parents</a></li>
+    <li><a href="#counsellors">Join the Team</a></li>
+    <li><a href="#contact" class="nav-cta">Get in Touch</a></li>
+  </ul>
+  <button class="nav-hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" class="mob-link">About</a>
+  <a href="#portal" class="mob-link">TEA Portal</a>
+  <a href="#schools" class="mob-link">For Schools</a>
+  <a href="#parents" class="mob-link">For Parents</a>
+  <a href="#counsellors" class="mob-link">Join the Team</a>
+  <a href="#contact" class="mob-cta">Get in Touch →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-blob-1"></div>
+  <div class="hero-blob-2"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">🍵 Children's Wellbeing Specialists</div>
+    <h1>Where <em>mental health</em><br>meets everyday school life</h1>
+    <p class="hero-sub">Tea of Therapy partners with schools across England, supports families, and empowers counsellors — creating a wraparound wellbeing ecosystem for every child.</p>
+    <div class="hero-actions">
+      <a href="#schools" class="btn-primary">Partner with us →</a>
+      <a href="#parents" class="btn-outline">Get support for your child</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="card-stack">
+      <div class="hcard s1"><span class="num">6k+</span><span class="lbl">Students supported</span></div>
+      <div class="hcard main">
+        <span class="tea-icon">🍵</span>
+        <h3>Tea of Therapy</h3>
+        <p>Creating safe spaces for children to thrive, grow and be heard.</p>
+      </div>
+      <div class="hcard s2"><span class="num">14+</span><span class="lbl">School partners</span></div>
+      <div class="hcard s3"><span class="num">8yrs</span><span class="lbl">of impact</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENT LOGOS -->
+<div class="clients-section">
+  <p class="clients-label">Trusted by schools and organisations across England</p>
+  <div class="clients-track-wrap">
+    <div class="clients-track" id="clientTrack">
+      <!-- Set 1 — real partner schools -->
+      <div class="client-logo"><span class="logo-name">The Sydney Russell School</span><span class="logo-type">Secondary School</span></div>
+      <div class="client-logo accent-sage"><span class="logo-name">Vicarage Primary</span><span class="logo-type">Primary School</span></div>
+      <div class="client-logo"><span class="logo-name">Holy Trinity CE Primary</span><span class="logo-type">Primary School</span></div>
+      <div class="client-logo accent-coral"><span class="logo-name">St Ann's CoE Primary</span><span class="logo-type">Primary School</span></div>
+      <div class="client-logo"><span class="logo-name">St Michael's CE Primary</span><span class="logo-type">Primary School</span></div>
+      <div class="client-logo accent-gold"><span class="logo-name">Tollgate Primary</span><span class="logo-type">Primary School</span></div>
+      <div class="client-logo"><span class="logo-name">Meridian Angel Primary</span><span class="logo-type">Primary School</span></div>
+      <div class="client-logo accent-sage"><span class="logo-name">East Bergholt High School</span><span class="logo-type">Secondary School</span></div>
+      <div class="client-logo"><span class="logo-name">Gallions Primary School</span><span class="logo-type">Primary School</span></div>
+      <div class="client-logo accent-coral"><span class="logo-name">St Joseph's Catholic School</span><span class="logo-type">Catholic School</span></div>
+      <div class="client-logo"><span class="logo-name">St Joseph's Catholic Primary</span><span class="logo-type">Primary School</span></div>
+      <div class="client-logo accent-gold"><span class="logo-name">Our Lady of Victories</span><span class="logo-type">Catholic School</span></div>
+      <div class="client-logo"><span class="logo-name">New City Primary School</span><span class="logo-type">Primary School</span></div>
+      <div class="client-logo accent-sage"><span class="logo-name">Monega Primary School</span><span class="logo-type">Primary School</span></div>
+      <div class="client-logo"><span class="logo-name">Ravenscroft Primary</span><span class="logo-type">Primary School</span></div>
+      <div class="client-logo accent-coral"><span class="logo-name">Boleyn Trust</span><span class="logo-type">Academy Trust</span></div>
+      <!-- Set 2 (duplicate for infinite scroll) -->
+      <div class="client-logo"><span class="logo-name">The Sydney Russell School</span><span class="logo-type">Secondary School</span></div>
+      <div class="client-logo accent-sage"><span class="logo-name">Vicarage Primary</span><span class="logo-type">Primary School</span></div>
+      <div class="client-logo"><span class="logo-name">Holy Trinity CE Primary</span><span class="logo-type">Primary School</span></div>
+      <div class="client-logo accent-coral"><span class="logo-name">St Ann's CoE Primary</span><span class="logo-type">Primary School</span></div>
+      <div class="client-logo"><span class="logo-name">St Michael's CE Primary</span><span class="logo-type">Primary School</span></div>
+      <div class="client-logo accent-gold"><span class="logo-name">Tollgate Primary</span><span class="logo-type">Primary School</span></div>
+      <div class="client-logo"><span class="logo-name">Meridian Angel Primary</span><span class="logo-type">Primary School</span></div>
+      <div class="client-logo accent-sage"><span class="logo-name">East Bergholt High School</span><span class="logo-type">Secondary School</span></div>
+      <div class="client-logo"><span class="logo-name">Gallions Primary School</span><span class="logo-type">Primary School</span></div>
+      <div class="client-logo accent-coral"><span class="logo-name">St Joseph's Catholic School</span><span class="logo-type">Catholic School</span></div>
+      <div class="client-logo"><span class="logo-name">St Joseph's Catholic Primary</span><span class="logo-type">Primary School</span></div>
+      <div class="client-logo accent-gold"><span class="logo-name">Our Lady of Victories</span><span class="logo-type">Catholic School</span></div>
+      <div class="client-logo"><span class="logo-name">New City Primary School</span><span class="logo-type">Primary School</span></div>
+      <div class="client-logo accent-sage"><span class="logo-name">Monega Primary School</span><span class="logo-type">Primary School</span></div>
+      <div class="client-logo"><span class="logo-name">Ravenscroft Primary</span><span class="logo-type">Primary School</span></div>
+      <div class="client-logo accent-coral"><span class="logo-name">Boleyn Trust</span><span class="logo-type">Academy Trust</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- TRUST NUMBERS -->
+<div class="trust-strip">
+  <div class="trust-item reveal"><span class="n">6,000+</span><span class="l">Students Supported</span></div>
+  <div class="trust-item reveal"><span class="n">14+</span><span class="l">School Partnerships</span></div>
+  <div class="trust-item reveal"><span class="n">UK-Wide</span><span class="l">Serving Schools Across England</span></div>
+  <div class="trust-item reveal"><span class="n">8 Years</span><span class="l">Of Specialist Experience</span></div>
+  <div class="trust-item reveal"><span class="n">BACP</span><span class="l">Accredited Practitioners</span></div>
+</div>
+
+<!-- ABOUT SECTION -->
+<section class="about-section" id="about">
+  <div class="about-inner">
+    <div class="reveal">
+      <span class="section-label">Who we are</span>
+      <h2 class="section-title">Built on belief that every child deserves to be heard</h2>
+      <p class="about-mission">"Every young person deserves a safe space long before things reach breaking point — somewhere they can talk freely, and build the emotional tools to truly thrive."</p>
+      <p class="about-body">Tea of Therapy was founded after recognising that too many children in schools carry their emotions silently, while staff are stretched thin and waiting lists grow longer. We saw that with patience, compassion, and the right therapeutic support, those tricky moments could be softened — and crises prevented before they begin.</p>
+      <p class="about-body">Today we are a team of BACP-accredited counsellors and child wellbeing specialists embedded across schools in London and beyond, supporting students, families, and the practitioners who work alongside them.</p>
+
+      <span class="section-label" style="margin-top: 32px; display:block;">Our approach</span>
+      <ul class="approach-list">
+        <li><span class="approach-dot"></span><div><strong>Relationship-led</strong> — trust is the foundation of every therapeutic relationship we build.</div></li>
+        <li><span class="approach-dot"></span><div><strong>Trauma-informed</strong> — we understand the roots of behaviour, not just the surface.</div></li>
+        <li><span class="approach-dot"></span><div><strong>Child-centred</strong> — every session is tailored to the child's developmental stage and needs.</div></li>
+        <li><span class="approach-dot"></span><div><strong>Data-driven</strong> — we measure progress to demonstrate real impact over time.</div></li>
+        <li><span class="approach-dot"></span><div><strong>Culturally aware</strong> — we respect and honour every child's background and identity.</div></li>
+      </ul>
+    </div>
+
+    <div class="reveal">
+      <div class="pillars-block">
+        <h3>The T.H.E.R.A.P.Y Pillars</h3>
+        <p class="pillars-sub">Seven values that underpin everything we do — from a single counselling session to a whole-school wellbeing strategy.</p>
+        <div class="pillars-grid">
+          <div class="pillar"><div class="letter">T</div><div class="word">Trustworthy</div></div>
+          <div class="pillar"><div class="letter">H</div><div class="word">Honest</div></div>
+          <div class="pillar"><div class="letter">E</div><div class="word">Empathetic</div></div>
+          <div class="pillar"><div class="letter">R</div><div class="word">Respectful</div></div>
+          <div class="pillar"><div class="letter">A</div><div class="word">Accountable</div></div>
+          <div class="pillar"><div class="letter">P</div><div class="word">Patience</div></div>
+          <div class="pillar" style="grid-column: span 2;"><div class="letter">Y</div><div class="word">Youthful</div></div>
+        </div>
+        <span class="section-label" style="margin-bottom: 12px; display:block;">Our core values</span>
+        <div class="values-row">
+          <span class="val-chip">♿ Accessibility</span>
+          <span class="val-chip">🤝 Community</span>
+          <span class="val-chip">💚 Empathy</span>
+          <span class="val-chip">🛡️ Integrity</span>
+          <span class="val-chip">🌱 Growth</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTAL SECTION -->
+<section class="portal-section" id="portal">
+  <div class="portal-inner">
+    <div class="reveal">
+      <div class="portal-badge">🖥️ Now Live</div>
+      <span class="section-label">TEA Portal — School Wellbeing Platform</span>
+      <h2 class="section-title">The smarter way to manage <em>wellbeing in your school</em></h2>
+      <p class="section-sub">Our dedicated portal gives schools a complete, joined-up view of student wellbeing — from booking sessions to safeguarding alerts. Everything in one place, built for the way schools actually work.</p>
+
+      <div class="portal-features">
+        <div class="portal-feature">
+          <div class="pf-icon">📅</div>
+          <div class="pf-text">
+            <h4>Book counselling sessions directly</h4>
+            <p>Schools book, manage and track counselling appointments through the portal — no back-and-forth emails.</p>
+          </div>
+        </div>
+        <div class="portal-feature">
+          <div class="pf-icon">🪙</div>
+          <div class="pf-text">
+            <h4>Flexible credit system</h4>
+            <p>Purchase credits to use across services — giving schools full control of their wellbeing budget.</p>
+          </div>
+        </div>
+        <div class="portal-feature">
+          <div class="pf-icon">📊</div>
+          <div class="pf-text">
+            <h4>Impact reporting & wellbeing reports</h4>
+            <p>Automatic termly reports showing student outcomes, session usage and progress — ready for governors and Ofsted.</p>
+          </div>
+        </div>
+        <div class="portal-feature">
+          <div class="pf-icon">🧪</div>
+          <div class="pf-text">
+            <h4>Therapeutic assessments</h4>
+            <p>Built-in WEMWBS and CORE-10 assessments that track student mental health over time.</p>
+          </div>
+        </div>
+        <div class="portal-feature">
+          <div class="pf-icon">🔗</div>
+          <div class="pf-text">
+            <h4>Integrates with SIMS, Arbor & Bromcom</h4>
+            <p>Seamlessly connects with your existing MIS — no duplicate data entry, no extra admin.</p>
+          </div>
+        </div>
+        <div class="portal-feature">
+          <div class="pf-icon">🚨</div>
+          <div class="pf-text">
+            <h4>Early warning & safeguarding alerts</h4>
+            <p>Automated flags surface at-risk students early — so your DSL and pastoral team can act before a crisis.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="portal-ctas">
+        <a href="#contact" class="btn-portal">Request a demo →</a>
+        <a href="#schools" class="btn-ghost">Learn more</a>
+      </div>
+    </div>
+
+    <div class="portal-pricing reveal">
+      <p class="pricing-label">Choose your access option</p>
+
+      <div class="plan">
+        <div class="plan-head">
+          <div class="plan-icon">🖥️</div>
+          <div>
+            <span class="plan-name">Platform Access</span>
+            <span class="plan-sub">Self-managed</span>
+          </div>
+        </div>
+        <p class="plan-desc">Get full access to the TEA Portal and manage your provision using your existing counsellors and pastoral team.</p>
+        <ul class="plan-list">
+          <li>Full portal access with credit system</li>
+          <li>Session booking & calendar management</li>
+          <li>Therapeutic assessments & wellbeing reports</li>
+          <li>Safeguarding alert dashboard</li>
+          <li>Impact reporting for governors & Ofsted</li>
+          <li>Onboarding & training included</li>
+        </ul>
+      </div>
+
+      <div class="plan featured">
+        <div class="plan-head">
+          <div class="plan-icon">🌱</div>
+          <div>
+            <span class="plan-name">Portal + TOT Counsellors</span>
+            <span class="plan-sub">Fully managed</span>
+          </div>
+        </div>
+        <p class="plan-desc">Everything in Platform Access, plus we provide our own trusted, vetted, qualified counsellors to deliver the provision for you. End-to-end.</p>
+        <ul class="plan-list">
+          <li>Everything in Platform Access</li>
+          <li>Matched TOT associate counsellor</li>
+          <li>BACP-accredited, DBS-checked practitioners</li>
+          <li>Flexible hours around your school timetable</li>
+          <li>Ongoing supervision & quality assurance</li>
+          <li>Dedicated account management</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO WE SERVE -->
+<section class="serve-section">
+  <div class="serve-head reveal">
+    <span class="section-label">Who we work with</span>
+    <h2 class="section-title">Three pathways into Tea of Therapy</h2>
+    <p class="section-sub">Whether you're leading a school, supporting your child, or growing your counselling practice — there's a seat at our table.</p>
+  </div>
+  <div class="serve-grid">
+    <div class="scard schools reveal">
+      <div class="scard-icon">🏫</div>
+      <h3>Schools</h3>
+      <p>We embed qualified counsellors into your school, build sustainable wellbeing systems, and deliver evidence-based group workshops for your students.</p>
+      <div class="scard-tags">
+        <span class="scard-tag">School counselling</span>
+        <span class="scard-tag">Group workshops</span>
+        <span class="scard-tag">Wellbeing audits</span>
+        <span class="scard-tag">Staff training</span>
+      </div>
+      <a href="#schools" class="scard-link">Explore school services →</a>
+    </div>
+    <div class="scard parents reveal">
+      <div class="scard-icon">💛</div>
+      <h3>Parents</h3>
+      <p>Worried about your child's mental health? Fill in our short form and we'll connect you with the right private counselling support for your child.</p>
+      <div class="scard-tags">
+        <span class="scard-tag">Private referrals</span>
+        <span class="scard-tag">Online & in-person</span>
+        <span class="scard-tag">UK-based</span>
+      </div>
+      <a href="#parents" class="scard-link">Get your child support →</a>
+    </div>
+    <div class="scard counsellors reveal">
+      <div class="scard-icon">🌱</div>
+      <h3>Counsellors</h3>
+      <p>Join our growing team of counsellors. Upload your CV, secure a school role with a proper contract, and be part of a community that supports you too.</p>
+      <div class="scard-tags">
+        <span class="scard-tag">Employed contracts</span>
+        <span class="scard-tag">UK schools</span>
+        <span class="scard-tag">Supervision</span>
+        <span class="scard-tag">Community</span>
+      </div>
+      <a href="#counsellors" class="scard-link">Join the team →</a>
+    </div>
+  </div>
+</section>
+
+<!-- SCHOOLS SECTION -->
+<section class="schools-section" id="schools">
+  <div class="reveal">
+    <span class="section-label">For schools</span>
+    <h2 class="section-title">Structured wellbeing,<br>built into your school</h2>
+    <p class="section-sub">We don't just place a counsellor and walk away. We build with you — embedding sustainable mental health systems that actually work for your students and staff.</p>
+    <ul class="feat-list">
+      <li>
+        <div class="feat-icon">🧠</div>
+        <div class="feat-text">
+          <h4>Embedded school counselling</h4>
+          <p>Qualified, BACP-accredited counsellors working within your school community, not as outsiders.</p>
+        </div>
+      </li>
+      <li>
+        <div class="feat-icon">👥</div>
+        <div class="feat-text">
+          <h4>Group wellbeing workshops</h4>
+          <p>Evidence-based group sessions covering anxiety, self-esteem, friendships and emotional regulation.</p>
+        </div>
+      </li>
+      <li>
+        <div class="feat-icon">📋</div>
+        <div class="feat-text">
+          <h4>Wellbeing strategy & audits</h4>
+          <p>We assess your current provision and co-design a whole-school approach to mental health.</p>
+        </div>
+      </li>
+      <li>
+        <div class="feat-icon">📊</div>
+        <div class="feat-text">
+          <h4>Reporting & impact tracking</h4>
+          <p>Clear, termly reports that demonstrate the impact of your wellbeing investment to governors and Ofsted.</p>
+        </div>
+      </li>
+      <li>
+        <div class="feat-icon">🛡️</div>
+        <div class="feat-text">
+          <h4>Safeguarding-first approach</h4>
+          <p>Every practitioner is DBS-checked and fully trained in school safeguarding procedures.</p>
+        </div>
+      </li>
+    </ul>
+    <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:38px; align-items:center;">
+      <a href="#contact" class="btn-primary">Book a school consultation →</a>
+      <a href="brochure.pdf" download="Tea of Therapy - School Prospectus.pdf" class="btn-outline" style="gap:8px;">
+        <span>📄</span> Download our brochure
+      </a>
+    </div>
+  </div>
+  <div class="school-visual reveal">
+    <div class="quote-card">
+      <p class="quote-text">"Having Tea of Therapy embedded in our school has genuinely changed the culture. Students feel heard, staff feel supported, and parents trust us more."</p>
+      <span class="quote-author">— Head of Wellbeing, London Primary School</span>
+    </div>
+    <div class="mini-stats">
+      <div class="mstat"><span class="n">94%</span><span class="l">of students report feeling better</span></div>
+      <div class="mstat"><span class="n">3×</span><span class="l">faster referral to support</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PARENT SECTION -->
+<section class="parent-section" id="parents">
+  <div class="parent-inner">
+    <div class="reveal">
+      <span class="section-label" style="color:#c06a3a;">For parents</span>
+      <h2 class="section-title">Your child deserves to be heard</h2>
+      <p class="section-sub">You don't need to figure this out alone. Share a little about what your child is going through and we'll connect you with the right private counselling support — gently, carefully, and quickly.</p>
+      <ul class="feat-list" style="margin-top:24px;">
+        <li>
+          <div class="feat-icon" style="background:rgba(242,140,82,0.1);">✅</div>
+          <div class="feat-text">
+            <h4>Specialist child & adolescent counsellors</h4>
+            <p>Every practitioner is qualified, vetted, and experienced with young people.</p>
+          </div>
+        </li>
+        <li>
+          <div class="feat-icon" style="background:rgba(242,140,82,0.1);">📍</div>
+          <div class="feat-text">
+            <h4>UK-based support</h4>
+            <p>In-person sessions across England, with online options available nationwide.</p>
+          </div>
+        </li>
+        <li>
+          <div class="feat-icon" style="background:rgba(242,140,82,0.1);">🔒</div>
+          <div class="feat-text">
+            <h4>Safe, confidential, and child-led</h4>
+            <p>Every session puts your child in the driver's seat in a space that's truly theirs.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+    <div class="form-card reveal">
+      <h3>Get your child the right support</h3>
+      <p>Fill in this short form and we'll be in touch within 48 hours to talk through next steps.</p>
+      <div class="field">
+        <label>Your name</label>
+        <input type="text" placeholder="e.g. Sarah Johnson">
+      </div>
+      <div class="field">
+        <label>Child's age</label>
+        <select>
+          <option>Select age range</option>
+          <option>5–8 years</option>
+          <option>9–12 years</option>
+          <option>13–16 years</option>
+          <option>17–18 years</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>What's your main concern?</label>
+        <select>
+          <option>Select a concern</option>
+          <option>Anxiety or worry</option>
+          <option>Low mood / depression</option>
+          <option>Friendship or social difficulties</option>
+          <option>School refusal or avoidance</option>
+          <option>Bereavement or loss</option>
+          <option>Family changes</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Tell us a little more (optional)</label>
+        <textarea rows="3" placeholder="Any additional context that would help us match the right counsellor..."></textarea>
+      </div>
+      <div class="field">
+        <label>Your email</label>
+        <input type="email" placeholder="you@email.com">
+      </div>
+      <button class="form-btn">Submit referral →</button>
+    </div>
+  </div>
+</section>
+
+<!-- COUNSELLORS -->
+<section class="counsellors-section" id="counsellors">
+  <div class="reveal">
+    <span class="section-label">For counsellors</span>
+    <h2 class="section-title">Come grow with us</h2>
+    <p class="section-sub">We're always looking for passionate, qualified counsellors to join the Tea of Therapy team. Employed contracts, flexible hours across UK schools, supervision included, and a community that has your back.</p>
+    <div class="chips">
+      <div class="chip">🇬🇧 UK school roles</div>
+      <div class="chip">📋 Flexible hours</div>
+      <div class="chip">🧑‍🤝‍🧑 Peer supervision</div>
+      <div class="chip">💼 Employed contracts</div>
+      <div class="chip">🎓 BACP accredited welcome</div>
+      <div class="chip">🌱 CPD opportunities</div>
+    </div>
+  </div>
+  <div class="reveal">
+    <div class="upload-zone">
+      <span class="upload-icon">📄</span>
+      <h4>Upload your CV to apply</h4>
+      <p>We review every application personally. If you're a good fit, we'll be in touch within 5 working days.</p>
+      <button class="upload-btn">Choose your CV file</button>
+      <p style="margin-top:12px; font-size:0.76rem; color:#9a9590;">PDF or Word format. Max 5MB.</p>
+    </div>
+    <div class="mini-stats" style="margin-top:20px;">
+      <div class="mstat"><span class="n">🇬🇧</span><span class="l">UK schools, real jobs</span></div>
+      <div class="mstat"><span class="n" style="font-size:1.35rem;">BACP</span><span class="l">Accredited practitioners welcome</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section">
+  <span class="section-label reveal">What people say</span>
+  <h2 class="section-title reveal">Trusted by schools, families<br>and counsellors alike</h2>
+  <p class="section-sub reveal">Hear directly from the people whose lives Tea of Therapy has touched.</p>
+  <div class="tgrid">
+    <div class="tcard reveal">
+      <div class="tcard-stars">★★★★★</div>
+      <p class="tcard-text">"The TEA portal has transformed how we manage student wellbeing. Everything is in one place and the safeguarding alerts have been genuinely life-changing for our DSL team."</p>
+      <div class="tcard-author">
+        <div class="tcard-avatar green">SE</div>
+        <div>
+          <div class="tcard-name">Sarah Evans</div>
+          <div class="tcard-role">Head of Wellbeing, North London Primary</div>
+        </div>
+      </div>
+    </div>
+    <div class="tcard reveal">
+      <div class="tcard-stars">★★★★★</div>
+      <p class="tcard-text">"I was nervous about reaching out for my daughter, but Tea of Therapy made it so easy. Within 48 hours we had a counsellor matched and sessions booked. She's a different child now."</p>
+      <div class="tcard-author">
+        <div class="tcard-avatar gold">MK</div>
+        <div>
+          <div class="tcard-name">Michelle K.</div>
+          <div class="tcard-role">Parent, Essex</div>
+        </div>
+      </div>
+    </div>
+    <div class="tcard reveal">
+      <div class="tcard-stars">★★★★★</div>
+      <p class="tcard-text">"Joining the TOT team was the best career decision I've made. I have a real contract, proper supervision, and I'm part of a team that actually cares about quality."</p>
+      <div class="tcard-author">
+        <div class="tcard-avatar coral">DP</div>
+        <div>
+          <div class="tcard-name">David Patel</div>
+          <div class="tcard-role">Associate Counsellor, Tea of Therapy</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section class="blog-section" id="blog">
+  <div class="blog-header">
+    <div class="blog-header-left reveal">
+      <span class="section-label">Blog &amp; Resources</span>
+      <h2 class="section-title">Insights from our<br>wellbeing team</h2>
+    </div>
+    <a href="#blog" class="btn-outline reveal" style="font-size:0.88rem; padding:12px 28px;">View all articles →</a>
+  </div>
+  <div class="blog-grid">
+
+    <a href="#" class="blog-card reveal">
+      <div class="blog-card-img bg-blush">
+        <span>😔</span>
+        <span class="blog-tag">Mental Health</span>
+      </div>
+      <div class="blog-body">
+        <span class="blog-date">March 2025</span>
+        <p class="blog-title">Recognising the Signs of Depression in Children</p>
+        <p class="blog-excerpt">Depression in children often looks different to adult depression. Learn the key behavioural and emotional signs every parent and teacher should know.</p>
+        <span class="blog-read">Read article →</span>
+      </div>
+    </a>
+
+    <a href="#" class="blog-card reveal">
+      <div class="blog-card-img bg-sage">
+        <span>📱</span>
+        <span class="blog-tag">Online Safety</span>
+      </div>
+      <div class="blog-body">
+        <span class="blog-date">February 2025</span>
+        <p class="blog-title">Online Safety and Children's Mental Health</p>
+        <p class="blog-excerpt">The digital world shapes how children see themselves and others. Here's how to support healthy online habits and protect emotional wellbeing.</p>
+        <span class="blog-read">Read article →</span>
+      </div>
+    </a>
+
+    <a href="#" class="blog-card reveal">
+      <div class="blog-card-img bg-gold">
+        <span>🎨</span>
+        <span class="blog-tag">Creativity</span>
+      </div>
+      <div class="blog-body">
+        <span class="blog-date">January 2025</span>
+        <p class="blog-title">The Role of Art and Creativity in Children's Mental Health</p>
+        <p class="blog-excerpt">Creative expression gives children a language for feelings they can't yet put into words. Discover how art, music and play support therapeutic growth.</p>
+        <span class="blog-read">Read article →</span>
+      </div>
+    </a>
+
+    <a href="#" class="blog-card reveal">
+      <div class="blog-card-img bg-coral">
+        <span>🕊️</span>
+        <span class="blog-tag">Bereavement</span>
+      </div>
+      <div class="blog-body">
+        <span class="blog-date">December 2024</span>
+        <p class="blog-title">Supporting Children Through Bereavement and Loss</p>
+        <p class="blog-excerpt">Grief in childhood can be complex and confusing. This guide offers practical strategies for families and schools navigating loss alongside a young person.</p>
+        <span class="blog-read">Read article →</span>
+      </div>
+    </a>
+
+    <a href="#" class="blog-card reveal">
+      <div class="blog-card-img bg-green">
+        <span>💬</span>
+        <span class="blog-tag">Anxiety</span>
+      </div>
+      <div class="blog-body">
+        <span class="blog-date">November 2024</span>
+        <p class="blog-title">How to Talk to Your Child About Anxiety</p>
+        <p class="blog-excerpt">Opening up a conversation about anxiety can feel daunting. We share age-appropriate ways to help your child name, understand and manage anxious feelings.</p>
+        <span class="blog-read">Read article →</span>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div class="contact-info reveal">
+      <span class="section-label">Get in touch</span>
+      <h2>Let's talk about <em>how we can help</em></h2>
+      <p>Whether you're a school looking to improve student wellbeing, a parent worried about your child, or a counsellor wanting to join our team — we'd love to hear from you. We aim to respond within 48 hours.</p>
+
+      <div class="contact-details">
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📍</div>
+          <div class="contact-detail-text">
+            <h4>Our office</h4>
+            <p>128 City Road, London, EC1V 2NX</p>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">✉️</div>
+          <div class="contact-detail-text">
+            <h4>Email us</h4>
+            <a href="mailto:hello@teaoftherapy.com">hello@teaoftherapy.com</a>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">⏱️</div>
+          <div class="contact-detail-text">
+            <h4>Response time</h4>
+            <p>We aim to reply within 48 hours on working days</p>
+          </div>
+        </div>
+      </div>
+
+      <span class="section-label" style="display:block; margin-bottom:12px;">We can help with</span>
+      <div class="contact-enquiry-types">
+        <span class="enquiry-chip">🏫 School partnerships</span>
+        <span class="enquiry-chip">🖥️ TEA Portal demos</span>
+        <span class="enquiry-chip">💛 Parent referrals</span>
+        <span class="enquiry-chip">🌱 Joining the team</span>
+        <span class="enquiry-chip">📄 Brochure requests</span>
+        <span class="enquiry-chip">🎤 Speaking enquiries</span>
+      </div>
+    </div>
+
+    <div class="contact-form-card reveal">
+      <h3>Send us a message</h3>
+      <p>Fill in the form below and the right person on our team will get back to you directly.</p>
+
+      <!-- Replace YOUR_FORM_ID with your Formspree form ID after signing up at formspree.io -->
+      <form id="contactForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate>
+
+        <div class="form-row">
+          <div class="field">
+            <label>First name *</label>
+            <input type="text" name="first_name" placeholder="Sarah" required>
+          </div>
+          <div class="field">
+            <label>Last name *</label>
+            <input type="text" name="last_name" placeholder="Johnson" required>
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom:14px;">
+          <label>Email address *</label>
+          <input type="email" name="email" placeholder="you@school.sch.uk" required>
+        </div>
+
+        <div class="field" style="margin-bottom:14px;">
+          <label>Phone number (optional)</label>
+          <input type="tel" name="phone" placeholder="+44 7700 000000">
+        </div>
+
+        <div class="field" style="margin-bottom:14px;">
+          <label>I am a… *</label>
+          <select name="enquiry_type" required>
+            <option value="">Select your role</option>
+            <option>School leader / SLT</option>
+            <option>SENCO / DSL / Pastoral lead</option>
+            <option>Parent or carer</option>
+            <option>Counsellor / Therapist</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="field" style="margin-bottom:14px;">
+          <label>Organisation / School name (if applicable)</label>
+          <input type="text" name="organisation" placeholder="e.g. Greenfield Primary School">
+        </div>
+
+        <div class="field" style="margin-bottom:16px;">
+          <label>How can we help? *</label>
+          <textarea name="message" rows="4" placeholder="Tell us a little about what you're looking for — we'll make sure the right person gets back to you..." required></textarea>
+        </div>
+
+        <input type="hidden" name="_subject" value="New enquiry from teaoftherapy.com">
+        <input type="text" name="_gotcha" style="display:none">
+
+        <button type="submit" class="contact-submit">Send message →</button>
+        <p class="form-note">🔒 Your information is kept confidential and never shared with third parties.</p>
+      </form>
+
+      <div class="form-success" id="formSuccess">
+        <span class="success-icon">🍵</span>
+        <h4>Message received!</h4>
+        <p>Thank you for getting in touch. A member of the Tea of Therapy team will be back in touch within 48 hours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section class="cta-section">
+  <h2>Ready to transform <em>wellbeing</em><br>in your school?</h2>
+  <p>Join the schools, families, and counsellors across England already working with Tea of Therapy.</p>
+  <div class="cta-btns">
+    <a href="#contact" class="btn-portal">Get in touch →</a>
+    <a href="#parents" class="btn-ghost">Get support for your child</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo" style="color:var(--cream);">Tea of Therapy <span style="color:var(--sage-light);">🍵</span></a>
+      <p>Supporting children's mental health across the UK — one school, one family, one counsellor at a time.</p>
+      <p style="margin-top:20px;">
+        📍 128 City Road, London, EC1V 2NX<br>
+        ✉️ <a href="mailto:hello@teaoftherapy.com" style="color:rgba(255,247,237,0.45); text-decoration:none;">hello@teaoftherapy.com</a><br>
+        <span style="opacity:0.4; font-size:0.78rem;">Company Reg. 12896692</span>
+      </p>
+    </div>
+    <div class="footer-col">
+      <h5>Schools</h5>
+      <a href="#portal">TEA Portal</a>
+      <a href="#schools">School counselling</a>
+      <a href="#schools">Group workshops</a>
+      <a href="#schools">Wellbeing audits</a>
+      <a href="#contact">Book a consultation</a>
+    </div>
+    <div class="footer-col">
+      <h5>Parents</h5>
+      <a href="#parents">Submit a referral</a>
+      <a href="#parents">How it works</a>
+      <a href="#parents">FAQs</a>
+    </div>
+    <div class="footer-col">
+      <h5>Counsellors</h5>
+      <a href="#counsellors">Join the team</a>
+      <a href="#counsellors">School roles</a>
+      <a href="#counsellors">Supervision</a>
+      <a href="#counsellors">Community</a>
+      <a href="/teaportal/login">Counsellor Portal</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Tea of Therapy Ltd (Reg. 12896692). All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms</a></p>
+    <span class="footer-tea">🍵</span>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('on'), i * 70);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => io.observe(el));
+
+  // Nav shadow on scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('site-nav').style.boxShadow =
+      window.scrollY > 40 ? '0 4px 28px rgba(58,58,58,0.07)' : 'none';
+  });
+
+  // Contact form — show success message on submit
+  const contactForm = document.getElementById('contactForm');
+  if (contactForm) {
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = new FormData(contactForm);
+      const action = contactForm.action;
+      try {
+        const res = await fetch(action, {
+          method: 'POST',
+          body: data,
+          headers: { 'Accept': 'application/json' }
+        });
+        if (res.ok) {
+          contactForm.style.display = 'none';
+          document.getElementById('formSuccess').style.display = 'block';
+        } else {
+          // Fallback — open mailto if Formspree not yet configured
+          window.location.href = 'mailto:hello@teaoftherapy.com?subject=New enquiry from website';
+        }
+      } catch {
+        window.location.href = 'mailto:hello@teaoftherapy.com?subject=New enquiry from website';
+      }
+    });
+  }
+
+  // Mobile hamburger
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+  // Close menu on link click
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+    });
+  });
+  // Close on scroll
+  window.addEventListener('scroll', () => {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+  }, { passive: true });
+</script>
+</body>
+</html>
