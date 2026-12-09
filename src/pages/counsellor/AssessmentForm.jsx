@@ -261,6 +261,13 @@ export default function AssessmentForm() {
   }
 
   const handleProceed = () => {
+    try {
+      const existing = JSON.parse(localStorage.getItem('tot_assessments') || '[]')
+      localStorage.setItem('tot_assessments', JSON.stringify([
+        ...existing,
+        { childCode: code, measure: measureKey, measureName: measure.name, score, date: new Date().toISOString(), type: 'opening' },
+      ]))
+    } catch {}
     navigate(`/teaportal/counsellor/assessments/${code}/results`, {
       state: { measure: measureKey, measureName: measure.name, score, cutoffs: measure.cutoffs },
     })
@@ -478,9 +485,18 @@ function GoalBasedForm({ code, goals, setGoals, navigate }) {
           className="btn-dark px-6 py-2.5 rounded-xl text-sm flex items-center gap-2"
           disabled={!canSubmit}
           style={!canSubmit ? { opacity: 0.4, cursor: 'not-allowed' } : {}}
-          onClick={() => navigate(`/teaportal/counsellor/assessments/${code}/results`, {
-            state: { measure: 'gbo', measureName: 'Goal-Based Outcomes', goals },
-          })}
+          onClick={() => {
+            try {
+              const existing = JSON.parse(localStorage.getItem('tot_assessments') || '[]')
+              localStorage.setItem('tot_assessments', JSON.stringify([
+                ...existing,
+                { childCode: code, measure: 'gbo', measureName: 'Goal-Based Outcomes', goals, date: new Date().toISOString(), type: 'opening' },
+              ]))
+            } catch {}
+            navigate(`/teaportal/counsellor/assessments/${code}/results`, {
+              state: { measure: 'gbo', measureName: 'Goal-Based Outcomes', goals },
+            })
+          }}
         >
           Save goals <ChevronRight size={15} />
         </button>

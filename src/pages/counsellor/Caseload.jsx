@@ -1,10 +1,15 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Search, X, FileText, CheckCircle, XCircle } from 'lucide-react'
 import { useAuth } from '../../contexts/AuthContext'
 import { useCounsellorSchool } from '../../contexts/CounsellorContext'
 
-const ALL_CHILDREN = []
+const makeSchoolCode = (name = '') => {
+  const words = name.trim().split(/\s+/)
+  const initials = words.map(w => w.replace(/[^a-zA-Z]/g, '')[0] || '').filter(Boolean).join('').toUpperCase()
+  if (initials.length >= 3) return initials.slice(0, 3)
+  return name.replace(/[^a-zA-Z]/g, '').toUpperCase().slice(0, 3) || 'SCH'
+}
 
 const INITIAL_TODOS = []
 
@@ -32,7 +37,9 @@ export default function Caseload() {
   const firstName = user?.name?.split(' ')[0] || 'Counsellor'
 
   const [search, setSearch]     = useState('')
-  const [children, setChildren] = useState(ALL_CHILDREN)
+  const [children, setChildren] = useState(() => {
+    try { return JSON.parse(localStorage.getItem('tot_children') || '[]') } catch { return [] }
+  })
   const [showForm, setShowForm] = useState(false)
   const [noteOpen, setNoteOpen] = useState(null)
   const [noteDraft, setNoteDraft] = useState('')
@@ -57,6 +64,10 @@ export default function Caseload() {
   const [newLookedAfter, setNewLookedAfter]   = useState('Unknown')
   const [newYoungCarer, setNewYoungCarer]     = useState('Unknown')
   const [newReferralNotes, setNewReferralNotes] = useState('')
+
+  useEffect(() => {
+    localStorage.setItem('tot_children', JSON.stringify(children))
+  }, [children])
 
   const schoolChildren = children.filter(c => c.schoolId === selectedSchoolId)
   const filtered = schoolChildren.filter(c => {
@@ -100,11 +111,13 @@ export default function Caseload() {
 
   const addReferral = () => {
     if (!newInitials.trim() || !newAge) return
-    const prefix = selectedSchool?.codePrefix || 'REF'
-    const existing = children.filter(c => c.code.startsWith(prefix))
-    const nextNum = String(existing.length + 1).padStart(3, '0')
+    const schoolCode = selectedSchool?.codePrefix || makeSchoolCode(selectedSchool?.name || 'SCH')
+    const childLetters = newInitials.replace(/[^a-zA-Z]/g, '').toUpperCase().slice(0, 2).padEnd(2, 'X')
+    const base = `${schoolCode}-${childLetters}`
+    const dupes = children.filter(c => c.code === base || new RegExp(`^${base}-\\d+$`).test(c.code))
+    const finalCode = dupes.length === 0 ? base : `${base}-${dupes.length + 1}`
     const newChild = {
-      code: `${prefix}-${nextNum}`,
+      code: finalCode,
       initials: newInitials.trim().toUpperCase(),
       year: newYear,
       age: parseInt(newAge),

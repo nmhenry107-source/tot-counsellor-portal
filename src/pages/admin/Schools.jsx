@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { X, Send, Copy, Check, Mail } from 'lucide-react'
 
 const COUNSELLORS = []
@@ -7,7 +7,12 @@ const CURRENT_YEAR = 2026
 
 const makeToken = () => Math.random().toString(36).slice(2, 10).toUpperCase()
 
-const INITIAL_SCHOOLS = []
+const makeSchoolCode = (name) => {
+  const words = name.trim().split(/\s+/)
+  const initials = words.map(w => w.replace(/[^a-zA-Z]/g, '')[0] || '').filter(Boolean).join('').toUpperCase()
+  if (initials.length >= 3) return initials.slice(0, 3)
+  return name.replace(/[^a-zA-Z]/g, '').toUpperCase().slice(0, 3) || 'SCH'
+}
 
 const PACKAGES     = ['Half day · 3 children', 'Full day · 5 children', '1.5 days · 8 children', '2 days · 10 children']
 const TYPES        = ['Primary', 'Secondary', 'Through school', 'Special', 'Independent']
@@ -98,7 +103,9 @@ function EmailPreview({ email, feedbackUrl }) {
 }
 
 export default function AdminSchools() {
-  const [schools, setSchools]           = useState(INITIAL_SCHOOLS)
+  const [schools, setSchools] = useState(() => {
+    try { return JSON.parse(localStorage.getItem('tot_schools') || '[]') } catch { return [] }
+  })
   const [showForm, setShowForm]         = useState(false)
   const [editId, setEditId]             = useState(null)
   const [feedbackOpen, setFeedbackOpen] = useState(null)
@@ -118,6 +125,10 @@ export default function AdminSchools() {
   // 'form' | 'preview' | 'sent'
   const [fbStep, setFbStep] = useState('form')
   const [fbToken, setFbToken] = useState('')
+
+  useEffect(() => {
+    localStorage.setItem('tot_schools', JSON.stringify(schools))
+  }, [schools])
 
   const openAdd = () => {
     setEditId(null)
@@ -145,6 +156,7 @@ export default function AdminSchools() {
         id: Date.now(), name: fname, type: ftype, package: fpkg,
         status: fstatus, counsellorId: fcid || null, dslEmail: fdsl,
         activeChildren: 0, waitingChildren: 0, nextSession: '—', feedbackLinks: [],
+        codePrefix: makeSchoolCode(fname),
       }])
     }
     setShowForm(false)

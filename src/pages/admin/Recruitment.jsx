@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useRef } from 'react'
 
 const STAGES = [
   { label: 'New',               count: 0, highlight: false },
@@ -34,9 +34,19 @@ const APPLICANT = {
 }
 
 export default function Recruitment() {
-  const [ticked, setTicked]   = useState([0, 1, 2])
-  const [notes, setNotes]     = useState('')
+  const [ticked, setTicked]       = useState([0, 1, 2])
+  const [notes, setNotes]         = useState('')
   const [signedOff, setSignedOff] = useState(false)
+  const [cvFile, setCvFile]       = useState(null)
+  const [cvEmailSent, setCvEmailSent] = useState(false)
+  const fileInputRef = useRef(null)
+
+  const handleCvUpload = (e) => {
+    const file = e.target.files?.[0]
+    if (!file) return
+    setCvFile(file.name)
+    setCvEmailSent(true)
+  }
 
   const toggleCheck = (i) => {
     setTicked(prev =>
@@ -49,7 +59,7 @@ export default function Recruitment() {
   return (
     <div>
       <h1 className="page-title">Recruitment</h1>
-      <p className="page-subtitle">Applications from the website land here automatically · Sample data for the mockup</p>
+      <p className="page-subtitle">Applications from the website land here automatically</p>
 
       {/* Stage tiles */}
       <div className="grid grid-cols-5 gap-3 mb-6">
@@ -99,16 +109,53 @@ export default function Recruitment() {
             </div>
           </div>
 
-          {/* CV */}
+          {/* CV upload */}
           <div
-            className="flex items-center justify-between rounded-xl px-4 py-3"
+            className="rounded-xl px-4 py-3"
             style={{ background: '#faf6f0', border: '1px solid #e8e0d4' }}
           >
-            <div>
-              <div className="text-sm font-medium" style={{ color: '#2d3d26' }}>CV uploaded with application</div>
-              <div className="text-xs" style={{ color: '#a0998f' }}>Received {APPLICANT.cvDate}</div>
-            </div>
-            <button className="btn-dark text-xs py-2 px-4">View CV</button>
+            {cvFile ? (
+              <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <div className="text-sm font-medium" style={{ color: '#2d3d26' }}>✓ CV uploaded</div>
+                    <div className="text-xs" style={{ color: '#6a655f' }}>{cvFile}</div>
+                  </div>
+                  <button
+                    className="text-xs font-medium"
+                    style={{ color: '#87aa6a' }}
+                    onClick={() => fileInputRef.current?.click()}
+                  >
+                    Replace
+                  </button>
+                </div>
+                {cvEmailSent && (
+                  <div className="rounded-lg px-3 py-2 text-xs" style={{ background: '#eef4e8', color: '#2d3d26' }}>
+                    Confirmation email sent to {APPLICANT.email || 'applicant'} — we have received your CV.
+                  </div>
+                )}
+              </div>
+            ) : (
+              <div className="flex items-center justify-between">
+                <div>
+                  <div className="text-sm font-medium" style={{ color: '#2d3d26' }}>CV</div>
+                  <div className="text-xs" style={{ color: '#a0998f' }}>No CV uploaded yet</div>
+                </div>
+                <button
+                  className="btn-dark text-xs py-2 px-4"
+                  onClick={() => fileInputRef.current?.click()}
+                >
+                  Upload CV
+                </button>
+              </div>
+            )}
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept=".pdf,.doc,.docx"
+              className="hidden"
+              onChange={handleCvUpload}
+            />
           </div>
 
           {/* Interview notes */}

@@ -1,20 +1,33 @@
-import { createContext, useContext, useState } from 'react'
-
-// Mock schools for the demo counsellor
-export const COUNSELLOR_SCHOOLS = [
-  { id: 'school-1', name: 'Greenwood Primary', type: 'Primary', codePrefix: 'GRN' },
-  { id: 'school-2', name: 'St Mary\'s C of E', type: 'Primary', codePrefix: 'STM' },
-]
+import { createContext, useContext, useState, useEffect } from 'react'
 
 const CounsellorContext = createContext(null)
 
 export function CounsellorProvider({ children }) {
-  const [selectedSchoolId, setSelectedSchoolId] = useState(COUNSELLOR_SCHOOLS[0].id)
+  const [schools, setSchools] = useState(() => {
+    try { return JSON.parse(localStorage.getItem('tot_schools') || '[]') } catch { return [] }
+  })
+  const [selectedSchoolId, setSelectedSchoolId] = useState(() => {
+    try {
+      const stored = JSON.parse(localStorage.getItem('tot_schools') || '[]')
+      return stored[0]?.id || null
+    } catch { return null }
+  })
 
-  const selectedSchool = COUNSELLOR_SCHOOLS.find(s => s.id === selectedSchoolId)
+  useEffect(() => {
+    // Refresh when navigating into the counsellor area after admin adds schools
+    try {
+      const stored = JSON.parse(localStorage.getItem('tot_schools') || '[]')
+      setSchools(stored)
+      setSelectedSchoolId(prev =>
+        stored.find(s => s.id === prev) ? prev : (stored[0]?.id || null)
+      )
+    } catch {}
+  }, [])
+
+  const selectedSchool = schools.find(s => s.id === selectedSchoolId) || null
 
   return (
-    <CounsellorContext.Provider value={{ selectedSchool, selectedSchoolId, setSelectedSchoolId, schools: COUNSELLOR_SCHOOLS }}>
+    <CounsellorContext.Provider value={{ selectedSchool, selectedSchoolId, setSelectedSchoolId, schools }}>
       {children}
     </CounsellorContext.Provider>
   )
@@ -22,9 +35,9 @@ export function CounsellorProvider({ children }) {
 
 export function useCounsellorSchool() {
   return useContext(CounsellorContext) || {
-    selectedSchool: COUNSELLOR_SCHOOLS[0],
-    selectedSchoolId: COUNSELLOR_SCHOOLS[0].id,
+    selectedSchool: null,
+    selectedSchoolId: null,
     setSelectedSchoolId: () => {},
-    schools: COUNSELLOR_SCHOOLS,
+    schools: [],
   }
 }

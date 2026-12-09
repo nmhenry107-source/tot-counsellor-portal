@@ -1,9 +1,18 @@
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
-import { AlertTriangle } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
+import { AlertTriangle, Info } from 'lucide-react'
+import { useCounsellorSchool } from '../../contexts/CounsellorContext'
 
-const AGE = 8
 const MEASURES = [
+  {
+    id: 'gbo',
+    name: 'Goal-Based Outcomes',
+    ageRange: 'All ages',
+    description: "The child's own goals, rated 0 to 10",
+    note: 'Start here — always set goals before any other measure',
+    noteType: 'recommended',
+    eligible: true,
+  },
   {
     id: 'rcads',
     name: 'RCADS',
@@ -28,15 +37,6 @@ const MEASURES = [
     ageRange: 'Ages 8 and up',
     description: 'Emotional and behavioural difficulties · 16 short questions',
     note: 'Always recorded alongside goal-based outcomes',
-    noteType: 'normal',
-    eligible: true,
-  },
-  {
-    id: 'gbo',
-    name: 'Goal-Based Outcomes',
-    ageRange: 'All ages',
-    description: "The child's own goals, rated 0 to 10",
-    note: 'Always recorded alongside any measure',
     noteType: 'normal',
     eligible: true,
   },
@@ -80,21 +80,56 @@ const MEASURES = [
 
 export default function Assessments() {
   const navigate = useNavigate()
-  const [selected, setSelected] = useState('rcads')
+  const { selectedSchoolId } = useCounsellorSchool()
+  const [selected, setSelected] = useState('gbo')
+  const [selectedChild, setSelectedChild] = useState('')
+
+  const children = (() => {
+    try { return JSON.parse(localStorage.getItem('tot_children') || '[]') } catch { return [] }
+  })().filter(c => c.schoolId === selectedSchoolId && c.status !== 'closed')
+
+  const canStart = !!selectedChild && !!selected
 
   return (
     <div>
-      {/* Breadcrumb */}
-      <div className="breadcrumb">
-        <Link to="/teaportal/counsellor/caseload">My caseload</Link>
-        <span>/</span>
-        <span style={{ color: '#3a3a3a' }}>Opening assessment</span>
+      <h1 className="page-title">Opening assessment</h1>
+      <p className="page-subtitle">
+        Choose the child and a screening measure — the same measure is used at both opening and closing.
+      </p>
+
+      {/* GBO recommendation */}
+      <div
+        className="rounded-xl px-5 py-4 mb-5 flex items-start gap-3 text-sm"
+        style={{ background: '#eef4e8', border: '1.5px solid #9fbd84' }}
+      >
+        <Info size={16} className="shrink-0 mt-0.5" style={{ color: '#2d3d26' }} />
+        <div style={{ color: '#2d3d26' }}>
+          <strong>Set goals first.</strong> Always complete Goal-Based Outcomes before any other measure — it gives the child a voice in their own support and creates the baseline you will compare at closing.
+        </div>
       </div>
 
-      <h1 className="page-title">Choose a screening measure · GRN-021</h1>
-      <p className="page-subtitle">
-        Age 8 · Year 3 · Choose the most appropriate measure — the same one is used at both opening and closing.
-      </p>
+      {/* Child selector */}
+      <div className="card mb-5">
+        <label className="label">Select child from your caseload</label>
+        {children.length === 0 ? (
+          <p className="text-sm mt-1" style={{ color: '#a0998f' }}>
+            No active children on your caseload for this school. Add a referral first.
+          </p>
+        ) : (
+          <select
+            className="input max-w-sm mt-1"
+            value={selectedChild}
+            onChange={e => setSelectedChild(e.target.value)}
+          >
+            <option value="">— Choose a child —</option>
+            {children.map(c => (
+              <option key={c.code} value={c.code}>
+                {c.code} · {c.initials} · {c.year}
+              </option>
+            ))}
+          </select>
+        )}
+      </div>
 
       {/* Grid of measures */}
       <div className="grid grid-cols-4 gap-4 mb-5">
@@ -110,13 +145,9 @@ export default function Assessments() {
             <div className="card-age">{m.ageRange}</div>
             <div className="card-desc">{m.description}</div>
             <div
-              className={`card-note ${
-                m.noteType === 'disabled' ? 'warning'
-                : m.noteType === 'warning' ? 'warning'
-                : ''
-              }`}
+              className="card-note"
               style={
-                m.noteType === 'disabled' ? { color: '#c0392b' }
+                m.noteType === 'recommended' ? { color: '#2d3d26', fontWeight: 600 }
                 : m.noteType === 'warning' ? { color: '#d97706' }
                 : { color: '#87aa6a' }
               }
@@ -144,9 +175,11 @@ export default function Assessments() {
       <div className="flex justify-end">
         <button
           className="btn-dark px-8 py-3"
-          onClick={() => navigate(`/teaportal/counsellor/assessments/GRN-021/questions?measure=${selected}`)}
+          disabled={!canStart}
+          style={!canStart ? { opacity: 0.4, cursor: 'not-allowed' } : {}}
+          onClick={() => navigate(`/teaportal/counsellor/assessments/${selectedChild}/questions?measure=${selected}`)}
         >
-          Start with GRN-021
+          {selectedChild ? `Start with ${selectedChild}` : 'Select a child to continue'}
         </button>
       </div>
     </div>

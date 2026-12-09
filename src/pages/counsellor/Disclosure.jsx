@@ -1,11 +1,18 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { useCounsellorSchool } from '../../contexts/CounsellorContext'
 
 const CATEGORIES = ['Neglect', 'Emotional', 'Physical', 'Online', 'Other']
 
 export default function Disclosure() {
   const navigate = useNavigate()
+  const { selectedSchoolId } = useCounsellorSchool()
 
+  const caseloadChildren = (() => {
+    try { return JSON.parse(localStorage.getItem('tot_children') || '[]') } catch { return [] }
+  })().filter(c => c.schoolId === selectedSchoolId && c.status !== 'closed')
+
+  const [selectedChild, setSelectedChild] = useState('')
   const [date, setDate]           = useState(() => new Date().toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }))
   const [time, setTime]           = useState(() => new Date().toTimeString().slice(0, 5))
   const [words, setWords]         = useState('')
@@ -33,7 +40,28 @@ export default function Disclosure() {
         <span style={{ color: '#3a3a3a' }}>Disclosure</span>
       </div>
 
-      <h1 className="page-title mb-2">Record a disclosure · GRN-017</h1>
+      <h1 className="page-title mb-2">Record a disclosure{selectedChild ? ` · ${selectedChild}` : ''}</h1>
+
+      {/* Child selector */}
+      <div className="mb-4">
+        <label className="label">Child</label>
+        {caseloadChildren.length === 0 ? (
+          <p className="text-sm mt-1" style={{ color: '#a0998f' }}>No active children on caseload — the disclosure will be recorded without a child code.</p>
+        ) : (
+          <select
+            className="input max-w-xs"
+            value={selectedChild}
+            onChange={e => setSelectedChild(e.target.value)}
+          >
+            <option value="">— Select child (optional) —</option>
+            {caseloadChildren.map(c => (
+              <option key={c.code} value={c.code}>
+                {c.code} · {c.initials} · {c.year}
+              </option>
+            ))}
+          </select>
+        )}
+      </div>
 
       {/* Safety banner */}
       <div className="safety-banner">
