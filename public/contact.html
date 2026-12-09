@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — Tea of Therapy</title>
+  <meta name="description" content="Get in touch with Tea of Therapy. Whether you're a school, a parent, or a counsellor — we'd love to hear from you. We respond within 48 hours on working days." />
+  <link rel="stylesheet" href="tot.css" />
+  <link rel="icon" href="favicon.svg" />
+  <style>
+    /* ── Contact hero — minimal cream ── */
+    .contact-hero {
+      background: var(--cream);
+      border-bottom: 1px solid rgba(159,189,132,0.15);
+    }
+
+    .contact-hero .page-hero-label { color: var(--sage-dark); }
+    .contact-hero h1 { color: var(--charcoal); }
+    .contact-hero h1 em { color: var(--sage-dark); font-style: italic; }
+    .contact-hero .sub { color: var(--warm-dark); }
+  </style>
+</head>
+<body>
+
+<!-- ── Navigation ─────────────────────────────────────────────── -->
+<nav id="site-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">Tea of <span>Therapy</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="portal.html">TEA Wellbeing Systems</a></li>
+      <li><a href="educators.html">For Schools</a></li>
+      <li><a href="children.html">For Parents</a></li>
+      <li><a href="counsellors.html">For Counsellors</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="/teaportal/login" class="nav-cta" style="margin-right:8px;background:transparent;color:var(--sage-dark);border:1.5px solid var(--sage-dark);">Log in</a><a href="contact.html" class="nav-cta">Get in Touch</a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ── Mobile Menu ─────────────────────────────────────────────── -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html#about">About</a>
+  <a href="portal.html">TEA Wellbeing Systems</a>
+  <a href="educators.html">For Schools</a>
+  <a href="children.html">For Parents</a>
+  <a href="counsellors.html">For Counsellors</a>
+  <a href="contact.html">Contact</a>
+  <a href="/teaportal/login" class="mobile-cta" style="background:transparent;color:var(--sage-dark);border:1.5px solid var(--sage-dark);">Log in</a><a href="contact.html" class="mobile-cta">Get in Touch</a>
+</div>
+
+<!-- ── Page Hero ─────────────────────────────────────────────────── -->
+<div class="page-hero contact-hero">
+  <div style="max-width:1240px; margin:0 auto; width:100%;">
+    <span class="page-hero-label">Contact</span>
+    <h1>Let's talk about <em>how we can help</em></h1>
+    <p class="sub">Whether you're a school, a parent, or a counsellor — we'd love to hear from you. We aim to respond within 48 hours on working days.</p>
+  </div>
+</div>
+
+<!-- ── Contact Section ─────────────────────────────────────────── -->
+<section class="contact-section">
+  <div class="contact-inner">
+    <div>
+      <span class="section-label reveal">Get in Touch</span>
+      <h2 class="section-title reveal" style="font-size: 1.8rem; margin-bottom:32px;">Contact <em>details</em></h2>
+
+      <div class="contact-detail reveal">
+        <div class="contact-detail-icon">📍</div>
+        <div>
+          <h4>Our address</h4>
+          <p>128 City Road, London, EC1V 2NX<br><em style="font-size:0.8rem; opacity:0.7;">(Registered correspondence address)</em></p>
+        </div>
+      </div>
+
+      <div class="contact-detail reveal">
+        <div class="contact-detail-icon">✉️</div>
+        <div>
+          <h4>Email us</h4>
+          <a href="mailto:hello@teaoftherapy.com">hello@teaoftherapy.com</a>
+        </div>
+      </div>
+
+      <div class="contact-detail reveal">
+        <div class="contact-detail-icon">🕐</div>
+        <div>
+          <h4>Response time</h4>
+          <p>We aim to respond within 48 hours on working days (Mon–Fri).</p>
+        </div>
+      </div>
+
+      <div class="contact-detail reveal">
+        <div class="contact-detail-icon">🏢</div>
+        <div>
+          <h4>Company registration</h4>
+          <p>Tea of Therapy LTD<br>Reg. No. 12896692</p>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <p style="font-size: 0.9rem; font-weight: 600; color: var(--charcoal); margin-bottom: 12px;">We can help with:</p>
+        <div class="contact-chips">
+          <span class="contact-chip">School partnerships</span>
+          <span class="contact-chip">TEA Portal demos</span>
+          <span class="contact-chip">Parent referrals</span>
+          <span class="contact-chip">Joining the team</span>
+          <span class="contact-chip">Brochure requests</span>
+          <span class="contact-chip">Speaking enquiries</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="contact-form-card">
+        <h3>Send us a message</h3>
+
+        <form id="contactForm" action="https://formspree.io/f/xrejlvrk" method="POST">
+          <div class="field-row">
+            <div class="field">
+              <label for="first-name">First name</label>
+              <input type="text" id="first-name" name="first_name" placeholder="Jane" required />
+            </div>
+            <div class="field">
+              <label for="last-name">Last name</label>
+              <input type="text" id="last-name" name="last_name" placeholder="Smith" required />
+            </div>
+          </div>
+          <div class="field">
+            <label for="contact-email">Email address</label>
+            <input type="email" id="contact-email" name="email" placeholder="jane@school.org.uk" required />
+          </div>
+          <div class="field">
+            <label for="contact-phone">Phone number <span style="font-weight:300; color:var(--warm-dark);">(optional)</span></label>
+            <input type="tel" id="contact-phone" name="phone" placeholder="07700 000000" />
+          </div>
+          <div class="field">
+            <label for="contact-role">I am a…</label>
+            <select id="contact-role" name="role" required>
+              <option value="" disabled selected>Select your role…</option>
+              <option value="school-leader">School leader / SLT</option>
+              <option value="senco">SENCO / DSL / Pastoral lead</option>
+              <option value="parent">Parent or carer</option>
+              <option value="counsellor">Counsellor / Therapist</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="organisation">Organisation / School name <span style="font-weight:300; color:var(--warm-dark);">(if applicable)</span></label>
+            <input type="text" id="organisation" name="organisation" placeholder="e.g. Hillside Primary School" />
+          </div>
+          <div class="field">
+            <label for="message">How can we help?</label>
+            <textarea id="message" name="message" placeholder="Tell us what you're looking for and we'll come back to you with the right information…" style="min-height:130px;" required></textarea>
+          </div>
+          <button type="submit" class="contact-submit">Send message &rarr;</button>
+          <p class="privacy-note">Your information is handled securely and will never be shared with third parties. By submitting this form you agree to our privacy policy.</p>
+        </form>
+
+        <div class="form-success" id="formSuccess">
+          <div class="success-icon">🍵</div>
+          <h3>Thank you for getting in touch!</h3>
+          <p>We've received your message and will get back to you within 48 hours on working days. In the meantime, feel free to explore our website.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ─────────────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="index.html" class="footer-logo">Tea of <span>Therapy</span></a>
+      <p>Where mental health meets everyday school life. Specialist children's counselling, embedded in schools across England.</p>
+      <p>128 City Road, London, EC1V 2NX</p>
+      <p style="margin-top:6px;">Company Reg. 12896692</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="educators.html">For Schools</a></li>
+        <li><a href="children.html">For Parents</a></li>
+        <li><a href="portal.html">TEA Wellbeing Systems</a></li>
+        <li><a href="counsellors.html">Join as Counsellor</a></li>
+        <li><a href="https://amzn.eu/d/0aChn0KX" target="_blank" rel="noopener noreferrer">🎨 Colouring Book</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="index.html#about">About Us</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="counsellors.html">For Counsellors</a></li>
+      <li><a href="contact.html">Contact</a></li>
+        <li><a href="brochure.pdf">Download Brochure</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:hello@teaoftherapy.com">hello@teaoftherapy.com</a></li>
+        <li><a href="contact.html">Send a message</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Safeguarding Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 Tea of Therapy LTD. Company Reg. 12896692. All rights reserved.</p>
+    <div style="display:flex;gap:20px;">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Safeguarding</a>
+      <a href="#">BACP Member</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('on'), i * 70);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => io.observe(el));
+
+  window.addEventListener('scroll', () => {
+    document.getElementById('site-nav').style.boxShadow =
+      window.scrollY > 40 ? '0 4px 28px rgba(58,58,58,0.07)' : 'none';
+  }, { passive: true });
+
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+    });
+  });
+  window.addEventListener('scroll', () => {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+  }, { passive: true });
+
+  (function() {
+    const path = window.location.pathname.split('/').pop() || 'index.html';
+    document.querySelectorAll('.nav-links a, .mobile-menu a').forEach(a => {
+      const href = a.getAttribute('href').split('/').pop();
+      if (href === path) a.classList.add('active');
+    });
+  })();
+
+  // Contact form
+  const contactForm = document.getElementById('contactForm');
+  if (contactForm) {
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = new FormData(contactForm);
+      try {
+        const res = await fetch(contactForm.action, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } });
+        if (res.ok) {
+          contactForm.style.display = 'none';
+          document.getElementById('formSuccess').style.display = 'block';
+        } else {
+          window.location.href = 'mailto:hello@teaoftherapy.com';
+        }
+      } catch {
+        window.location.href = 'mailto:hello@teaoftherapy.com';
+      }
+    });
+  }
+</script>
+</body>
+</html>

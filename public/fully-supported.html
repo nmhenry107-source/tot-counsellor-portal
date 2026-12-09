@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fully Supported Provision — TEA Wellbeing Systems</title>
+  <meta name="description" content="Qualified counsellors and the system that holds the work together — referral pathways, outcome tracking, and leadership visibility configured around your school from day one." />
+  <link rel="stylesheet" href="tot.css" />
+  <link rel="icon" href="favicon.svg" />
+  <style>
+    /* ── Hero ── */
+    .fs-hero {
+      background: linear-gradient(135deg, #1e2a1a 0%, #2d3d26 45%, #1a2820 100%);
+    }
+    .fs-hero .page-hero-label { color: var(--sage-light); }
+    .fs-hero h1 { color: #fff; }
+    .fs-hero h1 em { color: var(--sage-light); font-style: italic; }
+    .fs-hero .sub { color: rgba(255,255,255,0.72); max-width: 680px; }
+    .fs-hero .hero-breadcrumb {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 14px;
+      letter-spacing: 0.04em;
+    }
+    .fs-hero .hero-breadcrumb a { color: rgba(255,255,255,0.45); text-decoration: none; }
+    .fs-hero .hero-breadcrumb a:hover { color: var(--sage-light); }
+
+    /* ── Intro ── */
+    .intro-section {
+      background: var(--cream);
+      padding: 88px 60px;
+    }
+    .intro-inner {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .intro-inner p {
+      font-size: 1.05rem;
+      color: var(--warm-dark);
+      line-height: 1.85;
+      margin-bottom: 18px;
+    }
+    .intro-inner p strong { color: var(--charcoal); }
+
+    /* ── Included ── */
+    .included-section {
+      background: var(--white);
+      padding: 88px 60px;
+    }
+    .included-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 72px;
+      align-items: flex-start;
+    }
+    .included-body .section-label { margin-bottom: 8px; }
+    .included-body h2 { margin-bottom: 8px; }
+    .included-body > p {
+      font-size: 0.95rem;
+      color: var(--warm-dark);
+      line-height: 1.7;
+      margin-bottom: 28px;
+    }
+    .check-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin: 0;
+    }
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      font-size: 0.97rem;
+      color: var(--charcoal);
+      line-height: 1.55;
+    }
+    .check-list li::before {
+      content: '✓';
+      width: 22px; height: 22px;
+      background: var(--sage-dark);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .included-aside {
+      position: sticky;
+      top: 88px;
+    }
+    .aside-card {
+      background: linear-gradient(160deg, #1e2a1a, #2d3d26);
+      border-radius: 24px;
+      padding: 36px 32px;
+      color: #fff;
+    }
+    .aside-card .card-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--sage-light);
+      margin-bottom: 12px;
+    }
+    .aside-card h3 {
+      font-size: 1.15rem;
+      color: #fff;
+      margin-bottom: 12px;
+      line-height: 1.35;
+    }
+    .aside-card p {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.72);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+    .aside-card .aside-cta {
+      display: block;
+      background: var(--sage-light);
+      color: var(--charcoal);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 13px 22px;
+      border-radius: 100px;
+      text-decoration: none;
+      text-align: center;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .aside-card .aside-cta:hover { background: #c8dba8; transform: translateY(-2px); }
+    .aside-divider { margin: 20px 0; border: none; border-top: 1px solid rgba(255,255,255,0.1); }
+    .aside-note {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.45);
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    /* ── How it works ── */
+    .how-section {
+      background: var(--cream);
+      padding: 88px 60px;
+    }
+    .how-inner {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .how-inner .section-label { margin-bottom: 8px; }
+    .how-inner h2 { margin-bottom: 28px; }
+    .how-inner p {
+      font-size: 1rem;
+      color: var(--warm-dark);
+      line-height: 1.85;
+      margin-bottom: 18px;
+    }
+    .how-inner p strong { color: var(--charcoal); }
+    .timeline {
+      margin: 40px 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      gap: 20px;
+      position: relative;
+    }
+    .timeline-item:not(:last-child)::before {
+      content: '';
+      position: absolute;
+      left: 25px;
+      top: 52px;
+      width: 2px;
+      height: calc(100% - 4px);
+      background: rgba(159,189,132,0.25);
+    }
+    .timeline-dot {
+      width: 52px; height: 52px;
+      background: var(--sage-dark);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+      z-index: 1;
+    }
+    .timeline-content {
+      padding: 12px 0 40px;
+    }
+    .timeline-content h4 {
+      font-size: 1rem;
+      color: var(--charcoal);
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+    .timeline-content p {
+      font-size: 0.93rem;
+      color: var(--warm-dark);
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    /* ── FAQ ── */
+    .faq-section {
+      background: var(--white);
+      padding: 88px 60px;
+    }
+    .faq-inner {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .faq-inner .section-label { margin-bottom: 8px; }
+    .faq-inner h2 { margin-bottom: 40px; }
+    .faq-item {
+      border-bottom: 1px solid rgba(159,189,132,0.2);
+    }
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      text-align: left;
+      padding: 22px 0;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--charcoal);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      line-height: 1.45;
+    }
+    .faq-question:hover { color: var(--sage-dark); }
+    .faq-icon {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: rgba(159,189,132,0.15);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      color: var(--sage-dark);
+      transition: transform 0.25s, background 0.2s;
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); background: var(--sage-dark); color: #fff; }
+    .faq-answer {
+      display: none;
+      padding: 0 0 24px;
+      font-size: 0.97rem;
+      color: var(--warm-dark);
+      line-height: 1.8;
+    }
+    .faq-item.open .faq-answer { display: block; }
+
+    /* ── CTA ── */
+    .provision-cta {
+      background: linear-gradient(135deg, #1e2a1a 0%, #2d3d26 60%, #1a2820 100%);
+      padding: 100px 60px;
+      text-align: center;
+    }
+    .provision-cta-inner { max-width: 680px; margin: 0 auto; }
+    .provision-cta .section-label { color: rgba(255,255,255,0.55); margin-bottom: 12px; }
+    .provision-cta h2 { color: #fff; font-size: 2rem; margin-bottom: 18px; }
+    .provision-cta h2 em { color: var(--sage-light); font-style: italic; }
+    .provision-cta p { color: rgba(255,255,255,0.7); font-size: 1rem; line-height: 1.75; margin-bottom: 32px; }
+    .cta-btn-row { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-review {
+      display: inline-block;
+      background: var(--sage-light);
+      color: var(--charcoal);
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 16px 32px;
+      border-radius: 100px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-review:hover { background: #c8dba8; transform: translateY(-2px); }
+    .btn-ghost-white {
+      display: inline-block;
+      background: transparent;
+      color: rgba(255,255,255,0.8);
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 16px 28px;
+      border-radius: 100px;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.25);
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-ghost-white:hover { border-color: rgba(255,255,255,0.6); color: #fff; }
+
+    @media (max-width: 1024px) {
+      .included-inner { grid-template-columns: 1fr; gap: 48px; }
+      .included-aside { position: static; }
+      .intro-section, .included-section, .how-section, .faq-section { padding: 72px 32px; }
+      .provision-cta { padding: 80px 32px; }
+    }
+    @media (max-width: 680px) {
+      .intro-section, .included-section, .how-section, .faq-section { padding: 60px 20px; }
+      .provision-cta { padding: 64px 20px; }
+      .cta-btn-row { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Navigation ─────────────────────────────────────────────── -->
+<nav id="site-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">Tea of <span>Therapy</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="portal.html">TEA Wellbeing Systems</a></li>
+      <li><a href="educators.html">For Schools</a></li>
+      <li><a href="children.html">For Parents</a></li>
+      <li><a href="counsellors.html">For Counsellors</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="/teaportal/login" class="nav-cta" style="margin-right:8px;background:transparent;color:var(--sage-dark);border:1.5px solid var(--sage-dark);">Log in</a><a href="contact.html" class="nav-cta">Get in Touch</a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html#about">About</a>
+  <a href="portal.html">TEA Wellbeing Systems</a>
+  <a href="educators.html">For Schools</a>
+  <a href="children.html">For Parents</a>
+  <a href="counsellors.html">For Counsellors</a>
+  <a href="contact.html">Contact</a>
+  <a href="/teaportal/login" class="mobile-cta" style="background:transparent;color:var(--sage-dark);border:1.5px solid var(--sage-dark);">Log in</a><a href="contact.html" class="mobile-cta">Get in Touch</a>
+</div>
+
+<!-- ── Hero ─────────────────────────────────────────────────────── -->
+<div class="page-hero fs-hero">
+  <div style="max-width:1240px; margin:0 auto; width:100%;">
+    <p class="hero-breadcrumb"><a href="portal.html">TEA Wellbeing Systems</a> &rsaquo; Provision</p>
+    <span class="page-hero-label">Lane 1</span>
+    <h1>Fully Supported <em>Provision</em></h1>
+    <p class="sub">When you need the whole thing — counsellor and system together.</p>
+  </div>
+</div>
+
+<!-- ── Intro ─────────────────────────────────────────────────────── -->
+<section class="intro-section">
+  <div class="intro-inner reveal">
+    <p>You've decided your school needs counselling support. But you also know — because you've watched it happen elsewhere — that hiring one person doesn't solve the operational gap. It just relocates it onto them.</p>
+    <p>Fully Supported Provision is for schools that want both at once. <strong>The qualified counselling team. And the system that holds the work together</strong> — so support is consistent, data is visible, and your leadership can see exactly what's happening for the children on your wellbeing radar.</p>
+  </div>
+</section>
+
+<!-- ── What's Included ───────────────────────────────────────────── -->
+<section class="included-section">
+  <div class="included-inner">
+    <div class="included-body">
+      <span class="section-label reveal">What's included</span>
+      <h2 class="reveal">Everything your school needs, <em>working together</em></h2>
+      <p class="reveal">No separate contracts, no operational gaps between the counsellor and the data. One joined-up provision, designed around your school.</p>
+      <ul class="check-list reveal">
+        <li>Qualified counsellors matched to your school (primary, secondary or all-through)</li>
+        <li>Onboarding with your DSL, pastoral team and SLT</li>
+        <li>Full access to the TEA Wellbeing Systems portal</li>
+        <li>Structured referral pathways configured around your school's flow</li>
+        <li>Intervention and outcome tracking</li>
+        <li>Leadership visibility dashboards (governor-ready, inspection-ready)</li>
+        <li>Ongoing safeguarding alignment and review cycles</li>
+      </ul>
+    </div>
+
+    <div class="included-aside reveal">
+      <div class="aside-card">
+        <p class="card-tag">The first step</p>
+        <h3>Book a free Wellbeing Systems Review</h3>
+        <p>A focused 60-minute conversation where we map your current setup, identify the gaps, and show you exactly what your provision will look like at 30, 60 and 90 days.</p>
+        <a href="contact.html" class="aside-cta">Book the Review &rarr;</a>
+        <hr class="aside-divider" />
+        <p class="aside-note">No long-term commitment required at this stage.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── How it Works ──────────────────────────────────────────────── -->
+<section class="how-section">
+  <div class="how-inner">
+    <span class="section-label reveal">How it actually works</span>
+    <h2 class="reveal">A structure your team helps <em>shape</em></h2>
+    <p class="reveal">We start with a Wellbeing Systems Review — a focused 60-minute conversation where we map your school's current setup, identify what's working, where the gaps are, and what your provision will look like at 30, 60 and 90 days.</p>
+    <p class="reveal"><strong>From there, we build the system around you.</strong> Your counsellor doesn't just arrive on a Monday morning and start. They arrive into a structure your team has helped shape — so the work integrates from day one, not month three.</p>
+
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="timeline-dot">1</div>
+        <div class="timeline-content">
+          <h4>Wellbeing Systems Review</h4>
+          <p>A 60-minute session with Nicole or a senior consultant. We map your current provision, safeguarding setup, referral flow, and leadership reporting needs.</p>
+        </div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-dot">2</div>
+        <div class="timeline-content">
+          <h4>Counsellor matching &amp; onboarding</h4>
+          <p>We match a qualified counsellor to your school context. They're introduced to your DSL, pastoral leads and SLT before they start — not after.</p>
+        </div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-dot">3</div>
+        <div class="timeline-content">
+          <h4>System configuration</h4>
+          <p>Referral pathways, intervention tracking, and leadership dashboards are configured around your school's actual workflow — not a generic template.</p>
+        </div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-dot" style="background:var(--sage-light); color:var(--charcoal);">✓</div>
+        <div class="timeline-content">
+          <h4>Fully live within 4–6 weeks</h4>
+          <p>Most schools are fully onboarded within 4–6 weeks of the Wellbeing Systems Review. Monthly oversight meetings keep the provision aligned as your school evolves.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FAQ ───────────────────────────────────────────────────────── -->
+<section class="faq-section">
+  <div class="faq-inner">
+    <span class="section-label reveal">Common questions</span>
+    <h2 class="reveal">Things schools usually ask us</h2>
+
+    <div class="faq-item reveal">
+      <button class="faq-question" aria-expanded="false">
+        "Will an external counsellor really understand our school?"
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        Yes — because we don't just place a counsellor and step back. Every counsellor is matched to your context, onboarded with your team, and integrated into your existing pastoral and safeguarding rhythms. They don't arrive cold. They arrive prepared.
+      </div>
+    </div>
+
+    <div class="faq-item reveal">
+      <button class="faq-question" aria-expanded="false">
+        "How does this work alongside CPOMS / MyConcern?"
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        TEA Wellbeing Systems sits alongside, not instead of. Your safeguarding software tracks concerns. TEA handles the wellbeing operational layer — referrals, interventions, counselling, leadership visibility. The two complement each other rather than compete.
+      </div>
+    </div>
+
+    <div class="faq-item reveal">
+      <button class="faq-question" aria-expanded="false">
+        "How quickly can we start?"
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        The typical school is fully onboarded within 4–6 weeks of the Wellbeing Systems Review. The first step is booking that Review — there's no commitment required at that stage.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ───────────────────────────────────────────────────────── -->
+<section class="provision-cta">
+  <div class="provision-cta-inner reveal">
+    <span class="section-label">The first step</span>
+    <h2>Book a Wellbeing <em>Systems Review</em></h2>
+    <p>A free 60-minute conversation. We'll map your current setup, show you where the gaps are, and give you a clear picture of what Fully Supported Provision would look like inside your school.</p>
+    <div class="cta-btn-row">
+      <a href="contact.html" class="btn-review">Book the Review &rarr;</a>
+      <a href="portal.html" class="btn-ghost-white">Back to TEA Wellbeing Systems</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ─────────────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="index.html" class="footer-logo">Tea of <span>Therapy</span></a>
+      <p>Where mental health meets everyday school life. Specialist children's counselling, embedded in schools across England.</p>
+      <p>128 City Road, London, EC1V 2NX</p>
+      <p style="margin-top:6px;">Company Reg. 12896692</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="educators.html">For Schools</a></li>
+        <li><a href="children.html">For Parents</a></li>
+        <li><a href="portal.html">TEA Wellbeing Systems</a></li>
+        <li><a href="counsellors.html">Join as Counsellor</a></li>
+        <li><a href="https://amzn.eu/d/0aChn0KX" target="_blank" rel="noopener noreferrer">🎨 Colouring Book</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="index.html#about">About Us</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="counsellors.html">For Counsellors</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="brochure.pdf">Download Brochure</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:hello@teaoftherapy.com">hello@teaoftherapy.com</a></li>
+        <li><a href="contact.html">Send a message</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Safeguarding Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 Tea of Therapy LTD. Company Reg. 12896692. All rights reserved.</p>
+    <div style="display:flex;gap:20px;">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Safeguarding</a>
+      <a href="#">BACP Member</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) { setTimeout(() => e.target.classList.add('on'), i * 70); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => io.observe(el));
+
+  window.addEventListener('scroll', () => {
+    document.getElementById('site-nav').style.boxShadow = window.scrollY > 40 ? '0 4px 28px rgba(58,58,58,0.07)' : 'none';
+  }, { passive: true });
+
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => { hamburger.classList.toggle('open'); mobileMenu.classList.toggle('open'); });
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => { hamburger.classList.remove('open'); mobileMenu.classList.remove('open'); });
+  });
+
+  document.querySelectorAll('.faq-question').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+      btn.setAttribute('aria-expanded', (!isOpen).toString());
+    });
+  });
+</script>
+</body>
+</html>

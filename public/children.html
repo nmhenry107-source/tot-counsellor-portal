@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Parents — Tea of Therapy</title>
+  <meta name="description" content="Specialist children's counselling across London and Greater London. We match children aged 5–18 with specialist counsellors — in person or online, matched within 48 hours." />
+  <link rel="stylesheet" href="tot.css" />
+  <link rel="icon" href="favicon.svg" />
+  <style>
+
+    /* ── Hero ── */
+    .parents-hero {
+      background: linear-gradient(135deg, #e8f0e0 0%, #c6d9b5 60%, #9fbd84 100%);
+    }
+    .parents-hero .page-hero-label { color: var(--sage-dark); }
+    .parents-hero h1 { color: var(--charcoal); }
+    .parents-hero h1 em { color: #2d3d26; font-style: italic; }
+    .parents-hero .sub { color: var(--warm-dark); }
+
+    /* ── Location strip ── */
+    .location-strip {
+      background: #2d3d26;
+      padding: 14px 40px;
+    }
+    .location-strip-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .location-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #c6d9b5;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .location-pill .flag { font-size: 1.3rem; }
+    .location-pill span { color: rgba(255,255,255,0.55); font-weight: 400; font-size: 0.82rem; }
+    .location-divider { width: 1px; height: 20px; background: rgba(255,255,255,0.2); }
+    @media (max-width: 600px) {
+      .location-strip { padding: 14px 20px; }
+      .location-divider { display: none; }
+      .location-strip-inner { gap: 16px; }
+    }
+
+    /* ── How it works ── */
+    .how-section {
+      background: var(--white);
+      padding: 96px 60px;
+      text-align: center;
+    }
+    .how-section .section-title,
+    .how-section .section-sub {
+      text-align: center;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ── Specialism section ── */
+    .specialism-section {
+      background: var(--cream);
+      padding: 96px 60px;
+    }
+    .specialism-section .section-title,
+    .specialism-section .section-sub {
+      text-align: center;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .specialism-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .specialism-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 24px 20px;
+      text-align: center;
+      border: 1px solid rgba(159,189,132,0.2);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .specialism-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 28px rgba(45,61,38,0.1);
+    }
+    .specialism-icon {
+      font-size: 2rem;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .specialism-card h4 {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--charcoal);
+      margin-bottom: 4px;
+    }
+    .specialism-card p {
+      font-size: 0.78rem;
+      color: var(--warm-dark);
+      line-height: 1.5;
+      margin: 0;
+    }
+    @media (max-width: 900px) {
+      .specialism-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .specialism-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* ── Therapy types ── */
+    .therapy-types-section {
+      background: var(--white);
+      padding: 96px 60px;
+    }
+    .therapy-types-section .section-title,
+    .therapy-types-section .section-sub {
+      text-align: center;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .therapy-cards {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+    .therapy-card {
+      border-radius: 20px;
+      padding: 36px 32px;
+      position: relative;
+      overflow: hidden;
+    }
+    .therapy-card.in-person {
+      background: linear-gradient(135deg, #eef4e8 0%, #daeacb 100%);
+      border: 1px solid #c6d9b5;
+    }
+    .therapy-card.online {
+      background: linear-gradient(135deg, #f0f6ff 0%, #dce9ff 100%);
+      border: 1px solid #c3d9ff;
+    }
+    .therapy-card-icon { font-size: 2.8rem; margin-bottom: 16px; display: block; }
+    .therapy-card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--charcoal);
+      margin-bottom: 8px;
+    }
+    .therapy-card p {
+      font-size: 0.88rem;
+      color: var(--warm-dark);
+      line-height: 1.65;
+      margin-bottom: 16px;
+    }
+    .therapy-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 100px;
+      margin: 3px 3px 3px 0;
+    }
+    .therapy-card.in-person .therapy-tag {
+      background: rgba(45,61,38,0.1);
+      color: #2d3d26;
+    }
+    .therapy-card.online .therapy-tag {
+      background: rgba(59,130,246,0.12);
+      color: #2563eb;
+    }
+    .location-note {
+      margin-top: 16px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--warm-dark);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    @media (max-width: 680px) {
+      .therapy-cards { grid-template-columns: 1fr; gap: 20px; }
+    }
+
+    /* ── Why section ── */
+    .why-section {
+      background: var(--cream);
+      padding: 96px 60px;
+    }
+    .why-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 64px;
+      align-items: flex-start;
+    }
+
+    /* ── Referral form ── */
+    .referral-form-card {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 40px 36px;
+      box-shadow: 0 8px 48px rgba(58,58,58,0.09);
+    }
+    .referral-form-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--charcoal);
+      margin-bottom: 6px;
+    }
+    .referral-form-card .form-intro {
+      font-size: 0.88rem;
+      color: var(--warm-dark);
+      margin-bottom: 24px;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 500px) {
+      .form-row { grid-template-columns: 1fr; }
+    }
+    .submit-green {
+      width: 100%;
+      padding: 15px;
+      background: #2d3d26;
+      color: var(--white);
+      border: none;
+      border-radius: 100px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      margin-top: 8px;
+    }
+    .submit-green:hover {
+      background: #1e2d18;
+      transform: translateY(-2px);
+    }
+    .response-note {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--warm-dark);
+      margin-top: 14px;
+      justify-content: center;
+    }
+
+    /* ── Reassurance section ── */
+    .reassurance-section {
+      background: var(--sage);
+      padding: 80px 60px;
+      text-align: center;
+    }
+    .reassurance-section .reassurance-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-style: italic;
+      color: var(--white);
+      max-width: 620px;
+      margin: 0 auto 48px;
+      line-height: 1.6;
+    }
+    .reassurance-section .reassurance-item h4 { color: var(--white); }
+    .reassurance-section .reassurance-item p { color: rgba(255,255,255,0.7); }
+
+    /* ── Book banner ── */
+    .book-banner {
+      background: linear-gradient(135deg, var(--cream) 0%, #f5ede8 100%);
+      border-top: 1px solid rgba(159,189,132,0.2);
+      border-bottom: 1px solid rgba(159,189,132,0.2);
+      padding: 48px 60px;
+    }
+    .book-banner-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .book-banner-emoji { font-size: 3.2rem; flex-shrink: 0; }
+    .book-banner-text { flex: 1; }
+    .book-banner-label {
+      display: inline-block;
+      background: var(--sage-dark);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 12px;
+      border-radius: 100px;
+      margin-bottom: 8px;
+    }
+    .book-banner-text h3 { font-size: 1.3rem; color: var(--charcoal); margin-bottom: 6px; }
+    .book-banner-text p {
+      font-size: 0.88rem;
+      color: var(--warm-dark);
+      line-height: 1.6;
+      margin: 0;
+      max-width: 520px;
+    }
+    .book-banner-btn {
+      display: inline-block;
+      background: #FF9900;
+      color: #111;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 13px 26px;
+      border-radius: 100px;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 16px rgba(255,153,0,0.3);
+    }
+    .book-banner-btn:hover {
+      background: #e68a00;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(255,153,0,0.35);
+    }
+
+    @media (max-width: 1024px) {
+      .why-inner { grid-template-columns: 1fr; gap: 44px; }
+      .how-section,
+      .specialism-section,
+      .therapy-types-section,
+      .why-section { padding: 72px 32px; }
+      .reassurance-section { padding: 64px 32px; }
+    }
+    @media (max-width: 680px) {
+      .how-section,
+      .specialism-section,
+      .therapy-types-section,
+      .why-section { padding: 60px 20px; }
+      .reassurance-section { padding: 56px 20px; }
+      .referral-form-card { padding: 28px 20px; }
+      .book-banner { padding: 36px 20px; }
+      .book-banner-inner { flex-wrap: wrap; gap: 20px; }
+      .book-banner-emoji { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Navigation ─────────────────────────────────────────────── -->
+<nav id="site-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">Tea of <span>Therapy</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="educators.html">For Schools</a></li>
+      <li><a href="children.html">For Parents</a></li>
+      <li><a href="counsellors.html">For Counsellors</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="/teaportal/login" class="nav-cta" style="margin-right:8px;background:transparent;color:var(--sage-dark);border:1.5px solid var(--sage-dark);">Log in</a><a href="contact.html" class="nav-cta">Get in Touch</a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ── Mobile Menu ─────────────────────────────────────────────── -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html#about">About</a>
+  <a href="educators.html">For Schools</a>
+  <a href="children.html">For Parents</a>
+  <a href="counsellors.html">For Counsellors</a>
+  <a href="contact.html">Contact</a>
+  <a href="/teaportal/login" class="mobile-cta" style="background:transparent;color:var(--sage-dark);border:1.5px solid var(--sage-dark);">Log in</a><a href="contact.html" class="mobile-cta">Get in Touch</a>
+</div>
+
+<!-- ── Page Hero ─────────────────────────────────────────────────── -->
+<div class="page-hero parents-hero">
+  <div style="max-width:1240px; margin:0 auto; width:100%; display:flex; align-items:center; gap:60px;">
+    <div style="flex:1; min-width:0;">
+      <span class="page-hero-label">For Parents</span>
+      <h1>Your child <em>deserves</em> to be heard</h1>
+      <p class="sub">You don't need to figure this out alone. Share a little about what your child is going through and we'll connect you with the right counselling support — gently, carefully, quickly.</p>
+      <div class="page-hero-actions">
+        <a href="#referral-form" class="btn-primary">Get your child support &rarr;</a>
+        <a href="#how-it-works" class="btn-outline">How it works &darr;</a>
+      </div>
+    </div>
+    <div style="flex-shrink:0; width:420px; max-width:40%;">
+      <img src="primary-running-school.png" alt="Primary school children running and laughing outside school" style="width:100%; border-radius:24px; display:block; box-shadow:0 24px 64px rgba(0,0,0,0.14); object-fit:cover; aspect-ratio:1/1;" loading="eager" />
+    </div>
+  </div>
+</div>
+<style>
+  @media (max-width: 900px) {
+    .parents-hero > div { flex-direction: column !important; }
+    .parents-hero > div > div:last-child { width: 100% !important; max-width: 100% !important; }
+  }
+</style>
+
+<!-- ── Location Strip ─────────────────────────────────────────── -->
+<div class="location-strip">
+  <div class="location-strip-inner">
+    <div class="location-pill">
+      <span class="flag">🇬🇧</span>
+      <div>
+        United Kingdom
+        <span>In-person &amp; online · England-wide</span>
+      </div>
+    </div>
+    <div class="location-divider"></div>
+    <div class="location-pill">
+      <div>🌐 &nbsp;Online sessions available worldwide</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── How It Works ───────────────────────────────────────────── -->
+<section class="how-section" id="how-it-works">
+  <div class="inner">
+    <span class="section-label reveal" style="display:block; text-align:center;">Simple process</span>
+    <h2 class="section-title reveal">Simple steps to the <em>right support</em></h2>
+    <p class="section-sub reveal" style="text-align:center; margin: 0 auto 56px;">No waiting lists, no jargon — just real support, quickly.</p>
+    <div class="steps-row">
+      <div class="step reveal">
+        <div class="step-num">1</div>
+        <h4>Fill in the form</h4>
+        <p>Takes 2 minutes. Tell us a little about your child, your location, and what they're going through.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num" style="background: var(--sage-dark);">2</div>
+        <h4>We match your child</h4>
+        <p>Within 48 hours, we'll match your child with the best-suited counsellor for their needs, age, and location.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num" style="background: #2d3d26;">3</div>
+        <h4>Sessions begin</h4>
+        <p>Sessions are booked at a time that suits your family — in person or online, child-led and confidential.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Areas of Specialism ────────────────────────────────────── -->
+<section class="specialism-section">
+  <div class="inner" style="max-width:1100px;">
+    <span class="section-label reveal" style="display:block; text-align:center;">Our expertise</span>
+    <h2 class="section-title reveal">Areas we <em>specialise in</em></h2>
+    <p class="section-sub reveal" style="text-align:center; margin: 0 auto 48px;">Our practitioners are specifically trained in child and adolescent therapy. Whatever your child is facing, you're in the right place.</p>
+    <div class="specialism-grid">
+      <div class="specialism-card reveal">
+        <span class="specialism-icon">😰</span>
+        <h4>Anxiety &amp; Worry</h4>
+        <p>Generalised anxiety, social anxiety, separation anxiety and panic.</p>
+      </div>
+      <div class="specialism-card reveal">
+        <span class="specialism-icon">💙</span>
+        <h4>Depression &amp; Low Mood</h4>
+        <p>Persistent sadness, loss of interest, low self-worth and withdrawal.</p>
+      </div>
+      <div class="specialism-card reveal">
+        <span class="specialism-icon">⚡</span>
+        <h4>ADHD &amp; Attention</h4>
+        <p>Emotional regulation, focus, impulsivity and executive function support.</p>
+      </div>
+      <div class="specialism-card reveal">
+        <span class="specialism-icon">🕊️</span>
+        <h4>Bereavement &amp; Loss</h4>
+        <p>Death of a loved one, pet loss, or any significant change or ending.</p>
+      </div>
+      <div class="specialism-card reveal">
+        <span class="specialism-icon">😤</span>
+        <h4>Anger &amp; Emotional Regulation</h4>
+        <p>Explosive outbursts, frustration, meltdowns and emotional dysregulation.</p>
+      </div>
+      <div class="specialism-card reveal">
+        <span class="specialism-icon">🌿</span>
+        <h4>Trauma &amp; PTSD</h4>
+        <p>Childhood trauma, neglect, witnessing violence, and post-traumatic stress.</p>
+      </div>
+      <div class="specialism-card reveal">
+        <span class="specialism-icon">🤍</span>
+        <h4>Self-Harm</h4>
+        <p>Safe, non-judgmental support for young people who are self-harming.</p>
+      </div>
+      <div class="specialism-card reveal">
+        <span class="specialism-icon">🍃</span>
+        <h4>Eating Difficulties</h4>
+        <p>Disordered eating, body image issues and difficult relationships with food.</p>
+      </div>
+      <div class="specialism-card reveal">
+        <span class="specialism-icon">🏠</span>
+        <h4>Family Changes</h4>
+        <p>Divorce, separation, new siblings, blended families and parental conflict.</p>
+      </div>
+      <div class="specialism-card reveal">
+        <span class="specialism-icon">🏫</span>
+        <h4>School Refusal</h4>
+        <p>School-related anxiety, avoidance, phobia and social difficulties in school.</p>
+      </div>
+      <div class="specialism-card reveal">
+        <span class="specialism-icon">👫</span>
+        <h4>Friendship &amp; Bullying</h4>
+        <p>Peer difficulties, social exclusion, cyberbullying and loneliness.</p>
+      </div>
+      <div class="specialism-card reveal">
+        <span class="specialism-icon">🌈</span>
+        <h4>Identity &amp; Self-Esteem</h4>
+        <p>Gender identity, sexuality, cultural identity, confidence and self-worth.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Therapy Types ──────────────────────────────────────────── -->
+<section class="therapy-types-section" id="therapy-types">
+  <div class="inner" style="max-width:960px;">
+    <span class="section-label reveal" style="display:block; text-align:center;">How we work</span>
+    <h2 class="section-title reveal">In-person <em>&amp; online</em> therapy</h2>
+    <p class="section-sub reveal" style="text-align:center; margin: 0 auto 48px;">We work around your family — not the other way around. Whether sessions are in-person or online, we have a way to support you.</p>
+    <div class="therapy-cards">
+
+      <div class="therapy-card in-person reveal">
+        <span class="therapy-card-icon">🏡</span>
+        <h3>In-Person Sessions</h3>
+        <p>Face-to-face counselling in a safe, welcoming environment. Sessions can take place in your child's school, in our dedicated counselling rooms, or at a location that feels right for your family.</p>
+        <div>
+          <span class="therapy-tag">🇬🇧 England-wide</span>
+          <span class="therapy-tag">School settings</span>
+          <span class="therapy-tag">Private rooms</span>
+        </div>
+        <p class="location-note">📍 Available across England</p>
+      </div>
+
+      <div class="therapy-card online reveal">
+        <span class="therapy-card-icon">💻</span>
+        <h3>Online Sessions</h3>
+        <p>Secure, confidential video sessions from the comfort of your own home. Just as effective as in-person therapy — and ideal for busy families, those in remote areas, or expat families abroad.</p>
+        <div>
+          <span class="therapy-tag">🌍 Available worldwide</span>
+          <span class="therapy-tag">Secure platform</span>
+          <span class="therapy-tag">Flexible scheduling</span>
+          <span class="therapy-tag">No commute</span>
+        </div>
+        <p class="location-note" style="color:#2563eb;">🌐 Available wherever you are</p>
+      </div>
+
+    </div>
+    <p class="reveal" style="text-align:center; margin-top:28px; font-size:0.88rem; color:var(--warm-dark);">
+      Not sure which is right for your child? Tell us in the form below and we'll advise you.
+    </p>
+  </div>
+</section>
+
+<!-- ── Why Tea of Therapy + Contact Form ─────────────────────── -->
+<section class="why-section" id="referral-form">
+  <div class="why-inner">
+
+    <!-- Left: why us -->
+    <div>
+      <span class="section-label reveal">Why Tea of Therapy</span>
+      <h2 class="section-title reveal">Specialists in <em>children's mental health</em></h2>
+      <p class="section-sub reveal">We only work with children and young people — it's all we do, and we do it well.</p>
+
+      <ul class="feat-list">
+        <li class="feat-item reveal">
+          <div class="feat-icon" style="background:#eef4e8;">✅</div>
+          <div class="feat-text">
+            <h4>Specialist child &amp; adolescent counsellors</h4>
+            <p>Every practitioner in our network is qualified, BACP-accredited, and specifically experienced in working with young people aged 5–18.</p>
+          </div>
+        </li>
+        <li class="feat-item reveal">
+          <div class="feat-icon" style="background:#eef4e8;">🌍</div>
+          <div class="feat-text">
+            <h4>In-person &amp; online across England</h4>
+            <p>Sessions can be held in school, in our counselling rooms, or securely online — whatever works best for your family.</p>
+          </div>
+        </li>
+        <li class="feat-item reveal">
+          <div class="feat-icon" style="background:#eef4e8;">🔒</div>
+          <div class="feat-text">
+            <h4>Safe, confidential &amp; child-led</h4>
+            <p>What your child shares stays between them and their counsellor (within safeguarding boundaries). We follow the child's lead — no pressure, no agenda.</p>
+          </div>
+        </li>
+        <li class="feat-item reveal">
+          <div class="feat-icon" style="background:#eef4e8;">⚡</div>
+          <div class="feat-text">
+            <h4>Fast matching — within 48 hours</h4>
+            <p>We don't believe in long waiting lists. Once you submit the form, we'll be in touch within 48 working hours with a matched counsellor for your child.</p>
+          </div>
+        </li>
+      </ul>
+
+      <div class="reveal" style="margin-top:8px;">
+        <p style="font-size:0.9rem; font-weight:600; color:var(--charcoal); margin-bottom:12px;">Ages we work with:</p>
+        <div class="age-chips">
+          <span class="age-chip">5–8</span>
+          <span class="age-chip">9–12</span>
+          <span class="age-chip">13–16</span>
+          <span class="age-chip">17–18</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: form -->
+    <div class="reveal">
+      <div class="referral-form-card">
+        <h3>Get your child support</h3>
+        <p class="form-intro">Fill in the form below and we'll be in touch within 48 hours.</p>
+
+        <form id="referralForm" action="https://formspree.io/f/xrejlvrk" method="POST">
+
+          <!-- Location -->
+          <div class="field">
+            <label for="location">Your location <span style="color:#c0392b;">*</span></label>
+            <select id="location" name="location" required>
+              <option value="" disabled selected>Select your location…</option>
+              <optgroup label="United Kingdom 🇬🇧">
+                <option value="uk-london">England — London</option>
+                <option value="uk-south-east">England — South East</option>
+                <option value="uk-midlands">England — Midlands</option>
+                <option value="uk-north">England — North</option>
+                <option value="uk-other">England — Other</option>
+                <option value="uk-wales">Wales</option>
+                <option value="uk-scotland">Scotland</option>
+                <option value="uk-northern-ireland">Northern Ireland</option>
+              </optgroup>
+              <optgroup label="Online / Other">
+                <option value="online-only">Online only (any location)</option>
+                <option value="other">Other country</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <!-- Parent + Child names -->
+          <div class="form-row">
+            <div class="field">
+              <label for="parent-name">Your name <span style="color:#c0392b;">*</span></label>
+              <input type="text" id="parent-name" name="parent_name" placeholder="Your full name" required />
+            </div>
+            <div class="field">
+              <label for="child-name">Child's name <span style="color:#c0392b;">*</span></label>
+              <input type="text" id="child-name" name="child_name" placeholder="First name" required />
+            </div>
+          </div>
+
+          <!-- Age range -->
+          <div class="field">
+            <label for="child-age">Child's age range <span style="color:#c0392b;">*</span></label>
+            <select id="child-age" name="child_age" required>
+              <option value="" disabled selected>Select age range…</option>
+              <option value="5-8">5–8 years</option>
+              <option value="9-12">9–12 years</option>
+              <option value="13-16">13–16 years</option>
+              <option value="17-18">17–18 years</option>
+            </select>
+          </div>
+
+          <!-- Main concern -->
+          <div class="field">
+            <label for="main-concern">Main concern <span style="color:#c0392b;">*</span></label>
+            <select id="main-concern" name="main_concern" required>
+              <option value="" disabled selected>Select main concern…</option>
+              <option value="anxiety">Anxiety &amp; Worry</option>
+              <option value="depression">Depression &amp; Low Mood</option>
+              <option value="adhd">ADHD &amp; Attention Difficulties</option>
+              <option value="bereavement">Bereavement &amp; Loss</option>
+              <option value="anger">Anger &amp; Emotional Regulation</option>
+              <option value="trauma">Trauma &amp; PTSD</option>
+              <option value="self-harm">Self-Harm</option>
+              <option value="eating">Eating Difficulties</option>
+              <option value="family-changes">Family Changes (divorce, separation, etc.)</option>
+              <option value="school-refusal">School Refusal</option>
+              <option value="friendships">Friendship Difficulties &amp; Bullying</option>
+              <option value="identity">Identity &amp; Self-Esteem</option>
+              <option value="other">Other / Not sure</option>
+            </select>
+          </div>
+
+          <!-- More info -->
+          <div class="field">
+            <label for="tell-us-more">Tell us more <span style="font-weight:300; color:var(--warm-dark);">(optional)</span></label>
+            <textarea id="tell-us-more" name="tell_us_more" placeholder="Share anything else that might help us match your child with the right counsellor — the more detail, the better."></textarea>
+          </div>
+
+          <!-- Email + Phone -->
+          <div class="form-row">
+            <div class="field">
+              <label for="parent-email">Email address <span style="color:#c0392b;">*</span></label>
+              <input type="email" id="parent-email" name="email" placeholder="you@example.com" required />
+            </div>
+            <div class="field">
+              <label for="phone">Contact number <span style="color:#c0392b;">*</span></label>
+              <input type="tel" id="phone" name="phone" placeholder="+44 or +971…" required />
+            </div>
+          </div>
+
+          <button type="submit" class="submit-green">Get my child support &rarr;</button>
+          <div class="response-note">
+            <span>🕐</span>
+            We aim to respond within 48 hours on working days
+          </div>
+        </form>
+
+        <div class="form-success" id="referralSuccess">
+          <div class="success-icon">🍵</div>
+          <h3>Thank you — we'll be in touch soon</h3>
+          <p>We've received your message and will match your child with the right counsellor within 48 hours. Check your inbox — we'll email you directly.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Reassurance ─────────────────────────────────────────────── -->
+<section class="reassurance-section">
+  <div class="inner">
+    <p class="reassurance-quote reveal">"Every child deserves a safe space to be heard, to grow, and to thrive."</p>
+    <div class="reassurance-row reveal">
+      <div class="reassurance-item">
+        <span class="r-icon">🔒</span>
+        <h4>Fully confidential</h4>
+        <p>Everything your child shares is handled with the utmost care and confidentiality.</p>
+      </div>
+      <div class="reassurance-item">
+        <span class="r-icon">🏅</span>
+        <h4>BACP accredited</h4>
+        <p>All our practitioners hold recognised qualifications and accreditation.</p>
+      </div>
+      <div class="reassurance-item">
+        <span class="r-icon">🌍</span>
+        <h4>England &amp; online</h4>
+        <p>Serving families across England, with online sessions available wherever you are.</p>
+      </div>
+      <div class="reassurance-item">
+        <span class="r-icon">⚡</span>
+        <h4>No long waiting lists</h4>
+        <p>We match quickly — usually within 48 hours of your initial contact.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Colouring Book Banner ──────────────────────────────────── -->
+<div class="book-banner">
+  <div class="book-banner-inner reveal">
+    <div class="book-banner-emoji">🎨</div>
+    <div class="book-banner-text">
+      <span class="book-banner-label">Available on Amazon</span>
+      <h3>Our My TEA Colouring Book</h3>
+      <p>A fun, therapeutic colouring book designed to help children and young people explore their emotions — available for anyone to buy and use at home.</p>
+    </div>
+    <a href="https://amzn.eu/d/0aChn0KX" target="_blank" rel="noopener noreferrer" class="book-banner-btn">Buy on Amazon &rarr;</a>
+  </div>
+</div>
+
+<!-- ── CTA Band ─────────────────────────────────────────────────── -->
+<section class="cta-section">
+  <h2 class="reveal">Take the <em>first step</em> today</h2>
+  <p class="cta-sub reveal">It starts with one conversation. We'll take it from there — wherever you are in the world.</p>
+  <div class="cta-actions reveal">
+    <a href="#referral-form" class="btn-portal">Fill in the form &rarr;</a>
+    <a href="contact.html" class="btn-ghost">Talk to us first</a>
+  </div>
+</section>
+
+<!-- ── Footer ─────────────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="index.html" class="footer-logo">Tea of <span>Therapy</span></a>
+      <p>Where mental health meets everyday school life. Specialist children's counselling, embedded in schools — and supporting families — across London and Greater London.</p>
+      <p>London and Greater London areas</p>
+      <p style="margin-top:6px;">Company Reg. 12896692</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="educators.html">For Schools</a></li>
+        <li><a href="children.html">For Parents</a></li>
+        <li><a href="counsellors.html">Join as Counsellor</a></li>
+        <li><a href="https://amzn.eu/d/0aChn0KX" target="_blank" rel="noopener noreferrer">🎨 Colouring Book</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="index.html#about">About Us</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="counsellors.html">For Counsellors</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="brochure.pdf">Download Brochure</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:hello@teaoftherapy.com">hello@teaoftherapy.com</a></li>
+        <li><a href="contact.html">Send a message</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Safeguarding Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Tea of Therapy CIC. Company Reg. 12896692. All rights reserved.</p>
+    <div style="display:flex;gap:20px;">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Safeguarding</a>
+      <a href="#">BACP Member</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('on'), i * 70);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => io.observe(el));
+
+  window.addEventListener('scroll', () => {
+    document.getElementById('site-nav').style.boxShadow =
+      window.scrollY > 40 ? '0 4px 28px rgba(58,58,58,0.07)' : 'none';
+  }, { passive: true });
+
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+    });
+  });
+  window.addEventListener('scroll', () => {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+  }, { passive: true });
+
+  (function() {
+    const path = window.location.pathname.split('/').pop() || 'index.html';
+    document.querySelectorAll('.nav-links a, .mobile-menu a').forEach(a => {
+      const href = a.getAttribute('href').split('/').pop();
+      if (href === path) a.classList.add('active');
+    });
+  })();
+
+  // Referral form
+  const referralForm = document.getElementById('referralForm');
+  if (referralForm) {
+    referralForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = referralForm.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
+      const data = new FormData(referralForm);
+      try {
+        const res = await fetch(referralForm.action, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } });
+        if (res.ok) {
+          referralForm.style.display = 'none';
+          document.getElementById('referralSuccess').style.display = 'block';
+        } else {
+          window.location.href = 'mailto:hello@teaoftherapy.com';
+        }
+      } catch {
+        window.location.href = 'mailto:hello@teaoftherapy.com';
+      }
+    });
+  }
+</script>
+</body>
+</html>

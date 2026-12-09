@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Request a Demo — Tea of Therapy</title>
+  <meta name="description" content="See the TEA Portal in action. Submit your details to get instant access to our demo videos." />
+  <link rel="stylesheet" href="tot.css" />
+  <link rel="icon" href="favicon.svg" />
+  <style>
+    /* ── Demo page hero ── */
+    .demo-hero {
+      background: linear-gradient(135deg, #1e2a1a 0%, #2d3d26 50%, #1a2820 100%);
+      border-bottom: 1px solid rgba(159,189,132,0.15);
+    }
+    .demo-hero .page-hero-label { color: var(--sage); }
+    .demo-hero h1 { color: #fff; }
+    .demo-hero h1 em { color: var(--sage); font-style: italic; }
+    .demo-hero .sub { color: rgba(255,255,255,0.72); }
+
+    /* ── Demo layout ── */
+    .demo-section {
+      padding: 80px 24px 100px;
+      background: var(--cream);
+    }
+    .demo-inner {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    /* ── Gate card ── */
+    .gate-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 52px 56px;
+      box-shadow: 0 8px 48px rgba(58,58,58,0.10);
+      border: 1px solid rgba(159,189,132,0.18);
+    }
+    .gate-card h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.85rem;
+      color: var(--charcoal);
+      margin-bottom: 10px;
+    }
+    .gate-card h2 em { color: var(--sage-dark); font-style: italic; }
+    .gate-card .gate-sub {
+      color: var(--warm-dark);
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 36px;
+    }
+
+    /* ── Form fields (reuse contact styles) ── */
+    .demo-form .field { margin-bottom: 20px; }
+    .demo-form label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      margin-bottom: 7px;
+    }
+    .demo-form input,
+    .demo-form select {
+      width: 100%;
+      padding: 13px 16px;
+      border: 1.5px solid rgba(159,189,132,0.35);
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.97rem;
+      color: var(--charcoal);
+      background: var(--cream);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      box-sizing: border-box;
+    }
+    .demo-form input:focus,
+    .demo-form select:focus {
+      outline: none;
+      border-color: var(--sage);
+      box-shadow: 0 0 0 3px rgba(159,189,132,0.18);
+    }
+    .demo-form input::placeholder { color: #b0b8a8; }
+
+    .demo-submit {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--sage-dark);
+      color: #fff;
+      border: none;
+      padding: 15px 36px;
+      border-radius: 50px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      margin-top: 8px;
+      width: 100%;
+      justify-content: center;
+    }
+    .demo-submit:hover {
+      background: var(--forest);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(58,98,58,0.22);
+    }
+
+    .privacy-note {
+      font-size: 0.78rem;
+      color: var(--warm-dark);
+      margin-top: 14px;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    /* ── Videos section (hidden until unlocked) ── */
+    .videos-section { display: none; }
+    .videos-section.unlocked { display: block; }
+
+    .unlock-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+    .unlock-header .unlock-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(159,189,132,0.18);
+      color: var(--sage-dark);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 50px;
+      margin-bottom: 20px;
+    }
+    .unlock-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--charcoal);
+      margin-bottom: 12px;
+    }
+    .unlock-header h2 em { color: var(--sage-dark); font-style: italic; }
+    .unlock-header p {
+      color: var(--warm-dark);
+      font-size: 1rem;
+      line-height: 1.6;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .video-card {
+      background: #fff;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 6px 32px rgba(58,58,58,0.09);
+      border: 1px solid rgba(159,189,132,0.15);
+      margin-bottom: 40px;
+    }
+    .video-card:last-child { margin-bottom: 0; }
+
+    .video-card-header {
+      padding: 24px 28px 18px;
+      border-bottom: 1px solid rgba(159,189,132,0.15);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .video-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--sage-dark);
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .video-card-header h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--charcoal);
+      margin: 0 0 3px;
+    }
+    .video-card-header p {
+      font-size: 0.85rem;
+      color: var(--warm-dark);
+      margin: 0;
+    }
+
+    .video-card video {
+      width: 100%;
+      display: block;
+      background: #111;
+      max-height: 500px;
+    }
+
+    /* ── CTA after videos ── */
+    .demo-cta-strip {
+      margin-top: 64px;
+      background: var(--sage-dark);
+      border-radius: 20px;
+      padding: 44px 48px;
+      text-align: center;
+      color: #fff;
+    }
+    .demo-cta-strip h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      margin-bottom: 12px;
+    }
+    .demo-cta-strip p {
+      opacity: 0.8;
+      font-size: 1rem;
+      margin-bottom: 28px;
+    }
+    .demo-cta-strip a {
+      display: inline-block;
+      background: #fff;
+      color: var(--sage-dark);
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 14px 36px;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .demo-cta-strip a:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+    }
+
+    @media (max-width: 680px) {
+      .gate-card { padding: 36px 24px; }
+      .demo-cta-strip { padding: 36px 24px; }
+      .video-card-header { padding: 18px 20px 14px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Navigation ─────────────────────────────────────────────── -->
+<nav id="site-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">Tea of <span>Therapy</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="portal.html">TEA Wellbeing Systems</a></li>
+      <li><a href="educators.html">For Schools</a></li>
+      <li><a href="children.html">For Parents</a></li>
+      <li><a href="counsellors.html">For Counsellors</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="/teaportal/login" class="nav-cta" style="margin-right:8px;background:transparent;color:var(--sage-dark);border:1.5px solid var(--sage-dark);">Log in</a><a href="contact.html" class="nav-cta">Get in Touch</a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ── Mobile Menu ─────────────────────────────────────────────── -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html#about">About</a>
+  <a href="portal.html">TEA Wellbeing Systems</a>
+  <a href="educators.html">For Schools</a>
+  <a href="children.html">For Parents</a>
+  <a href="counsellors.html">For Counsellors</a>
+  <a href="contact.html">Contact</a>
+  <a href="/teaportal/login" class="mobile-cta" style="background:transparent;color:var(--sage-dark);border:1.5px solid var(--sage-dark);">Log in</a><a href="contact.html" class="mobile-cta">Get in Touch</a>
+</div>
+
+<!-- ── Page Hero ─────────────────────────────────────────────────── -->
+<div class="page-hero demo-hero">
+  <div style="max-width:1240px; margin:0 auto; width:100%;">
+    <span class="page-hero-label">TEA Portal Demo</span>
+    <h1>See the portal <em>in action</em></h1>
+    <p class="sub">Watch real walkthroughs of the TEA Portal — how schools use it, how counsellors navigate it, and how it fits into your daily workflow.</p>
+  </div>
+</div>
+
+<!-- ── Demo Section ─────────────────────────────────────────────── -->
+<section class="demo-section">
+  <div class="demo-inner">
+
+    <!-- GATE: Lead capture form -->
+    <div id="gateCard" class="gate-card reveal">
+      <h2>Unlock your <em>free demo</em></h2>
+      <p class="gate-sub">Enter your details below and we'll give you instant access to 3 walkthrough videos showing the TEA Portal from every angle — schools, counsellors and teachers.</p>
+
+      <form id="demoForm" class="demo-form" action="https://formspree.io/f/xrejlvrk" method="POST">
+        <!-- Hidden field to identify this as a demo request -->
+        <input type="hidden" name="_subject" value="New Demo Request — Tea of Therapy" />
+
+        <div class="field">
+          <label for="demo-name">Your name</label>
+          <input type="text" id="demo-name" name="name" placeholder="Jane Smith" required />
+        </div>
+        <div class="field">
+          <label for="demo-email">Work email address</label>
+          <input type="email" id="demo-email" name="email" placeholder="jane@school.org.uk" required />
+        </div>
+        <div class="field">
+          <label for="demo-school">School or organisation name</label>
+          <input type="text" id="demo-school" name="school" placeholder="e.g. Hillside Primary School" required />
+        </div>
+        <div class="field">
+          <label for="demo-role">Your role</label>
+          <select id="demo-role" name="role" required>
+            <option value="" disabled selected>Select your role…</option>
+            <option value="school-leader">School leader / SLT</option>
+            <option value="senco">SENCO / DSL / Pastoral lead</option>
+            <option value="teacher">Teacher</option>
+            <option value="counsellor">Counsellor / Therapist</option>
+            <option value="parent">Parent or carer</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <button type="submit" class="demo-submit">Watch the demos →</button>
+        <p class="privacy-note">Your information is kept secure and never shared. By submitting you agree to our privacy policy.</p>
+      </form>
+    </div>
+
+    <!-- VIDEOS: Hidden until form submitted -->
+    <div id="videosSection" class="videos-section">
+
+      <div class="unlock-header reveal">
+        <div class="unlock-badge">🍵 Access granted</div>
+        <h2>Your <em>demo videos</em></h2>
+        <p>Watch how the TEA Portal works across every role. Want to talk through what you've seen? <a href="contact.html" style="color:var(--sage-dark); font-weight:600;">Get in touch →</a></p>
+      </div>
+
+      <!-- Video 1 -->
+      <div class="video-card reveal">
+        <div class="video-card-header">
+          <div class="video-num">1</div>
+          <div>
+            <h3>School Contact View</h3>
+            <p>How school leaders and pastoral staff manage referrals and track pupil progress</p>
+          </div>
+        </div>
+        <video controls preload="metadata" poster="">
+          <source src="demo-school-contact.mp4" type="video/mp4" />
+          Your browser does not support HTML5 video.
+        </video>
+      </div>
+
+      <!-- Video 2 -->
+      <div class="video-card reveal">
+        <div class="video-card-header">
+          <div class="video-num">2</div>
+          <div>
+            <h3>Counsellor View</h3>
+            <p>How counsellors manage their caseload, session notes and parent updates</p>
+          </div>
+        </div>
+        <video controls preload="metadata">
+          <source src="demo-counsellor.mp4" type="video/mp4" />
+          Your browser does not support HTML5 video.
+        </video>
+      </div>
+
+      <!-- Video 3 -->
+      <div class="video-card reveal">
+        <div class="video-card-header">
+          <div class="video-num">3</div>
+          <div>
+            <h3>Teacher Waiting Room</h3>
+            <p>How teachers use the portal to check in on referred pupils and share updates</p>
+          </div>
+        </div>
+        <video controls preload="metadata">
+          <source src="demo-teacher.mp4" type="video/mp4" />
+          Your browser does not support HTML5 video.
+        </video>
+      </div>
+
+      <!-- Post-demo CTA -->
+      <div class="demo-cta-strip reveal">
+        <h3>Ready to bring this to your school?</h3>
+        <p>Book a live call with our team and we'll walk you through how TEA Portal would work in your setting.</p>
+        <a href="contact.html">Book a conversation →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ─────────────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="index.html" class="footer-logo">Tea of <span>Therapy</span></a>
+      <p>Where mental health meets everyday school life. Specialist children's counselling, embedded in schools across England.</p>
+      <p>128 City Road, London, EC1V 2NX</p>
+      <p style="margin-top:6px;">Company Reg. 12896692</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="educators.html">For Schools</a></li>
+        <li><a href="children.html">For Parents</a></li>
+        <li><a href="portal.html">TEA Wellbeing Systems</a></li>
+        <li><a href="counsellors.html">Join as Counsellor</a></li>
+        <li><a href="https://amzn.eu/d/0aChn0KX" target="_blank" rel="noopener noreferrer">🎨 Colouring Book</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="index.html#about">About Us</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="counsellors.html">For Counsellors</a></li>
+      <li><a href="contact.html">Contact</a></li>
+        <li><a href="brochure.pdf">Download Brochure</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:hello@teaoftherapy.com">hello@teaoftherapy.com</a></li>
+        <li><a href="contact.html">Send a message</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Safeguarding Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 Tea of Therapy LTD. Company Reg. 12896692. All rights reserved.</p>
+    <div style="display:flex;gap:20px;">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Safeguarding</a>
+      <a href="#">BACP Member</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ── Scroll reveal ── */
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('on'), i * 70);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => io.observe(el));
+
+  /* ── Nav shadow on scroll ── */
+  window.addEventListener('scroll', () => {
+    document.getElementById('site-nav').style.boxShadow =
+      window.scrollY > 40 ? '0 4px 28px rgba(58,58,58,0.07)' : 'none';
+  }, { passive: true });
+
+  /* ── Mobile hamburger ── */
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+    });
+  });
+  window.addEventListener('scroll', () => {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+  }, { passive: true });
+
+  /* ── Active nav link ── */
+  (function() {
+    const path = window.location.pathname.split('/').pop() || 'index.html';
+    document.querySelectorAll('.nav-links a, .mobile-menu a').forEach(a => {
+      const href = a.getAttribute('href').split('/').pop();
+      if (href === path) a.classList.add('active');
+    });
+  })();
+
+  /* ── Demo form — gate logic ── */
+  const demoForm = document.getElementById('demoForm');
+  const gateCard = document.getElementById('gateCard');
+  const videosSection = document.getElementById('videosSection');
+
+  function unlockVideos() {
+    gateCard.style.display = 'none';
+    videosSection.classList.add('unlocked');
+    // Trigger reveal animations on newly visible elements
+    videosSection.querySelectorAll('.reveal').forEach(el => {
+      io.observe(el);
+    });
+    // Smooth scroll to videos
+    setTimeout(() => {
+      videosSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 100);
+  }
+
+  if (demoForm) {
+    demoForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = demoForm.querySelector('.demo-submit');
+      btn.textContent = 'Unlocking…';
+      btn.disabled = true;
+
+      const data = new FormData(demoForm);
+
+      // Try to submit to Formspree (lead capture)
+      try {
+        await fetch(demoForm.action, {
+          method: 'POST',
+          body: data,
+          headers: { 'Accept': 'application/json' }
+        });
+      } catch (err) {
+        // Even if Formspree fails, we still show the videos
+        console.warn('Form submission failed, showing videos anyway:', err);
+      }
+
+      // Always unlock the videos
+      unlockVideos();
+    });
+  }
+</script>
+</body>
+</html>

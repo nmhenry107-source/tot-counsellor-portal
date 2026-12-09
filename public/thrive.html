@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THRIVE Audit — Tea of Therapy</title>
+  <meta name="description" content="The free THRIVE Audit scores your school's wellbeing provision across 6 pillars in 5 minutes. Get a personalised results report instantly." />
+  <link rel="stylesheet" href="tot.css" />
+  <link rel="icon" href="favicon.svg" />
+  <style>
+    .thrive-hero {
+      background: linear-gradient(135deg, #2d3d26 0%, #4a6340 60%, #7a9e65 100%);
+    }
+    .thrive-hero .page-hero-label { color: rgba(255,255,255,0.75); }
+    .thrive-hero h1 { color: #fff; }
+    .thrive-hero h1 em { color: #c6d9b5; font-style: italic; }
+    .thrive-hero .sub { color: rgba(255,255,255,0.75); }
+    .hero-bullets {
+      list-style: none;
+      margin: 24px 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .hero-bullets li {
+      color: rgba(255,255,255,0.8);
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .hero-bullets li::before {
+      content: '→';
+      color: #c6d9b5;
+      font-weight: 700;
+    }
+
+    /* ── Audit wrapper ── */
+    .audit-section {
+      background: var(--cream);
+      padding: 72px 60px;
+    }
+    .audit-inner { max-width: 860px; margin: 0 auto; }
+
+    /* ── Progress bar ── */
+    .audit-progress {
+      margin-bottom: 40px;
+    }
+    .progress-track {
+      height: 6px;
+      background: rgba(159,189,132,0.2);
+      border-radius: 100px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--sage-dark);
+      border-radius: 100px;
+      transition: width 0.4s ease;
+    }
+    .progress-label {
+      font-size: 0.8rem;
+      color: var(--warm-dark);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* ── Pillar block ── */
+    .pillar-block {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+    .pillar-block.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+    .pillar-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(159,189,132,0.2);
+    }
+    .pillar-letter-badge {
+      width: 52px; height: 52px;
+      background: var(--sage-dark);
+      color: #fff;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .pillar-header-text h3 { font-size: 1.15rem; color: var(--charcoal); margin-bottom: 2px; }
+    .pillar-header-text p { font-size: 0.85rem; color: var(--warm-dark); margin: 0; }
+
+    .question-group { display: flex; flex-direction: column; gap: 20px; margin-bottom: 36px; }
+
+    .question-item {
+      background: #fff;
+      border-radius: 14px;
+      padding: 20px 22px;
+      border: 1px solid rgba(159,189,132,0.18);
+    }
+    .question-text {
+      font-size: 0.95rem;
+      color: var(--charcoal);
+      font-weight: 500;
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+    .rating-scale {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+    .rating-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 10px 4px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(159,189,132,0.25);
+      background: var(--cream);
+      cursor: pointer;
+      transition: all 0.18s;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .rating-btn:hover { border-color: var(--sage); background: rgba(159,189,132,0.08); }
+    .rating-btn.selected { background: var(--sage-dark); border-color: var(--sage-dark); }
+    .rating-btn.selected .rating-num,
+    .rating-btn.selected .rating-word { color: #fff; }
+    .rating-num { font-size: 1.1rem; font-weight: 700; color: var(--sage-dark); line-height: 1; }
+    .rating-word { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--warm-dark); line-height: 1; text-align: center; }
+
+    .pillar-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(159,189,132,0.15);
+    }
+    .btn-back {
+      padding: 12px 24px;
+      border-radius: 100px;
+      border: 1.5px solid rgba(159,189,132,0.35);
+      background: transparent;
+      color: var(--charcoal);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .btn-back:hover { background: rgba(159,189,132,0.08); border-color: var(--sage); }
+    .btn-next {
+      padding: 12px 28px;
+      border-radius: 100px;
+      border: none;
+      background: var(--sage-dark);
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-next:hover { background: #1e2a1a; transform: translateX(2px); }
+    .btn-next:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+    /* ── Lead capture ── */
+    #lead-capture { display: none; }
+    .lead-card {
+      background: #fff;
+      border-radius: 24px;
+      padding: 44px 40px;
+      box-shadow: 0 8px 48px rgba(58,58,58,0.09);
+      border: 1px solid rgba(159,189,132,0.15);
+    }
+    .lead-card h3 { font-size: 1.3rem; color: var(--charcoal); margin-bottom: 8px; }
+    .lead-card p { font-size: 0.9rem; color: var(--warm-dark); line-height: 1.6; margin-bottom: 24px; }
+    .lead-field { margin-bottom: 16px; }
+    .lead-field label { display: block; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--charcoal); margin-bottom: 6px; }
+    .lead-field input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid rgba(159,189,132,0.35);
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      color: var(--charcoal);
+      background: var(--cream);
+      box-sizing: border-box;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .lead-field input:focus { outline: none; border-color: var(--sage); box-shadow: 0 0 0 3px rgba(159,189,132,0.18); }
+    .lead-field input::placeholder { color: #b0b8a8; }
+    .lead-submit {
+      width: 100%;
+      padding: 15px;
+      background: var(--sage-dark);
+      color: #fff;
+      border: none;
+      border-radius: 100px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .lead-submit:hover { background: #1e2a1a; transform: translateY(-2px); }
+    .lead-privacy { font-size: 0.73rem; color: var(--warm-dark); text-align: center; margin-top: 12px; }
+
+    /* ── Results ── */
+    #results { display: none; }
+    .results-header { text-align: center; margin-bottom: 48px; }
+    .results-header h2 { margin-bottom: 12px; }
+    .total-score-ring {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 140px; height: 140px;
+      border-radius: 50%;
+      border: 6px solid var(--sage-dark);
+      margin: 24px auto;
+    }
+    .total-score-ring strong { font-size: 2.4rem; font-weight: 800; color: var(--sage-dark); line-height: 1; }
+    .total-score-ring span { font-size: 0.75rem; color: var(--warm-dark); text-transform: uppercase; letter-spacing: 0.06em; }
+    .band-badge {
+      display: inline-block;
+      padding: 8px 20px;
+      border-radius: 100px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .band-reactive { background: #fde8e8; color: #c0392b; }
+    .band-developing { background: #fef3cd; color: #b7791f; }
+    .band-structured { background: #d4edda; color: #276749; }
+    .band-embedded { background: #c6d9b5; color: #2d3d26; }
+
+    .band-description {
+      background: #fff;
+      border-radius: 18px;
+      padding: 28px 32px;
+      border-left: 4px solid var(--sage-dark);
+      margin-bottom: 48px;
+      text-align: left;
+    }
+    .band-description h4 { font-size: 1.05rem; color: var(--charcoal); margin-bottom: 10px; }
+    .band-description p { font-size: 0.9rem; color: var(--warm-dark); line-height: 1.7; margin-bottom: 10px; }
+    .band-description p:last-child { margin-bottom: 0; }
+
+    /* ── Pillar bars ── */
+    .pillars-breakdown { margin-bottom: 48px; }
+    .pillars-breakdown h3 { font-size: 1.1rem; color: var(--charcoal); margin-bottom: 24px; text-align: center; }
+    .pillar-bar-row { margin-bottom: 22px; }
+    .pillar-bar-label { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 7px; }
+    .pillar-bar-label strong { font-size: 0.9rem; color: var(--charcoal); }
+    .pillar-bar-label span { font-size: 0.8rem; color: var(--warm-dark); }
+    .bar-track { height: 10px; background: rgba(159,189,132,0.15); border-radius: 100px; overflow: hidden; margin-bottom: 6px; }
+    .bar-fill { height: 100%; border-radius: 100px; transition: width 0.8s ease; }
+    .bar-red { background: #e74c3c; }
+    .bar-amber { background: #f39c12; }
+    .bar-light-green { background: #7fc47f; }
+    .bar-green { background: var(--sage-dark); }
+    .pillar-diagnostic { font-size: 0.82rem; color: var(--warm-dark); font-style: italic; }
+
+    .capstone {
+      background: var(--sage-dark);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 28px;
+      font-size: 0.95rem;
+      line-height: 1.65;
+      margin-bottom: 40px;
+      text-align: center;
+    }
+
+    .results-cta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 16px;
+    }
+    .results-cta-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 28px 24px;
+      border: 1px solid rgba(159,189,132,0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .results-cta-card h4 { font-size: 0.95rem; color: var(--charcoal); margin: 0; }
+    .results-cta-card p { font-size: 0.84rem; color: var(--warm-dark); line-height: 1.55; margin: 0; flex: 1; }
+    .results-cta-card a {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 100px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      align-self: flex-start;
+      transition: background 0.2s;
+    }
+    .btn-results-primary { background: var(--sage-dark); color: #fff; }
+    .btn-results-primary:hover { background: #1e2a1a; }
+    .btn-results-secondary { background: var(--cream); color: var(--charcoal); border: 1.5px solid rgba(159,189,132,0.3); }
+    .btn-results-secondary:hover { background: #e8f0e0; }
+
+    @media (max-width: 768px) {
+      .audit-section { padding: 60px 20px; }
+      .rating-scale { grid-template-columns: repeat(5, 1fr); gap: 4px; }
+      .rating-word { display: none; }
+      .lead-card { padding: 28px 20px; }
+      .results-cta { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Navigation ─────────────────────────────────────────────── -->
+<nav id="site-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">Tea of <span>Therapy</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="portal.html">TEA Wellbeing Systems</a></li>
+      <li><a href="educators.html">For Schools</a></li>
+      <li><a href="children.html">For Parents</a></li>
+      <li><a href="counsellors.html">For Counsellors</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="/teaportal/login" class="nav-cta" style="margin-right:8px;background:transparent;color:var(--sage-dark);border:1.5px solid var(--sage-dark);">Log in</a><a href="contact.html" class="nav-cta">Get in Touch</a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html#about">About</a>
+  <a href="portal.html">TEA Wellbeing Systems</a>
+  <a href="educators.html">For Schools</a>
+  <a href="children.html">For Parents</a>
+  <a href="counsellors.html">For Counsellors</a>
+  <a href="contact.html">Contact</a>
+  <a href="/teaportal/login" class="mobile-cta" style="background:transparent;color:var(--sage-dark);border:1.5px solid var(--sage-dark);">Log in</a><a href="contact.html" class="mobile-cta">Get in Touch</a>
+</div>
+
+<!-- ── Hero ─────────────────────────────────────────────────────── -->
+<div class="page-hero thrive-hero">
+  <div style="max-width:1240px; margin:0 auto; width:100%;">
+    <span class="page-hero-label">Free 5-Minute Diagnostic</span>
+    <h1>The <em>THRIVE</em> Audit</h1>
+    <p class="sub">Where does your school stand on student mental health support? Find out in 5 minutes.</p>
+    <ul class="hero-bullets">
+      <li>See where your current provision is working well</li>
+      <li>Identify where students may be slipping through the gaps</li>
+      <li>Get a personalised results report across all six THRIVE pillars</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ── Audit ──────────────────────────────────────────────────── -->
+<section class="audit-section">
+  <div class="audit-inner">
+
+    <!-- Progress -->
+    <div class="audit-progress" id="auditProgress">
+      <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+      <div class="progress-label">
+        <span id="progressText">Pillar 1 of 6</span>
+        <span id="progressPct">0% complete</span>
+      </div>
+    </div>
+
+    <!-- PILLAR T -->
+    <div class="pillar-block active" data-pillar="0">
+      <div class="pillar-header">
+        <div class="pillar-letter-badge">T</div>
+        <div class="pillar-header-text">
+          <h3>Thoughtful Leadership</h3>
+          <p>Rate each statement from 0 (Never) to 4 (Always)</p>
+        </div>
+      </div>
+      <div class="question-group">
+        <div class="question-item" data-pillar="0" data-q="0">
+          <p class="question-text">We have a clearly defined counselling and mental health strategy.</p>
+          <div class="rating-scale">
+            <button class="rating-btn" data-val="0"><span class="rating-num">0</span><span class="rating-word">Never</span></button>
+            <button class="rating-btn" data-val="1"><span class="rating-num">1</span><span class="rating-word">Rarely</span></button>
+            <button class="rating-btn" data-val="2"><span class="rating-num">2</span><span class="rating-word">Sometimes</span></button>
+            <button class="rating-btn" data-val="3"><span class="rating-num">3</span><span class="rating-word">Often</span></button>
+            <button class="rating-btn" data-val="4"><span class="rating-num">4</span><span class="rating-word">Always</span></button>
+          </div>
+        </div>
+        <div class="question-item" data-pillar="0" data-q="1">
+          <p class="question-text">Senior leadership understands the role and impact of school counselling.</p>
+          <div class="rating-scale">
+            <button class="rating-btn" data-val="0"><span class="rating-num">0</span><span class="rating-word">Never</span></button>
+            <button class="rating-btn" data-val="1"><span class="rating-num">1</span><span class="rating-word">Rarely</span></button>
+            <button class="rating-btn" data-val="2"><span class="rating-num">2</span><span class="rating-word">Sometimes</span></button>
+            <button class="rating-btn" data-val="3"><span class="rating-num">3</span><span class="rating-word">Often</span></button>
+            <button class="rating-btn" data-val="4"><span class="rating-num">4</span><span class="rating-word">Always</span></button>
+          </div>
+        </div>
+        <div class="question-item" data-pillar="0" data-q="2">
+          <p class="question-text">There is clear ownership of counselling provision (e.g. DSL / wellbeing lead).</p>
+          <div class="rating-scale">
+            <button class="rating-btn" data-val="0"><span class="rating-num">0</span><span class="rating-word">Never</span></button>
+            <button class="rating-btn" data-val="1"><span class="rating-num">1</span><span class="rating-word">Rarely</span></button>
+            <button class="rating-btn" data-val="2"><span class="rating-num">2</span><span class="rating-word">Sometimes</span></button>
+            <button class="rating-btn" data-val="3"><span class="rating-num">3</span><span class="rating-word">Often</span></button>
+            <button class="rating-btn" data-val="4"><span class="rating-num">4</span><span class="rating-word">Always</span></button>
+          </div>
+        </div>
+        <div class="question-item" data-pillar="0" data-q="3">
+          <p class="question-text">Counselling is included in safeguarding and school improvement discussions.</p>
+          <div class="rating-scale">
+            <button class="rating-btn" data-val="0"><span class="rating-num">0</span><span class="rating-word">Never</span></button>
+            <button class="rating-btn" data-val="1"><span class="rating-num">1</span><span class="rating-word">Rarely</span></button>
+            <button class="rating-btn" data-val="2"><span class="rating-num">2</span><span class="rating-word">Sometimes</span></button>
+            <button class="rating-btn" data-val="3"><span class="rating-num">3</span><span class="rating-word">Often</span></button>
+            <button class="rating-btn" data-val="4"><span class="rating-num">4</span><span class="rating-word">Always</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="pillar-nav">
+        <span></span>
+        <button class="btn-next" onclick="nextPillar(0)">Next: Healthy Environment &rarr;</button>
+      </div>
+    </div>
+
+    <!-- PILLAR H -->
+    <div class="pillar-block" data-pillar="1">
+      <div class="pillar-header">
+        <div class="pillar-letter-badge">H</div>
+        <div class="pillar-header-text">
+          <h3>Healthy Environment</h3>
+          <p>Rate each statement from 0 (Never) to 4 (Always)</p>
+        </div>
+      </div>
+      <div class="question-group">
+        <div class="question-item" data-pillar="1" data-q="0">
+          <p class="question-text">Students know what counselling support is available and how to access it.</p>
+          <div class="rating-scale">
+            <button class="rating-btn" data-val="0"><span class="rating-num">0</span><span class="rating-word">Never</span></button>
+            <button class="rating-btn" data-val="1"><span class="rating-num">1</span><span class="rating-word">Rarely</span></button>
+            <button class="rating-btn" data-val="2"><span class="rating-num">2</span><span class="rating-word">Sometimes</span></button>
+            <button class="rating-btn" data-val="3"><span class="rating-num">3</span><span class="rating-word">Often</span></button>
+            <button class="rating-btn" data-val="4"><span class="rating-num">4</span><span class="rating-word">Always</span></button>
+          </div>
+        </div>
+        <div class="question-item" data-pillar="1" data-q="1">
+          <p class="question-text">There is a safe, confidential space available for counselling sessions.</p>
+          <div class="rating-scale">
+            <button class="rating-btn" data-val="0"><span class="rating-num">0</span><span class="rating-word">Never</span></button>
+            <button class="rating-btn" data-val="1"><span class="rating-num">1</span><span class="rating-word">Rarely</span></button>
+            <button class="rating-btn" data-val="2"><span class="rating-num">2</span><span class="rating-word">Sometimes</span></button>
+            <button class="rating-btn" data-val="3"><span class="rating-num">3</span><span class="rating-word">Often</span></button>
+            <button class="rating-btn" data-val="4"><span class="rating-num">4</span><span class="rating-word">Always</span></button>
+          </div>
+        </div>
+        <div class="question-item" data-pillar="1" data-q="2">
+          <p class="question-text">Mental health support is normalised across the school.</p>
+          <div class="rating-scale">
+            <button class="rating-btn" data-val="0"><span class="rating-num">0</span><span class="rating-word">Never</span></button>
+            <button class="rating-btn" data-val="1"><span class="rating-num">1</span><span class="rating-word">Rarely</span></button>
+            <button class="rating-btn" data-val="2"><span class="rating-num">2</span><span class="rating-word">Sometimes</span></button>
+            <button class="rating-btn" data-val="3"><span class="rating-num">3</span><span class="rating-word">Often</span></button>
+            <button class="rating-btn" data-val="4"><span class="rating-num">4</span><span class="rating-word">Always</span></button>
+          </div>
+        </div>
+        <div class="question-item" data-pillar="1" data-q="3">
+          <p class="question-text">Students feel comfortable seeking help without stigma.</p>
+          <div class="rating-scale">
+            <button class="rating-btn" data-val="0"><span class="rating-num">0</span><span class="rating-word">Never</span></button>
+            <button class="rating-btn" data-val="1"><span class="rating-num">1</span><span class="rating-word">Rarely</span></button>
+            <button class="rating-btn" data-val="2"><span class="rating-num">2</span><span class="rating-word">Sometimes</span></button>
+            <button class="rating-btn" data-val="3"><span class="rating-num">3</span><span class="rating-word">Often</span></button>
+            <button class="rating-btn" data-val="4"><span class="rating-num">4</span><span class="rating-word">Always</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="pillar-nav">
+        <button class="btn-back" onclick="prevPillar(1)">&larr; Back</button>
+        <button class="btn-next" onclick="nextPillar(1)">Next: Relationships &amp; Referrals &rarr;</button>
+      </div>
+    </div>
+
+    <!-- PILLAR R -->
+    <div class="pillar-block" data-pillar="2">
+      <div class="pillar-header">
+        <div class="pillar-letter-badge">R</div>
+        <div class="pillar-header-text">
+          <h3>Relationships &amp; Referral Pathways</h3>
+          <p>Rate each statement from 0 (Never) to 4 (Always)</p>
+        </div>
+      </div>
+      <div class="question-group">
+        <div class="question-item" data-pillar="2" data-q="0">
+          <p class="question-text">Staff know how to identify students who may need support.</p>
+          <div class="rating-scale">
+            <button class="rating-btn" data-val="0"><span class="rating-num">0</span><span class="rating-word">Never</span></button>
+            <button class="rating-btn" data-val="1"><span class="rating-num">1</span><span class="rating-word">Rarely</span></button>
+            <button class="rating-btn" data-val="2"><span class="rating-num">2</span><span class="rating-word">Sometimes</span></button>
+            <button class="rating-btn" data-val="3"><span class="rating-num">3</span><span class="rating-word">Often</span></button>
+            <button class="rating-btn" data-val="4"><span class="rating-num">4</span><span class="rating-word">Always</span></button>
+          </div>
+        </div>
+        <div class="question-item" data-pillar="2" data-q="1">
+          <p class="question-text">There is a clear and consistent referral process into counselling.</p>
+          <div class="rating-scale">
+            <button class="rating-btn" data-val="0"><span class="rating-num">0</span><span class="rating-word">Never</span></button>
+            <button class="rating-btn" data-val="1"><span class="rating-num">1</span><span class="rating-word">Rarely</span></button>
+            <button class="rating-btn" data-val="2"><span class="rating-num">2</span><span class="rating-word">Sometimes</span></button>
+            <button class="rating-btn" data-val="3"><span class="rating-num">3</span><span class="rating-word">Often</span></button>
+            <button class="rating-btn" data-val="4"><span class="rating-num">4</span><span class="rating-word">Always</span></button>
+          </div>
+        </div>
+        <div class="question-item" data-pillar="2" data-q="2">
+          <p class="question-text">Students can self-refer where appropriate.</p>
+          <div class="rating-scale">
+            <button class="rating-btn" data-val="0"><span class="rating-num">0</span><span class="rating-word">Never</span></button>
+            <button class="rating-btn" data-val="1"><span class="rating-num">1</span><span class="rating-word">Rarely</span></button>
+            <button class="rating-btn" data-val="2"><span class="rating-num">2</span><span class="rating-word">Sometimes</span></button>
+            <button class="rating-btn" data-val="3"><span class="rating-num">3</span><span class="rating-word">Often</span></button>
+            <button class="rating-btn" data-val="4"><span class="rating-num">4</span><span class="rating-word">Always</span></button>
+          </div>
+        </div>
+        <div class="question-item" data-pillar="2" data-q="3">
+          <p class="question-text">Parents are appropriately involved and informed when needed.</p>
+          <div class="rating-scale">
+            <button class="rating-btn" data-val="0"><span class="rating-num">0</span><span class="rating-word">Never</span></button>
+            <button class="rating-btn" data-val="1"><span class="rating-num">1</span><span class="rating-word">Rarely</span></button>
+            <button class="rating-btn" data-val="2"><span class="rating-num">2</span><span class="rating-word">Sometimes</span></button>
+            <button class="rating-btn" data-val="3"><span class="rating-num">3</span><span class="rating-word">Often</span></button>
+            <button class="rating-btn" data-val="4"><span class="rating-num">4</span><span class="rating-word">Always</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="pillar-nav">
+        <button class="btn-back" onclick="prevPillar(2)">&larr; Back</button>
+        <button class="btn-next" onclick="nextPillar(2)">Next: Intentional Curriculum &rarr;</button>
+      </div>
+    </div>
+
+    <!-- PILLAR I -->
+    <div class="pillar-block" data-pillar="3">
+      <div class="pillar-header">
+        <div class="pillar-letter-badge">I</div>
+        <div class="pillar-header-text">
+          <h3>Intentional Curriculum</h3>
+          <p>Rate each statement from 0 (Never) to 4 (Always)</p>
+        </div>
+      </div>
+      <div class="question-group">
+        <div class="question-item" data-pillar="3" data-q="0">
+          <p class="question-text">Students are taught about mental health and when to seek support.</p>
+          <div class="rating-scale">
+            <button class="rating-btn" data-val="0"><span class="rating-num">0</span><span class="rating-word">Never</span></button>
+            <button class="rating-btn" data-val="1"><span class="rating-num">1</span><span class="rating-word">Rarely</span></button>
+            <button class="rating-btn" data-val="2"><span class="rating-num">2</span><span class="rating-word">Sometimes</span></button>
+            <button class="rating-btn" data-val="3"><span class="rating-num">3</span><span class="rating-word">Often</span></button>
+            <button class="rating-btn" data-val="4"><span class="rating-num">4</span><span class="rating-word">Always</span></button>
+          </div>
+        </div>
+        <div class="question-item" data-pillar="3" data-q="1">
+          <p class="question-text">PSHE / wellbeing lessons link directly to available counselling support.</p>
+          <div class="rating-scale">
+            <button class="rating-btn" data-val="0"><span class="rating-num">0</span><span class="rating-word">Never</span></button>
+            <button class="rating-btn" data-val="1"><span class="rating-num">1</span><span class="rating-word">Rarely</span></button>
+            <button class="rating-btn" data-val="2"><span class="rating-num">2</span><span class="rating-word">Sometimes</span></button>
+            <button class="rating-btn" data-val="3"><span class="rating-num">3</span><span class="rating-word">Often</span></button>
+            <button class="rating-btn" data-val="4"><span class="rating-num">4</span><span class="rating-word">Always</span></button>
+          </div>
+        </div>
+        <div class="question-item" data-pillar="3" data-q="2">
+          <p class="question-text">Staff reinforce help-seeking behaviours in the classroom.</p>
+          <div class="rating-scale">
+            <button class="rating-btn" data-val="0"><span class="rating-num">0</span><span class="rating-word">Never</span></button>
+            <button class="rating-btn" data-val="1"><span class="rating-num">1</span><span class="rating-word">Rarely</span></button>
+            <button class="rating-btn" data-val="2"><span class="rating-num">2</span><span class="rating-word">Sometimes</span></button>
+            <button class="rating-btn" data-val="3"><span class="rating-num">3</span><span class="rating-word">Often</span></button>
+            <button class="rating-btn" data-val="4"><span class="rating-num">4</span><span class="rating-word">Always</span></button>
+          </div>
+        </div>
+        <div class="question-item" data-pillar="3" data-q="3">
+          <p class="question-text">Students understand what counselling is (and what it isn't).</p>
+          <div class="rating-scale">
+            <button class="rating-btn" data-val="0"><span class="rating-num">0</span><span class="rating-word">Never</span></button>
+            <button class="rating-btn" data-val="1"><span class="rating-num">1</span><span class="rating-word">Rarely</span></button>
+            <button class="rating-btn" data-val="2"><span class="rating-num">2</span><span class="rating-word">Sometimes</span></button>
+            <button class="rating-btn" data-val="3"><span class="rating-num">3</span><span class="rating-word">Often</span></button>
+            <button class="rating-btn" data-val="4"><span class="rating-num">4</span><span class="rating-word">Always</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="pillar-nav">
+        <button class="btn-back" onclick="prevPillar(3)">&larr; Back</button>
+        <button class="btn-next" onclick="nextPillar(3)">Next: Vital Support Systems &rarr;</button>
+      </div>
+    </div>
+
+    <!-- PILLAR V -->
+    <div class="pillar-block" data-pillar="4">
+      <div class="pillar-header">
+        <div class="pillar-letter-badge">V</div>
+        <div class="pillar-header-text">
+          <h3>Vital Support Systems</h3>
+          <p>Rate each statement from 0 (Never) to 4 (Always)</p>
+        </div>
+      </div>
+      <div class="question-group">
+        <div class="question-item" data-pillar="4" data-q="0">
+          <p class="question-text">Students can access support within a reasonable timeframe.</p>
+          <div class="rating-scale">
+            <button class="rating-btn" data-val="0"><span class="rating-num">0</span><span class="rating-word">Never</span></button>
+            <button class="rating-btn" data-val="1"><span class="rating-num">1</span><span class="rating-word">Rarely</span></button>
+            <button class="rating-btn" data-val="2"><span class="rating-num">2</span><span class="rating-word">Sometimes</span></button>
+            <button class="rating-btn" data-val="3"><span class="rating-num">3</span><span class="rating-word">Often</span></button>
+            <button class="rating-btn" data-val="4"><span class="rating-num">4</span><span class="rating-word">Always</span></button>
+          </div>
+        </div>
+        <div class="question-item" data-pillar="4" data-q="1">
+          <p class="question-text">There is a balance between early intervention and targeted support.</p>
+          <div class="rating-scale">
+            <button class="rating-btn" data-val="0"><span class="rating-num">0</span><span class="rating-word">Never</span></button>
+            <button class="rating-btn" data-val="1"><span class="rating-num">1</span><span class="rating-word">Rarely</span></button>
+            <button class="rating-btn" data-val="2"><span class="rating-num">2</span><span class="rating-word">Sometimes</span></button>
+            <button class="rating-btn" data-val="3"><span class="rating-num">3</span><span class="rating-word">Often</span></button>
+            <button class="rating-btn" data-val="4"><span class="rating-num">4</span><span class="rating-word">Always</span></button>
+          </div>
+        </div>
+        <div class="question-item" data-pillar="4" data-q="2">
+          <p class="question-text">Counsellors are integrated into the wider school system (not isolated).</p>
+          <div class="rating-scale">
+            <button class="rating-btn" data-val="0"><span class="rating-num">0</span><span class="rating-word">Never</span></button>
+            <button class="rating-btn" data-val="1"><span class="rating-num">1</span><span class="rating-word">Rarely</span></button>
+            <button class="rating-btn" data-val="2"><span class="rating-num">2</span><span class="rating-word">Sometimes</span></button>
+            <button class="rating-btn" data-val="3"><span class="rating-num">3</span><span class="rating-word">Often</span></button>
+            <button class="rating-btn" data-val="4"><span class="rating-num">4</span><span class="rating-word">Always</span></button>
+          </div>
+        </div>
+        <div class="question-item" data-pillar="4" data-q="3">
+          <p class="question-text">There is clarity on caseload, capacity, and delivery model.</p>
+          <div class="rating-scale">
+            <button class="rating-btn" data-val="0"><span class="rating-num">0</span><span class="rating-word">Never</span></button>
+            <button class="rating-btn" data-val="1"><span class="rating-num">1</span><span class="rating-word">Rarely</span></button>
+            <button class="rating-btn" data-val="2"><span class="rating-num">2</span><span class="rating-word">Sometimes</span></button>
+            <button class="rating-btn" data-val="3"><span class="rating-num">3</span><span class="rating-word">Often</span></button>
+            <button class="rating-btn" data-val="4"><span class="rating-num">4</span><span class="rating-word">Always</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="pillar-nav">
+        <button class="btn-back" onclick="prevPillar(4)">&larr; Back</button>
+        <button class="btn-next" onclick="nextPillar(4)">Next: Evaluation &amp; Impact &rarr;</button>
+      </div>
+    </div>
+
+    <!-- PILLAR E -->
+    <div class="pillar-block" data-pillar="5">
+      <div class="pillar-header">
+        <div class="pillar-letter-badge">E</div>
+        <div class="pillar-header-text">
+          <h3>Evaluation &amp; Impact</h3>
+          <p>Rate each statement from 0 (Never) to 4 (Always)</p>
+        </div>
+      </div>
+      <div class="question-group">
+        <div class="question-item" data-pillar="5" data-q="0">
+          <p class="question-text">We track outcomes of counselling support (not just attendance).</p>
+          <div class="rating-scale">
+            <button class="rating-btn" data-val="0"><span class="rating-num">0</span><span class="rating-word">Never</span></button>
+            <button class="rating-btn" data-val="1"><span class="rating-num">1</span><span class="rating-word">Rarely</span></button>
+            <button class="rating-btn" data-val="2"><span class="rating-num">2</span><span class="rating-word">Sometimes</span></button>
+            <button class="rating-btn" data-val="3"><span class="rating-num">3</span><span class="rating-word">Often</span></button>
+            <button class="rating-btn" data-val="4"><span class="rating-num">4</span><span class="rating-word">Always</span></button>
+          </div>
+        </div>
+        <div class="question-item" data-pillar="5" data-q="1">
+          <p class="question-text">Feedback is gathered from students accessing support.</p>
+          <div class="rating-scale">
+            <button class="rating-btn" data-val="0"><span class="rating-num">0</span><span class="rating-word">Never</span></button>
+            <button class="rating-btn" data-val="1"><span class="rating-num">1</span><span class="rating-word">Rarely</span></button>
+            <button class="rating-btn" data-val="2"><span class="rating-num">2</span><span class="rating-word">Sometimes</span></button>
+            <button class="rating-btn" data-val="3"><span class="rating-num">3</span><span class="rating-word">Often</span></button>
+            <button class="rating-btn" data-val="4"><span class="rating-num">4</span><span class="rating-word">Always</span></button>
+          </div>
+        </div>
+        <div class="question-item" data-pillar="5" data-q="2">
+          <p class="question-text">Data is used to improve provision and identify trends.</p>
+          <div class="rating-scale">
+            <button class="rating-btn" data-val="0"><span class="rating-num">0</span><span class="rating-word">Never</span></button>
+            <button class="rating-btn" data-val="1"><span class="rating-num">1</span><span class="rating-word">Rarely</span></button>
+            <button class="rating-btn" data-val="2"><span class="rating-num">2</span><span class="rating-word">Sometimes</span></button>
+            <button class="rating-btn" data-val="3"><span class="rating-num">3</span><span class="rating-word">Often</span></button>
+            <button class="rating-btn" data-val="4"><span class="rating-num">4</span><span class="rating-word">Always</span></button>
+          </div>
+        </div>
+        <div class="question-item" data-pillar="5" data-q="3">
+          <p class="question-text">Senior leadership receives regular updates on impact.</p>
+          <div class="rating-scale">
+            <button class="rating-btn" data-val="0"><span class="rating-num">0</span><span class="rating-word">Never</span></button>
+            <button class="rating-btn" data-val="1"><span class="rating-num">1</span><span class="rating-word">Rarely</span></button>
+            <button class="rating-btn" data-val="2"><span class="rating-num">2</span><span class="rating-word">Sometimes</span></button>
+            <button class="rating-btn" data-val="3"><span class="rating-num">3</span><span class="rating-word">Often</span></button>
+            <button class="rating-btn" data-val="4"><span class="rating-num">4</span><span class="rating-word">Always</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="pillar-nav">
+        <button class="btn-back" onclick="prevPillar(5)">&larr; Back</button>
+        <button class="btn-next" onclick="showLeadCapture()">See My Results &rarr;</button>
+      </div>
+    </div>
+
+    <!-- Lead capture -->
+    <div id="lead-capture">
+      <div class="lead-card">
+        <h3>Almost there — where should we send your results?</h3>
+        <p>Enter your details below to receive your personalised THRIVE report. We'll never share your information.</p>
+        <form id="leadForm">
+          <div class="lead-field">
+            <label for="lead-name">Your name</label>
+            <input type="text" id="lead-name" placeholder="Nicole Henry" required />
+          </div>
+          <div class="lead-field">
+            <label for="lead-school">School name</label>
+            <input type="text" id="lead-school" placeholder="Hillside Primary School" required />
+          </div>
+          <div class="lead-field">
+            <label for="lead-role">Your role</label>
+            <input type="text" id="lead-role" placeholder="e.g. Headteacher, DSL, Wellbeing Lead" required />
+          </div>
+          <div class="lead-field">
+            <label for="lead-email">Email address</label>
+            <input type="email" id="lead-email" placeholder="nicole@school.org.uk" required />
+          </div>
+          <button type="submit" class="lead-submit">Show My Results &rarr;</button>
+          <p class="lead-privacy">Your information is handled securely. We'll be in touch with your results and nothing else.</p>
+        </form>
+      </div>
+    </div>
+
+    <!-- Results -->
+    <div id="results">
+      <div class="results-header">
+        <span class="section-label" style="display:block; margin-bottom:12px;">Your THRIVE Results</span>
+        <h2 class="section-title">Your school's wellbeing <em>provision profile</em></h2>
+        <div class="total-score-ring">
+          <strong id="totalScoreDisplay">—</strong>
+          <span>out of 96</span>
+        </div>
+        <div id="bandBadge" class="band-badge"></div>
+      </div>
+
+      <div class="band-description" id="bandDescription"></div>
+
+      <div class="pillars-breakdown">
+        <h3>Your profile across the six THRIVE pillars</h3>
+        <div id="pillarBars"></div>
+        <div class="capstone" id="capstoneLine"></div>
+      </div>
+
+      <div class="results-cta">
+        <div class="results-cta-card">
+          <h4>🎯 Take the next step</h4>
+          <p>Book a free 20-minute Wellbeing Systems Review with Nicole. We'll walk through your results and tell you honestly what we think your school needs most.</p>
+          <a href="contact.html" class="btn-results-primary">Book a Wellbeing Systems Review &rarr;</a>
+        </div>
+        <div class="results-cta-card">
+          <h4>🚀 Apply for the 30-Day Pilot</h4>
+          <p>Try structured wellbeing provision inside your school for 30 days — no long-term commitment. Three places open each term.</p>
+          <a href="pilot.html" class="btn-results-secondary">Apply for the Pilot &rarr;</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── Footer ─────────────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="index.html" class="footer-logo">Tea of <span>Therapy</span></a>
+      <p>Where mental health meets everyday school life. Specialist children's counselling, embedded in schools across England.</p>
+      <p>128 City Road, London, EC1V 2NX</p>
+      <p style="margin-top:6px;">Company Reg. 12896692</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="educators.html">For Schools</a></li>
+        <li><a href="children.html">For Parents</a></li>
+        <li><a href="portal.html">TEA Wellbeing Systems</a></li>
+        <li><a href="counsellors.html">Join as Counsellor</a></li>
+        <li><a href="https://amzn.eu/d/0aChn0KX" target="_blank" rel="noopener noreferrer">🎨 Colouring Book</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="thrive.html">THRIVE Audit</a></li>
+        <li><a href="pilot.html">30-Day Pilot</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="brochure.pdf">Download Brochure</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:hello@teaoftherapy.com">hello@teaoftherapy.com</a></li>
+        <li><a href="contact.html">Send a message</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Safeguarding Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 Tea of Therapy LTD. Company Reg. 12896692. All rights reserved.</p>
+    <div style="display:flex;gap:20px;">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Safeguarding</a>
+      <a href="#">BACP Member</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ── State ──
+  const scores = [[null,null,null,null],[null,null,null,null],[null,null,null,null],[null,null,null,null],[null,null,null,null],[null,null,null,null]];
+  const pillarNames = ['Thoughtful Leadership','Healthy Environment','Relationships & Referrals','Intentional Curriculum','Vital Support Systems','Evaluation & Impact'];
+  const pillarLetters = ['T','H','R','I','V','E'];
+
+  // ── Rating buttons ──
+  document.querySelectorAll('.rating-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const item = this.closest('.question-item');
+      const pillar = parseInt(item.dataset.pillar);
+      const q = parseInt(item.dataset.q);
+      const val = parseInt(this.dataset.val);
+      scores[pillar][q] = val;
+      item.querySelectorAll('.rating-btn').forEach(b => b.classList.remove('selected'));
+      this.classList.add('selected');
+      updateProgress();
+    });
+  });
+
+  function pillarComplete(p) { return scores[p].every(v => v !== null); }
+  function totalAnswered() { return scores.flat().filter(v => v !== null).length; }
+
+  function updateProgress() {
+    const answered = totalAnswered();
+    const pct = Math.round((answered / 24) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressPct').textContent = pct + '% complete';
+    const current = parseInt(document.querySelector('.pillar-block.active').dataset.pillar);
+    document.getElementById('progressText').textContent = `Pillar ${current + 1} of 6`;
+  }
+
+  function showPillar(idx) {
+    document.querySelectorAll('.pillar-block').forEach(b => b.classList.remove('active'));
+    const block = document.querySelector(`.pillar-block[data-pillar="${idx}"]`);
+    if (block) { block.classList.add('active'); window.scrollTo({ top: document.querySelector('.audit-section').offsetTop - 90, behavior: 'smooth' }); }
+    document.getElementById('progressText').textContent = `Pillar ${idx + 1} of 6`;
+  }
+
+  function nextPillar(current) {
+    if (!pillarComplete(current)) {
+      alert('Please rate all four statements before continuing.');
+      return;
+    }
+    showPillar(current + 1);
+  }
+
+  function prevPillar(current) { showPillar(current - 1); }
+
+  function showLeadCapture() {
+    if (!pillarComplete(5)) { alert('Please rate all four statements before continuing.'); return; }
+    document.querySelectorAll('.pillar-block').forEach(b => b.classList.remove('active'));
+    document.getElementById('auditProgress').style.display = 'none';
+    document.getElementById('lead-capture').style.display = 'block';
+    window.scrollTo({ top: document.querySelector('.audit-section').offsetTop - 90, behavior: 'smooth' });
+  }
+
+  // ── Lead form submit → show results ──
+  document.getElementById('leadForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const name = document.getElementById('lead-name').value;
+    const school = document.getElementById('lead-school').value;
+    const role = document.getElementById('lead-role').value;
+    const email = document.getElementById('lead-email').value;
+    const pillarScores = scores.map(p => p.reduce((a, b) => a + b, 0));
+    const total = pillarScores.reduce((a, b) => a + b, 0);
+
+    // Submit to Formspree (fire and forget)
+    try {
+      const body = new FormData();
+      body.append('name', name); body.append('school', school); body.append('role', role); body.append('email', email);
+      body.append('total_score', total);
+      pillarLetters.forEach((l, i) => body.append(`pillar_${l}`, pillarScores[i]));
+      body.append('_subject', `THRIVE Audit — ${school} (${total}/96)`);
+      fetch('https://formspree.io/f/xrejlvrk', { method: 'POST', body, headers: { 'Accept': 'application/json' } });
+    } catch(err) {}
+
+    document.getElementById('lead-capture').style.display = 'none';
+    showResults(total, pillarScores);
+  });
+
+  function showResults(total, pillarScores) {
+    document.getElementById('results').style.display = 'block';
+    document.getElementById('totalScoreDisplay').textContent = total;
+
+    // Band
+    let band, bandClass, bandDesc;
+    if (total <= 24) {
+      band = 'Reactive Provision';
+      bandClass = 'band-reactive';
+      bandDesc = `<h4>You're not behind — you're at the start.</h4>
+        <p>If your results landed here, you're in the same place where almost every school I work with starts. The pressure on your team is real. The demand on your counselling support is real. And the gaps you can feel? They're not your fault — they're the predictable outcome of a system that wasn't built for the volume schools are now carrying.</p>
+        <p>Support is mainly accessed in crisis. Referral pathways are inconsistent. Counselling provision is stretched or informal. Difficulty tracking impact beyond individual cases.</p>
+        <p><strong>The good news:</strong> you don't need to fix everything at once. Schools at this stage often see the biggest, fastest shifts — because the foundations haven't been laid yet, which means there's nothing to undo.</p>`;
+    } else if (total <= 48) {
+      band = 'Developing Provision';
+      bandClass = 'band-developing';
+      bandDesc = `<h4>You're building. Now let's make it consistent.</h4>
+        <p>Your results suggest your school is actively in motion. There's clear intent. There are emerging systems. There's growing leadership awareness. But the work isn't yet evenly held — which means the strength of your provision still depends on individuals rather than infrastructure.</p>
+        <p>Some structure in place, but not consistently applied. Growing demand on counselling support. Limited but improving data on impact.</p>
+        <p><strong>This is the most important stage to get right.</strong> Schools that pass through this stage well end up with embedded systems. Schools that stall here often end up rebuilding the same thing every two or three years.</p>`;
+    } else if (total <= 72) {
+      band = 'Structured Provision';
+      bandClass = 'band-structured';
+      bandDesc = `<h4>You've built the bones. Now let's strengthen the joints.</h4>
+        <p>This is a significant achievement. Your school has moved past reactive support into something genuinely structured. You can see where the work is happening. You can describe your referral process. You can point to leadership oversight. That's not common — well done.</p>
+        <p>Defined referral pathways. Clearer access to counselling support. Growing integration with safeguarding and pastoral systems. Some ability to evidence impact.</p>
+        <p>But there's almost always still drift — moments where the system relies on a particular person or a particular form that isn't quite reliable yet. The next stage is closing those gaps so your provision holds up under pressure, leadership change, or staff turnover.</p>`;
+    } else {
+      band = 'Embedded Provision';
+      bandClass = 'band-embedded';
+      bandDesc = `<h4>You've built something rare. Let's protect it and deepen it.</h4>
+        <p>Genuinely — well done. Schools at this level have moved beyond having wellbeing services to having wellbeing systems, and the difference is visible in your data, your team's confidence, and the experience your students are having.</p>
+        <p>Clear, consistent counselling provision. Strong leadership visibility of wellbeing data. Well-established referral and intervention systems. Ability to evidence impact over time.</p>
+        <p>The conversation at this level isn't about building the system — it's about protecting what you've built, deepening impact, and using your provision strategically. Think trust-wide rollouts, inspection evidence, and peer learning networks.</p>`;
+    }
+    document.getElementById('bandBadge').textContent = band;
+    document.getElementById('bandBadge').className = `band-badge ${bandClass}`;
+    document.getElementById('bandDescription').innerHTML = bandDesc;
+
+    // Pillar bars
+    const diagnostics = [
+      ['High visibility of wellbeing at the leadership level.', 'Moderate visibility of wellbeing at the leadership level.', 'Limited visibility of wellbeing at the leadership level.'],
+      ['Strong student access to support and reduction of stigma.', 'Mixed student access to support and reduction of stigma.', 'Limited student access to support and reduction of stigma.'],
+      ['Clear referral processes and staff confidence in identifying need.', 'Developing referral processes and staff confidence in identifying need.', 'Inconsistent referral processes and staff confidence in identifying need.'],
+      ['Strong connection between curriculum and counselling support.', 'Partial connection between curriculum and counselling support.', 'Limited connection between curriculum and counselling support.'],
+      ['Robust counselling provision capacity and integration.', 'Building counselling provision capacity and integration.', 'Stretched counselling provision capacity and integration.'],
+      ['Mature ability to track and evidence impact.', 'Emerging ability to track and evidence impact.', 'Limited ability to track and evidence impact.'],
+    ];
+
+    let barsHTML = '';
+    pillarScores.forEach((s, i) => {
+      const pct = Math.round((s / 16) * 100);
+      let barClass, level;
+      if (pct <= 24) { barClass = 'bar-red'; level = 2; }
+      else if (pct <= 48) { barClass = 'bar-amber'; level = 2; }
+      else if (pct <= 72) { barClass = 'bar-light-green'; level = 1; }
+      else { barClass = 'bar-green'; level = 0; }
+      barsHTML += `
+        <div class="pillar-bar-row">
+          <div class="pillar-bar-label">
+            <strong>${pillarLetters[i]} — ${pillarNames[i]}</strong>
+            <span>${s}/16</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill ${barClass}" style="width:${pct}%"></div></div>
+          <p class="pillar-diagnostic">${diagnostics[i][level]}</p>
+        </div>`;
+    });
+    document.getElementById('pillarBars').innerHTML = barsHTML;
+
+    // Capstone
+    const maxIdx = pillarScores.indexOf(Math.max(...pillarScores));
+    const minIdx = pillarScores.indexOf(Math.min(...pillarScores));
+    document.getElementById('capstoneLine').textContent =
+      `Your strongest pillar is ${pillarLetters[maxIdx]} — ${pillarNames[maxIdx]}. Your biggest opportunity is ${pillarLetters[minIdx]} — ${pillarNames[minIdx]}. The Wellbeing Systems Review will explore both — and what to do about them.`;
+
+    window.scrollTo({ top: document.getElementById('results').offsetTop - 90, behavior: 'smooth' });
+  }
+
+  // ── Nav ──
+  window.addEventListener('scroll', () => {
+    document.getElementById('site-nav').style.boxShadow = window.scrollY > 40 ? '0 4px 28px rgba(58,58,58,0.07)' : 'none';
+  }, { passive: true });
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => { hamburger.classList.toggle('open'); mobileMenu.classList.toggle('open'); });
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => { hamburger.classList.remove('open'); mobileMenu.classList.remove('open'); });
+  });
+</script>
+</body>
+</html>
