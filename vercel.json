@@ -1,5 +1,6 @@
 {
   "framework": null,
+  "buildCommand": "",
   "outputDirectory": "public",
   "rewrites": [
     { "source": "/teaportal/:path*", "destination": "/teaportal/index.html" }
