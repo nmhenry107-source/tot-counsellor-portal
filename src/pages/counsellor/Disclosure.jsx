@@ -27,6 +27,27 @@ export default function Disclosure() {
   const [saved, setSaved]         = useState(false)
 
   const handleSave = () => {
+    try {
+      const existing = JSON.parse(localStorage.getItem('tot_disclosures') || '[]')
+      localStorage.setItem('tot_disclosures', JSON.stringify([
+        ...existing,
+        {
+          childCode: selectedChild || null,
+          date,
+          time,
+          words,
+          category,
+          dsl,
+          timePassed,
+          schoolRef,
+          followUp,
+          action,
+          nextReview,
+          status: disclosureStatus,
+          recordedAt: new Date().toISOString(),
+        },
+      ]))
+    } catch {}
     setSaved(true)
     setTimeout(() => navigate('/teaportal/counsellor/today'), 1500)
   }

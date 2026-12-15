@@ -6,14 +6,14 @@ const SCALE_4 = ['Not at all', 'Only occasionally', 'Sometimes', 'Often', 'Most 
 const SCALE_3 = ['Not at all', 'Several days', 'More than half the days', 'Nearly every day']
 const SCALE_SDQ = ['Not true', 'Somewhat true', 'Certainly true']
 const SCALE_RCADS = ['Never', 'Sometimes', 'Often', 'Always']
-const SCALE_MEMF = ['Most of the time', 'A lot of the time', 'Sometimes', 'Not very often']
+const SCALE_MEMF = ['Never', 'Sometimes', 'Always']
 
 const MEASURES = {
   ypcore: {
     name: 'YP-CORE',
     intro: 'Please tick the box that best describes how you have been over the last week, including today.',
     scale: SCALE_4,
-    cutoffs: [{ label: 'Low distress', max: 10 }, { label: 'Mild', max: 15 }, { label: 'Moderate', max: 20 }, { label: 'High', max: 40 }],
+    cutoffs: [{ label: 'Healthy', max: 5 }, { label: 'Low distress', max: 10 }, { label: 'Mild', max: 14 }, { label: 'Moderate', max: 19 }, { label: 'Moderate-severe', max: 24 }, { label: 'Severe', max: 40 }],
     items: [
       'I\'ve felt tense, anxious or nervous',
       'I\'ve felt I have someone to turn to for support when needed',
@@ -31,7 +31,7 @@ const MEASURES = {
     name: 'CORE-10',
     intro: 'Please tick the box that best describes how you have been over the last week, including today.',
     scale: SCALE_4,
-    cutoffs: [{ label: 'Low distress', max: 10 }, { label: 'Mild', max: 15 }, { label: 'Moderate', max: 20 }, { label: 'High', max: 40 }],
+    cutoffs: [{ label: 'Healthy', max: 5 }, { label: 'Low distress', max: 10 }, { label: 'Mild', max: 14 }, { label: 'Moderate', max: 19 }, { label: 'Moderate-severe', max: 24 }, { label: 'Severe', max: 40 }],
     items: [
       'I have felt tense, anxious or nervous',
       'I have felt I have someone to turn to for support when needed',
@@ -49,7 +49,7 @@ const MEASURES = {
     name: 'PHQ-9',
     intro: 'Over the last 2 weeks, how often have you been bothered by any of the following problems?',
     scale: SCALE_3,
-    cutoffs: [{ label: 'Minimal', max: 4 }, { label: 'Mild', max: 9 }, { label: 'Moderate', max: 14 }, { label: 'Moderately severe', max: 19 }, { label: 'Severe', max: 27 }],
+    cutoffs: [{ label: 'None / minimal', max: 4 }, { label: 'Mild', max: 9 }, { label: 'Moderate', max: 14 }, { label: 'Moderately severe', max: 19 }, { label: 'Severe', max: 27 }],
     items: [
       'Little interest or pleasure in doing things',
       'Feeling down, depressed, or hopeless',
@@ -67,6 +67,7 @@ const MEASURES = {
     intro: 'Over the last 2 weeks, how often have you been bothered by the following problems?',
     scale: SCALE_3,
     cutoffs: [{ label: 'Minimal anxiety', max: 4 }, { label: 'Mild', max: 9 }, { label: 'Moderate', max: 14 }, { label: 'Severe', max: 21 }],
+    // 0–4 Minimal, 5–9 Mild, 10–14 Moderate, 15–21 Severe
     items: [
       'Feeling nervous, anxious, or on edge',
       'Not being able to stop or control worrying',
@@ -81,7 +82,23 @@ const MEASURES = {
     name: 'Me and My Feelings',
     intro: 'Tell us how you have been feeling recently. There are no right or wrong answers.',
     scale: SCALE_MEMF,
-    cutoffs: [{ label: 'Low concern', max: 15 }, { label: 'Some concern', max: 25 }, { label: 'Significant concern', max: 48 }],
+    cutoffs: [{ label: 'Low concern', max: 9 }, { label: 'Some concern', max: 14 }, { label: 'Significant concern', max: 32 }],
+    subscales: [
+      {
+        name: 'Emotional difficulties',
+        indices: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+        reversed: [0, 2, 5, 8],
+        max: 20,
+        cutoffs: [{ label: 'Typical', max: 9 }, { label: 'Borderline', max: 11 }, { label: 'Clinically significant', max: 20 }],
+      },
+      {
+        name: 'Behavioural difficulties',
+        indices: [10, 11, 12, 13, 14, 15],
+        reversed: [11],
+        max: 12,
+        cutoffs: [{ label: 'Typical', max: 5 }, { label: 'Borderline', max: 6 }, { label: 'Clinically significant', max: 12 }],
+      },
+    ],
     items: [
       'I enjoy many things',
       'I feel very lonely',
@@ -106,6 +123,45 @@ const MEASURES = {
     intro: 'For each item, mark the box that applies to you based on the last six months.',
     scale: SCALE_SDQ,
     cutoffs: [{ label: 'Close to average', max: 15 }, { label: 'Slightly raised', max: 19 }, { label: 'High', max: 40 }],
+    subscales: [
+      {
+        name: 'Emotional symptoms',
+        indices: [2, 7, 12, 15, 23],
+        reversed: [],
+        max: 10,
+        cutoffs: [{ label: 'Close to average', max: 5 }, { label: 'Slightly raised', max: 7 }, { label: 'High', max: 10 }],
+      },
+      {
+        name: 'Conduct problems',
+        indices: [4, 6, 11, 17, 21],
+        reversed: [6],
+        max: 10,
+        cutoffs: [{ label: 'Close to average', max: 3 }, { label: 'Slightly raised', max: 4 }, { label: 'High', max: 10 }],
+      },
+      {
+        name: 'Hyperactivity / inattention',
+        indices: [1, 9, 14, 20, 24],
+        reversed: [20, 24],
+        max: 10,
+        cutoffs: [{ label: 'Close to average', max: 5 }, { label: 'Slightly raised', max: 6 }, { label: 'High', max: 10 }],
+      },
+      {
+        name: 'Peer relationship problems',
+        indices: [5, 10, 13, 18, 22],
+        reversed: [10, 13],
+        max: 10,
+        cutoffs: [{ label: 'Close to average', max: 3 }, { label: 'Slightly raised', max: 5 }, { label: 'High', max: 10 }],
+      },
+      {
+        name: 'Prosocial behaviour',
+        indices: [0, 3, 8, 16, 19],
+        reversed: [],
+        max: 10,
+        prosocial: true,
+        cutoffs: [{ label: 'Average', max: 10 }, { label: 'Slightly low', max: 5 }, { label: 'Low', max: 3 }],
+      },
+    ],
+    totalDifficultiesCutoffs: [{ label: 'Close to average', max: 15 }, { label: 'Slightly raised', max: 19 }, { label: 'High', max: 40 }],
     items: [
       'I try to be nice to other people. I care about their feelings',
       'I am restless, I cannot stay still for long',
@@ -137,9 +193,46 @@ const MEASURES = {
   rcads: {
     name: 'RCADS',
     intro: 'Below is a list of statements. For each one, choose the word that describes how often it is true for you. There are no right or wrong answers.',
-    note: 'Full 47-item version. Subscales: Separation Anxiety, Social Phobia, Generalised Anxiety, Panic, Obsessive-Compulsive, Low Mood.',
+    note: 'Full 47-item version. Subscales: Separation Anxiety, Social Phobia, Generalised Anxiety, Panic, Low Mood.',
     scale: SCALE_RCADS,
     cutoffs: [{ label: 'Below threshold', max: 60 }, { label: 'At / above threshold', max: 141 }],
+    subscales: [
+      {
+        name: 'Separation Anxiety',
+        indices: [4, 12, 16, 40, 41],
+        reversed: [],
+        max: 15,
+        cutoffs: [{ label: 'Below threshold', max: 7 }, { label: 'Borderline', max: 10 }, { label: 'At / above threshold', max: 15 }],
+      },
+      {
+        name: 'Social Phobia',
+        indices: [6, 7, 29, 31, 36, 44],
+        reversed: [],
+        max: 18,
+        cutoffs: [{ label: 'Below threshold', max: 8 }, { label: 'Borderline', max: 12 }, { label: 'At / above threshold', max: 18 }],
+      },
+      {
+        name: 'Generalised Anxiety',
+        indices: [0, 5, 8, 23, 26],
+        reversed: [],
+        max: 15,
+        cutoffs: [{ label: 'Below threshold', max: 7 }, { label: 'Borderline', max: 10 }, { label: 'At / above threshold', max: 15 }],
+      },
+      {
+        name: 'Panic Disorder',
+        indices: [2, 15, 21, 25, 34],
+        reversed: [],
+        max: 15,
+        cutoffs: [{ label: 'Below threshold', max: 6 }, { label: 'Borderline', max: 9 }, { label: 'At / above threshold', max: 15 }],
+      },
+      {
+        name: 'Low Mood',
+        indices: [1, 9, 10, 18, 20, 24, 27, 28, 32, 33, 45],
+        reversed: [9],
+        max: 30,
+        cutoffs: [{ label: 'Below threshold', max: 12 }, { label: 'Borderline', max: 17 }, { label: 'At / above threshold', max: 30 }],
+      },
+    ],
     items: [
       'I worry about things',
       'I feel sad or empty',
@@ -231,6 +324,7 @@ export default function AssessmentForm() {
   const [safetyAcknowledged, setSafetyAcknowledged] = useState({})
   const [submitted, setSubmitted] = useState(false)
   const [score, setScore] = useState(null)
+  const [subscaleScores, setSubscaleScores] = useState(null)
 
   // Goal-Based Outcomes state
   const [goals, setGoals] = useState([
@@ -257,6 +351,17 @@ export default function AssessmentForm() {
   const handleSubmit = () => {
     const total = items.reduce((sum, _, i) => sum + (answers[i] || 0), 0)
     setScore(total)
+    if (measure.subscales) {
+      const maxVal = measure.scale.length - 1
+      const computed = measure.subscales.map(sub => {
+        const rawScore = sub.indices.reduce((s, idx) => {
+          const val = answers[idx] || 0
+          return s + (sub.reversed?.includes(idx) ? (maxVal - val) : val)
+        }, 0)
+        return { name: sub.name, score: rawScore, cutoffs: sub.cutoffs, max: sub.max, prosocial: sub.prosocial }
+      })
+      setSubscaleScores(computed)
+    }
     setSubmitted(true)
   }
 
@@ -265,11 +370,11 @@ export default function AssessmentForm() {
       const existing = JSON.parse(localStorage.getItem('tot_assessments') || '[]')
       localStorage.setItem('tot_assessments', JSON.stringify([
         ...existing,
-        { childCode: code, measure: measureKey, measureName: measure.name, score, date: new Date().toISOString(), type: 'opening' },
+        { childCode: code, measure: measureKey, measureName: measure.name, score, subscaleScores, date: new Date().toISOString(), type: 'opening' },
       ]))
     } catch {}
     navigate(`/teaportal/counsellor/assessments/${code}/results`, {
-      state: { measure: measureKey, measureName: measure.name, score, cutoffs: measure.cutoffs },
+      state: { measure: measureKey, measureName: measure.name, score, cutoffs: measure.cutoffs, subscaleScores },
     })
   }
 
@@ -385,6 +490,25 @@ export default function AssessmentForm() {
             Scoring complete
           </h2>
           <ScoreBar score={score} cutoffs={measure.cutoffs} maxScore={measure.items.length * (measure.scale.length - 1)} />
+          {subscaleScores && (
+            <div className="mt-4 grid grid-cols-2 gap-2">
+              {subscaleScores.map(sub => {
+                const band = sub.cutoffs.find(c => sub.score <= c.max) || sub.cutoffs[sub.cutoffs.length - 1]
+                const idx = sub.cutoffs.indexOf(band)
+                const color = idx === 0 ? '#87aa6a' : idx === sub.cutoffs.length - 1 ? '#ef4444' : '#fbbf24'
+                return (
+                  <div key={sub.name} className="rounded-xl p-3" style={{ background: '#faf6f0' }}>
+                    <div className="text-xs mb-1" style={{ color: '#6a655f' }}>{sub.name}</div>
+                    <div className="flex items-baseline gap-1.5">
+                      <span className="text-xl font-bold" style={{ color: '#2d3d26' }}>{sub.score}</span>
+                      <span className="text-xs" style={{ color: '#a0998f' }}>/ {sub.max}</span>
+                    </div>
+                    <span className="text-xs font-medium px-2 py-0.5 rounded-full" style={{ background: color + '22', color }}>{band.label}</span>
+                  </div>
+                )
+              })}
+            </div>
+          )}
           <div className="mt-4 rounded-xl p-3 text-xs" style={{ background: '#faf6f0', color: '#6a655f' }}>
             Score recorded as opening assessment for {code}. The same measure will be used at closing to calculate change.
           </div>

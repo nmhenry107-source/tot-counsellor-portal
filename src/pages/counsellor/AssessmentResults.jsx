@@ -1,135 +1,162 @@
-import { Link, useParams } from 'react-router-dom'
+import { Link, useParams, useLocation } from 'react-router-dom'
 
-function ScoreCard({ label, score, band }) {
-  const bandColors = {
-    'Expected range':          { bar: '#87aa6a', text: '#3a5c2e', bg: '#eef4e8' },
-    'Borderline':              { bar: '#fbbf24', text: '#78350f', bg: '#fef9ec' },
-    'Clinically significant':  { bar: '#ef4444', text: '#991b1b', bg: '#fef2f2' },
-  }
-  const bc = bandColors[band] || bandColors['Expected range']
-
-  return (
-    <div className="card-cream flex-1">
-      <div className="text-xs mb-1" style={{ color: '#6a655f' }}>{label}</div>
-      <div className="text-3xl font-bold mb-1" style={{ color: '#2d3d26' }}>
-        {score ?? '[00]'}
-      </div>
-      <span
-        className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium"
-        style={{ background: bc.bg, color: bc.text }}
-      >
-        {band}
-      </span>
-    </div>
-  )
+function getBandColor(idx, total) {
+  if (idx === 0) return { bar: '#87aa6a', text: '#3a5c2e', bg: '#eef4e8' }
+  if (idx === total - 1) return { bar: '#ef4444', text: '#991b1b', bg: '#fef2f2' }
+  return { bar: '#fbbf24', text: '#78350f', bg: '#fef9ec' }
 }
 
-function BandBar({ value, max = 100 }) {
-  const pct = Math.min(100, Math.round((value / max) * 100))
-  const barColor = pct < 40 ? '#87aa6a' : pct < 70 ? '#fbbf24' : '#ef4444'
-
+function ScoreCard({ label, score, band, bandIdx, bandTotal, max }) {
+  const bc = getBandColor(bandIdx, bandTotal)
+  const pct = max ? Math.min(100, Math.round((score / max) * 100)) : 0
   return (
-    <div className="mt-3">
-      <div className="relative h-2 rounded-full overflow-hidden" style={{ background: '#e8e0d4' }}>
-        <div
-          className="h-full rounded-full"
-          style={{ width: pct + '%', background: barColor }}
-        />
+    <div className="card-cream flex-1 min-w-0">
+      <div className="text-xs mb-1" style={{ color: '#6a655f' }}>{label}</div>
+      <div className="text-2xl font-bold mb-1" style={{ color: '#2d3d26' }}>
+        {score ?? '—'}
+        {max && <span className="text-sm font-normal ml-1" style={{ color: '#a0998f' }}>/ {max}</span>}
       </div>
-      <div className="flex justify-between text-xs mt-1" style={{ color: '#a0998f' }}>
-        <span>Expected</span>
-        <span>Borderline</span>
-        <span>Clinically significant</span>
-      </div>
+      <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium" style={{ background: bc.bg, color: bc.text }}>
+        {band}
+      </span>
+      {max && (
+        <div className="mt-2 h-1.5 rounded-full overflow-hidden" style={{ background: '#e8e0d4' }}>
+          <div className="h-full rounded-full" style={{ width: pct + '%', background: bc.bar }} />
+        </div>
+      )}
     </div>
   )
 }
 
 export default function AssessmentResults() {
   const { code } = useParams()
+  const location = useLocation()
+  const { measure, measureName, score, cutoffs, subscaleScores } = location.state || {}
+
+  const hasRealData = score !== undefined && score !== null
+  const bandIdx = hasRealData && cutoffs ? cutoffs.findIndex(c => score <= c.max) : -1
+  const band = hasRealData && cutoffs ? (cutoffs[bandIdx] || cutoffs[cutoffs.length - 1]) : null
+  const resolvedBandIdx = bandIdx === -1 ? (cutoffs?.length ?? 1) - 1 : bandIdx
 
   return (
     <div>
-      {/* Breadcrumb */}
       <div className="breadcrumb">
         <Link to="/teaportal/counsellor/assessments">Assessments</Link>
         <span>/</span>
         <span style={{ color: '#3a3a3a' }}>Results</span>
       </div>
 
-      {/* Title row */}
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="page-title">Me and My Feelings · {code || 'GRN-021'}</h1>
+          <h1 className="page-title">{measureName || 'Assessment'} · {code}</h1>
           <p className="text-sm" style={{ color: '#6a655f' }}>
-            Scored automatically the moment the child finishes · Sample results
+            Opening assessment — scored automatically
           </p>
         </div>
-        <span
-          className="px-4 py-2 rounded-full text-sm font-medium"
-          style={{ background: '#eef4e8', color: '#2d3d26', border: '1.5px solid #c6d9b5' }}
-        >
-          Opening and closing
+        <span className="px-4 py-2 rounded-full text-sm font-medium" style={{ background: '#eef4e8', color: '#2d3d26', border: '1.5px solid #c6d9b5' }}>
+          Opening
         </span>
       </div>
 
-      {/* Score sections */}
-      <div className="grid grid-cols-2 gap-5 mb-5">
-        {/* Emotional difficulties */}
-        <div className="card">
-          <h2 className="text-lg font-bold mb-4" style={{ fontFamily: "'Playfair Display', Georgia, serif", color: '#2d3d26' }}>
-            Emotional difficulties
-          </h2>
-          <div className="flex gap-3 mb-2">
-            <ScoreCard label="Opening" score={null} band="Borderline" />
-            <ScoreCard label="Closing"  score={null} band="Expected range" />
-          </div>
-          <BandBar value={45} />
+      {!hasRealData && (
+        <div className="card mb-5" style={{ background: '#fef9ec', border: '1.5px solid #fbbf24' }}>
+          <p className="text-sm" style={{ color: '#78350f' }}>No results data found. Please complete the assessment form first.</p>
         </div>
+      )}
 
-        {/* Behavioural difficulties */}
-        <div className="card">
-          <h2 className="text-lg font-bold mb-4" style={{ fontFamily: "'Playfair Display', Georgia, serif", color: '#2d3d26' }}>
-            Behavioural difficulties
-          </h2>
-          <div className="flex gap-3 mb-2">
-            <ScoreCard label="Opening" score={null} band="Expected range" />
-            <ScoreCard label="Closing"  score={null} band="Expected range" />
+      {hasRealData && (
+        <>
+          {/* Total score */}
+          <div className="card mb-5">
+            <h2 className="text-lg font-bold mb-4" style={{ fontFamily: "'Playfair Display', Georgia, serif", color: '#2d3d26' }}>
+              Total score
+            </h2>
+            <div className="flex gap-3 mb-3">
+              <ScoreCard
+                label="Score"
+                score={score}
+                band={band?.label}
+                bandIdx={resolvedBandIdx}
+                bandTotal={cutoffs?.length ?? 1}
+                max={null}
+              />
+            </div>
+            {cutoffs && (
+              <div className="mt-2">
+                <div className="flex gap-1 flex-wrap">
+                  {cutoffs.map((c, i) => {
+                    const isActive = i === resolvedBandIdx
+                    const bc = getBandColor(i, cutoffs.length)
+                    return (
+                      <span key={i} className="text-xs px-3 py-1 rounded-full font-medium" style={isActive
+                        ? { background: bc.bg, color: bc.text, border: `1.5px solid ${bc.bar}` }
+                        : { background: '#f3f4f6', color: '#a0998f' }
+                      }>
+                        {c.label} {i === 0 ? `(0–${c.max})` : `(${cutoffs[i - 1].max + 1}–${c.max})`}
+                      </span>
+                    )
+                  })}
+                </div>
+              </div>
+            )}
           </div>
-          <BandBar value={25} />
-        </div>
-      </div>
 
-      {/* What the counsellor sees */}
-      <div className="card">
-        <h2 className="text-lg font-bold mb-4" style={{ fontFamily: "'Playfair Display', Georgia, serif", color: '#2d3d26' }}>
-          What the counsellor sees
-        </h2>
-        <div className="grid grid-cols-3 gap-4">
-          <div className="card-cream">
-            <div className="text-sm font-semibold mb-2" style={{ color: '#2d3d26' }}>The score and band</div>
-            <div className="text-sm" style={{ color: '#6a655f' }}>
-              Worked out instantly using the measure's official scoring guide, so no hand-scoring.
+          {/* Subscales */}
+          {subscaleScores && subscaleScores.length > 0 && (
+            <div className="card mb-5">
+              <h2 className="text-lg font-bold mb-4" style={{ fontFamily: "'Playfair Display', Georgia, serif", color: '#2d3d26' }}>
+                Subscales
+              </h2>
+              <div className="grid grid-cols-2 gap-3">
+                {subscaleScores.map(sub => {
+                  const bi = sub.cutoffs.findIndex(c => sub.score <= c.max)
+                  const resolvedBi = bi === -1 ? sub.cutoffs.length - 1 : bi
+                  return (
+                    <ScoreCard
+                      key={sub.name}
+                      label={sub.name}
+                      score={sub.score}
+                      band={sub.cutoffs[resolvedBi]?.label}
+                      bandIdx={resolvedBi}
+                      bandTotal={sub.cutoffs.length}
+                      max={sub.max}
+                    />
+                  )
+                })}
+              </div>
+              <p className="text-xs mt-3" style={{ color: '#a0998f' }}>
+                Subscale scores are calculated from item responses. For measures with norm-referenced thresholds (e.g. RCADS), clinical significance typically requires T-score ≥ 65 using published age and sex norms.
+              </p>
+            </div>
+          )}
+
+          <div className="card">
+            <h2 className="text-lg font-bold mb-4" style={{ fontFamily: "'Playfair Display', Georgia, serif", color: '#2d3d26' }}>
+              What happens next
+            </h2>
+            <div className="grid grid-cols-3 gap-4">
+              <div className="card-cream">
+                <div className="text-sm font-semibold mb-2" style={{ color: '#2d3d26' }}>Closing assessment</div>
+                <div className="text-sm" style={{ color: '#6a655f' }}>
+                  Complete the same measure at the end of the work to calculate change over time.
+                </div>
+              </div>
+              <div className="card-cream">
+                <div className="text-sm font-semibold mb-2" style={{ color: '#2d3d26' }}>View in profile</div>
+                <div className="text-sm" style={{ color: '#6a655f' }}>
+                  Results feed directly into the child's profile and the half-term summary report.
+                </div>
+              </div>
+              <div className="card-cream">
+                <div className="text-sm font-semibold mb-2" style={{ color: '#2d3d26' }}>School reports</div>
+                <div className="text-sm" style={{ color: '#6a655f' }}>
+                  Schools only ever see totals in the impact report — never a child's individual answers.
+                </div>
+              </div>
             </div>
           </div>
-          <div className="card-cream">
-            <div className="text-sm font-semibold mb-2" style={{ color: '#2d3d26' }}>The change</div>
-            <div className="text-sm" style={{ color: '#6a655f' }}>
-              Opening vs closing side by side, and whether the change is big enough to count.
-            </div>
-          </div>
-          <div className="card-cream">
-            <div className="text-sm font-semibold mb-2" style={{ color: '#2d3d26' }}>The answers</div>
-            <div className="text-sm" style={{ color: '#6a655f' }}>
-              Each question the child answered, so you can talk it through with them.
-            </div>
-          </div>
-        </div>
-
-        <p className="text-xs mt-4" style={{ color: '#a0998f' }}>
-          Scores feed the KPI dashboard automatically. Schools only ever see totals in the impact report, never a child's answers.
-        </p>
-      </div>
+        </>
+      )}
     </div>
   )
 }

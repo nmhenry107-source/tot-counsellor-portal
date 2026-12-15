@@ -43,7 +43,9 @@ export default function Caseload() {
   const [showForm, setShowForm] = useState(false)
   const [noteOpen, setNoteOpen] = useState(null)
   const [noteDraft, setNoteDraft] = useState('')
-  const [notes, setNotes]       = useState({})
+  const [notes, setNotes]       = useState(() => {
+    try { return JSON.parse(localStorage.getItem('tot_session_notes') || '{}') } catch { return {} }
+  })
   const [todos, setTodos]       = useState(INITIAL_TODOS)
   const [sessionLog, setSessionLog] = useState({}) // { code: 'attended' | 'missed' }
 
@@ -68,6 +70,10 @@ export default function Caseload() {
   useEffect(() => {
     localStorage.setItem('tot_children', JSON.stringify(children))
   }, [children])
+
+  useEffect(() => {
+    localStorage.setItem('tot_session_notes', JSON.stringify(notes))
+  }, [notes])
 
   const schoolChildren = children.filter(c => c.schoolId === selectedSchoolId)
   const filtered = schoolChildren.filter(c => {

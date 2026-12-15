@@ -1,41 +1,9 @@
 import { useState } from 'react'
 import { Link, useParams, useNavigate } from 'react-router-dom'
-import { Copy, Check, Download, Send } from 'lucide-react'
+import { Copy, Check, Download, Send, ChevronDown, ChevronRight } from 'lucide-react'
 
-const MOCK_SESSION_NOTES = [
-  { date: '3 Dec 2025', text: 'Child settled well. Explored worries around friendships using the anxiety thermometer. Identified a trusted friend in class. Set goal to say hello to one person at lunch.' },
-  { date: '10 Dec 2025', text: 'Child reported the lunch goal went well twice. Mood slightly lower this week — mentioned an argument with a friend. Normalised conflict and practised calming breathing together.' },
-  { date: '7 Jan 2026', text: 'Post-holiday session. Child seemed more anxious. Spent time grounding and exploring what felt different. Good engagement with the worry tree activity.' },
-  { date: '14 Jan 2026', text: 'Positive session. Child shared they made a new friend. Visibly happier. Reviewed goal progress (self-rated 5/10 → working towards 7). Introduced the feelings dial.' },
-]
-
-const CHILD = {
-  code: 'GRN-014',
-  initials: 'A.B.',
-  age: 9,
-  year: 'Year 5',
-  sex: 'Female',
-  send: 'SEN support',
-  pupilPremium: 'Yes',
-  lookedAfter: 'No',
-  youngCarerEal: 'No / No',
-  consent: true,
-  referredBy: 'Class teacher',
-  referralDate: '24 Nov',
-  waitingTime: '9 days',
-  issues: ['Friendships', 'Self-esteem'],
-  sessionTotal: 8,
-  sessionsAttended: 4,
-  sessionsMissed: 0,
-  sessionsRemaining: 4,
-  progressNoteDate: '12 Feb',
-  status: 'open',
-  wellbeingBefore: 18,
-  wellbeingAfter: null,
-  goalProgress: { before: 2, after: 5, goal: '"Join in at lunchtime"' },
-  childRating: { before: 2, after: 3 },
-  attendanceBefore: 86,
-  behaviourBefore: 5,
+function getFromStorage(key, fallback) {
+  try { return JSON.parse(localStorage.getItem(key) || JSON.stringify(fallback)) } catch { return fallback }
 }
 
 function SummaryCard({ title, subtitle, autoText, placeholder }) {
@@ -133,19 +101,220 @@ function SummaryCard({ title, subtitle, autoText, placeholder }) {
   )
 }
 
+const BAND_COLORS = {
+  0: { bg: '#eef4e8', text: '#3a5c2e' },
+  1: { bg: '#fef9ec', text: '#78350f' },
+  2: { bg: '#fef2f2', text: '#991b1b' },
+}
+
+function AssessmentResultsSection({ childCode }) {
+  const all = getFromStorage('tot_assessments', [])
+  const childAssessments = all.filter(a => a.childCode === childCode)
+
+  if (childAssessments.length === 0) {
+    return (
+      <div className="card">
+        <h2 className="text-lg font-bold mb-2" style={{ fontFamily: "'Playfair Display', Georgia, serif", color: '#2d3d26' }}>
+          Assessment results
+        </h2>
+        <div className="rounded-xl p-4 text-center" style={{ background: '#faf6f0', border: '1.5px dashed #d1c9be' }}>
+          <p className="text-sm" style={{ color: '#6a655f' }}>No assessments completed yet. Complete one from the Assessments page.</p>
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <div className="card">
+      <h2 className="text-lg font-bold mb-4" style={{ fontFamily: "'Playfair Display', Georgia, serif", color: '#2d3d26' }}>
+        Assessment results
+      </h2>
+      <div className="space-y-3">
+        {childAssessments.map((a, i) => {
+          const dateStr = a.date ? new Date(a.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '—'
+          return (
+            <div key={i} className="rounded-xl p-3" style={{ background: '#faf6f0' }}>
+              <div className="flex items-center justify-between mb-2">
+                <div>
+                  <span className="text-sm font-semibold" style={{ color: '#2d3d26' }}>{a.measureName}</span>
+                  <span className="ml-2 text-xs" style={{ color: '#a0998f' }}>{dateStr} · {a.type}</span>
+                </div>
+                <span className="text-lg font-bold" style={{ color: '#2d3d26' }}>{a.score}</span>
+              </div>
+              {a.subscaleScores && a.subscaleScores.length > 0 && (
+                <div className="grid grid-cols-2 gap-1.5 mt-2">
+                  {a.subscaleScores.map((sub, j) => {
+                    const bi = sub.cutoffs ? sub.cutoffs.findIndex(c => sub.score <= c.max) : 0
+                    const resolvedBi = bi === -1 ? (sub.cutoffs?.length ?? 1) - 1 : bi
+                    const bc = BAND_COLORS[Math.min(resolvedBi, 2)] || BAND_COLORS[0]
+                    return (
+                      <div key={j} className="rounded-lg px-2 py-1.5 flex items-center justify-between" style={{ background: 'white' }}>
+                        <span className="text-xs" style={{ color: '#6a655f' }}>{sub.name}</span>
+                        <span className="text-xs font-semibold ml-2 px-1.5 py-0.5 rounded-full" style={{ background: bc.bg, color: bc.text }}>
+                          {sub.score}/{sub.max}
+                        </span>
+                      </div>
+                    )
+                  })}
+                </div>
+              )}
+            </div>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
+
+function SessionNotesSection({ childCode }) {
+  const allNotes = getFromStorage('tot_session_notes', {})
+  const childNotes = allNotes[childCode] || []
+  const [adding, setAdding] = useState(false)
+  const [draft, setDraft] = useState('')
+
+  const saveNote = () => {
+    if (!draft.trim()) return
+    const dateStr = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+    const updated = { ...allNotes, [childCode]: [...childNotes, { date: dateStr, text: draft.trim() }] }
+    localStorage.setItem('tot_session_notes', JSON.stringify(updated))
+    setDraft('')
+    setAdding(false)
+    window.location.reload()
+  }
+
+  return (
+    <div className="card">
+      <div className="flex items-center justify-between mb-4">
+        <h2 className="text-xl font-bold" style={{ fontFamily: "'Playfair Display', Georgia, serif", color: '#2d3d26' }}>Session notes</h2>
+        {!adding && (
+          <button className="btn-outline text-xs px-3 py-1.5 rounded-xl" onClick={() => setAdding(true)}>+ Add note</button>
+        )}
+      </div>
+
+      {adding && (
+        <div className="mb-4 rounded-xl p-4" style={{ background: '#faf6f0', border: '1.5px solid #c6d9b5' }}>
+          <textarea
+            className="w-full text-sm rounded-xl p-3 resize-y mb-3"
+            style={{ border: '1.5px solid #c6d9b5', background: 'white', color: '#3a3a3a', minHeight: 100, lineHeight: 1.7 }}
+            placeholder="Session summary — what was explored, any goals set or reviewed, child's presentation today…"
+            value={draft}
+            onChange={e => setDraft(e.target.value)}
+            autoFocus
+          />
+          <div className="flex gap-2">
+            <button className="btn-primary text-xs px-4 py-2 rounded-xl" onClick={saveNote}>Save note</button>
+            <button className="btn-outline text-xs px-4 py-2 rounded-xl" onClick={() => { setAdding(false); setDraft('') }}>Cancel</button>
+          </div>
+        </div>
+      )}
+
+      {childNotes.length === 0 && !adding ? (
+        <div className="rounded-xl p-4 text-center" style={{ background: '#faf6f0', border: '1.5px dashed #d1c9be' }}>
+          <p className="text-sm" style={{ color: '#6a655f' }}>No session notes yet. Add a note after each session.</p>
+        </div>
+      ) : (
+        <div className="space-y-3">
+          {[...childNotes].reverse().map((n, i) => (
+            <div key={i} className="rounded-xl p-4" style={{ background: '#faf6f0' }}>
+              <div className="text-xs font-semibold mb-1.5" style={{ color: '#87aa6a' }}>{n.date}</div>
+              <p className="text-sm" style={{ color: '#3a3a3a', lineHeight: 1.7 }}>{n.text}</p>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
+function DisclosuresSection({ childCode }) {
+  const all = getFromStorage('tot_disclosures', [])
+  const childDisclosures = all.filter(d => d.childCode === childCode)
+
+  if (childDisclosures.length === 0) {
+    return (
+      <div className="card">
+        <h2 className="text-xl font-bold mb-2" style={{ fontFamily: "'Playfair Display', Georgia, serif", color: '#2d3d26' }}>Disclosures</h2>
+        <div className="rounded-xl p-4 text-center" style={{ background: '#faf6f0', border: '1.5px dashed #d1c9be' }}>
+          <p className="text-sm" style={{ color: '#6a655f' }}>No disclosures recorded for this child.</p>
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <div className="card" style={{ border: '1.5px solid #fca5a5' }}>
+      <h2 className="text-xl font-bold mb-4" style={{ fontFamily: "'Playfair Display', Georgia, serif", color: '#991b1b' }}>
+        Disclosures ({childDisclosures.length})
+      </h2>
+      <div className="space-y-3">
+        {childDisclosures.map((d, i) => (
+          <div key={i} className="rounded-xl p-4" style={{ background: '#fef2f2' }}>
+            <div className="flex items-center justify-between mb-2">
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-semibold px-2 py-0.5 rounded-full" style={{ background: '#fee2e2', color: '#991b1b' }}>{d.category}</span>
+                <span className="text-xs" style={{ color: '#a0998f' }}>{d.date}{d.time ? ` · ${d.time}` : ''}</span>
+              </div>
+              <span className="text-xs px-2 py-0.5 rounded-full" style={{ background: '#f3f4f6', color: '#6a655f' }}>{d.status}</span>
+            </div>
+            {d.words && (
+              <p className="text-sm mb-2" style={{ color: '#3a3a3a', lineHeight: 1.6 }}>
+                <span className="font-medium">What was said: </span>{d.words}
+              </p>
+            )}
+            {d.dsl && <p className="text-xs" style={{ color: '#6a655f' }}>DSL informed: {d.dsl}</p>}
+            {d.action && <p className="text-xs mt-1" style={{ color: '#6a655f' }}>Action taken: {d.action}</p>}
+          </div>
+        ))}
+      </div>
+      <p className="text-xs mt-3" style={{ color: '#a0998f' }}>
+        Disclosure records are for school use only. They are managed in line with the school's safeguarding policy.
+      </p>
+    </div>
+  )
+}
+
 export default function ChildProfile() {
   const { code } = useParams()
   const navigate = useNavigate()
-  const child = { ...CHILD, code: code || CHILD.code }
 
+  const allChildren = getFromStorage('tot_children', [])
+  const storedChild = allChildren.find(c => c.code === code) || null
+
+  const child = {
+    code: code || 'UNKNOWN',
+    initials: storedChild?.initials || '—',
+    age: storedChild?.age || '—',
+    year: storedChild?.year || '—',
+    sex: storedChild?.sex || '—',
+    send: storedChild?.send || '—',
+    pupilPremium: storedChild?.pupilPremium || '—',
+    lookedAfter: storedChild?.lookedAfter || 'No',
+    youngCarerEal: storedChild?.youngCarerEal || 'No / No',
+    consent: storedChild?.consent !== undefined ? storedChild.consent : true,
+    referredBy: storedChild?.referredBy || '—',
+    referralDate: storedChild?.referralDate || '—',
+    waitingTime: storedChild?.waitingTime || '—',
+    issues: storedChild?.issue ? [storedChild.issue] : [],
+    sessionTotal: storedChild?.totalSessions || 8,
+    sessionsAttended: storedChild?.sessionsAttended || 0,
+    sessionsMissed: storedChild?.sessionsMissed || 0,
+    sessionsRemaining: storedChild?.sessionsRemaining || 8,
+    progressNoteDate: '—',
+    status: storedChild?.status || 'active',
+  }
+
+  const sessionsRemaining = child.sessionTotal - child.sessionsAttended - child.sessionsMissed
   const dots = Array.from({ length: child.sessionTotal }, (_, i) => ({
     attended: i < child.sessionsAttended,
   }))
 
   const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
 
+  const allNotes = getFromStorage('tot_session_notes', {})
+  const sessionNotes = allNotes[code] || []
+
   const halfTermAutoText = `HALF-TERM COUNSELLING SUMMARY
-${child.code} | ${child.year} | Term: Spring 2026
+${child.code} | ${child.year} | Term: Autumn/Spring/Summer
 Referring teacher: ${child.referredBy} | Referral date: ${child.referralDate}
 Prepared: ${today}
 
@@ -153,17 +322,13 @@ ATTENDANCE
 ${child.sessionsAttended} of ${child.sessionTotal} sessions attended (${child.sessionsMissed} missed). Waiting time from referral to first session: ${child.waitingTime}.
 
 PRESENTING CONCERNS
-Referred for: ${child.issues.join(', ')}.
-
-Referral notes: Child has been showing signs of anxiety around friendships and self-esteem. Teacher reported difficulty settling socially within the class. Parents were informed and gave full consent prior to the first session.
+Referred for: ${child.issues.join(', ') || '[presenting concerns]'}.
 
 SESSION FOCUS (Sessions 1–${child.sessionsAttended})
-${MOCK_SESSION_NOTES.map((n, i) => `Session ${i + 1} (${n.date}): ${n.text}`).join('\n\n')}
-
-MID-POINT OUTCOMES
-Opening wellbeing score: ${child.wellbeingBefore}/40
-Goal — ${child.goalProgress.goal}: ${child.goalProgress.before}/10 (opening) → ${child.goalProgress.after}/10 (current)
-Child's own rating ("I feel better able to cope"): ${child.childRating.before}/5 → ${child.childRating.after}/5
+${sessionNotes.length > 0
+    ? sessionNotes.map((n, i) => `Session ${i + 1} (${n.date}): ${n.text}`).join('\n\n')
+    : '[Add session summaries here]'
+  }
 
 COUNSELLOR'S ASSESSMENT
 [Add your mid-point clinical summary here — progress made, areas of focus, any concerns]
@@ -174,7 +339,7 @@ NEXT STEPS
 This report is for school use only and contains no identifying personal information beyond the pupil code. It is not for sharing outside the school without parental consent.`
 
   const closingAutoText = `CLOSING COUNSELLING SUMMARY
-${child.code} | ${child.year} | Term: Spring 2026
+${child.code} | ${child.year}
 Referring teacher: ${child.referredBy} | Referral date: ${child.referralDate}
 Case closed: ${today}
 
@@ -182,19 +347,13 @@ ATTENDANCE
 ${child.sessionsAttended} of ${child.sessionTotal} sessions attended (${child.sessionsMissed} missed).
 
 PRESENTING CONCERNS
-${child.issues.join(', ')}.
+${child.issues.join(', ') || '[presenting concerns]'}.
 
 CLINICAL NARRATIVE
-${MOCK_SESSION_NOTES.map((n, i) => `Session ${i + 1} (${n.date}): ${n.text}`).join('\n\n')}
-
-OUTCOMES
-Opening wellbeing score: ${child.wellbeingBefore}/40 → Closing score: [to complete at final session]
-Goal — ${child.goalProgress.goal}: ${child.goalProgress.before}/10 → ${child.goalProgress.after}/10
-Child's own rating: ${child.childRating.before}/5 → ${child.childRating.after}/5
-
-SCHOOL DATA
-Attendance before counselling: ${child.attendanceBefore}% → After: [to be completed by school]
-Behaviour incidents before: ${child.behaviourBefore} → After: [to be completed by school]
+${sessionNotes.length > 0
+    ? sessionNotes.map((n, i) => `Session ${i + 1} (${n.date}): ${n.text}`).join('\n\n')
+    : '[Add session summaries here]'
+  }
 
 COUNSELLOR'S CLOSING ASSESSMENT
 [Add your clinical summary — what changed, what was achieved, any ongoing concerns]
@@ -223,7 +382,7 @@ This report is for school use only. It is not for sharing outside the school wit
           className="px-4 py-2 rounded-full text-sm font-medium"
           style={{ background: '#eef4e8', color: '#2d3d26', border: '1.5px solid #c6d9b5' }}
         >
-          Open · {child.sessionsAttended} of {child.sessionTotal} sessions
+          {child.status === 'closed' ? 'Closed' : `Open · ${child.sessionsAttended} of ${child.sessionTotal} sessions`}
         </span>
       </div>
 
@@ -255,11 +414,11 @@ This report is for school use only. It is not for sharing outside the school wit
                   <div className="flex justify-end gap-2">
                     <span
                       className="px-3 py-0.5 rounded-full text-xs font-medium"
-                      style={{ background: '#2d3d26', color: 'white' }}
+                      style={child.consent ? { background: '#2d3d26', color: 'white' } : { background: '#f3f4f6', color: '#a0998f', border: '1px solid #d1c9be' }}
                     >Yes</span>
                     <span
                       className="px-3 py-0.5 rounded-full text-xs font-medium border"
-                      style={{ borderColor: '#d1c9be', color: '#a0998f' }}
+                      style={!child.consent ? { background: '#fee2e2', color: '#991b1b', border: '1px solid #fca5a5' } : { borderColor: '#d1c9be', color: '#a0998f' }}
                     >No</span>
                   </div>
                 </td>
@@ -274,16 +433,18 @@ This report is for school use only. It is not for sharing outside the school wit
                   <td className="py-2.5 font-medium text-right" style={{ color: '#2d3d26' }}>{value}</td>
                 </tr>
               ))}
-              <tr>
-                <td className="py-2.5 pr-4 align-top" style={{ color: '#6a655f' }}>Presenting issues</td>
-                <td className="py-2.5">
-                  <div className="flex flex-wrap justify-end gap-1.5">
-                    {child.issues.map(i => (
-                      <span key={i} className="badge-green text-xs">{i}</span>
-                    ))}
-                  </div>
-                </td>
-              </tr>
+              {child.issues.length > 0 && (
+                <tr>
+                  <td className="py-2.5 pr-4 align-top" style={{ color: '#6a655f' }}>Presenting issues</td>
+                  <td className="py-2.5">
+                    <div className="flex flex-wrap justify-end gap-1.5">
+                      {child.issues.map(i => (
+                        <span key={i} className="badge-green text-xs">{i}</span>
+                      ))}
+                    </div>
+                  </td>
+                </tr>
+              )}
             </tbody>
           </table>
 
@@ -297,59 +458,8 @@ This report is for school use only. It is not for sharing outside the school wit
 
         {/* Right column */}
         <div className="col-span-3 space-y-4">
-          {/* Start and end */}
-          <div className="card">
-            <h2 className="text-lg font-bold mb-4" style={{ fontFamily: "'Playfair Display', Georgia, serif", color: '#2d3d26' }}>
-              Start and end
-            </h2>
-            <div className="grid grid-cols-3 gap-3">
-              <div className="card-cream">
-                <div className="text-xs mb-1" style={{ color: '#87aa6a' }}>Wellbeing score</div>
-                <div className="text-xl font-bold" style={{ color: '#2d3d26' }}>
-                  {child.wellbeingBefore} → <span style={{ color: '#a0998f' }}>due</span>
-                </div>
-                <div className="text-xs mt-1" style={{ color: '#a0998f' }}>Closing evaluation at session 8</div>
-              </div>
-              <div className="card-cream">
-                <div className="text-xs mb-1" style={{ color: '#87aa6a' }}>Goal progress (0 to 10)</div>
-                <div className="text-xl font-bold" style={{ color: '#2d3d26' }}>
-                  {child.goalProgress.before} → {child.goalProgress.after}
-                </div>
-                <div className="text-xs mt-1" style={{ color: '#a0998f' }}>{child.goalProgress.goal}</div>
-              </div>
-              <div className="card-cream">
-                <div className="text-xs mb-1" style={{ color: '#87aa6a' }}>"I feel better able to cope"</div>
-                <div className="text-xl font-bold" style={{ color: '#2d3d26' }}>
-                  {child.childRating.before} → {child.childRating.after}
-                </div>
-                <div className="text-xs mt-1" style={{ color: '#a0998f' }}>Child's own rating, 1 to 5</div>
-              </div>
-            </div>
-          </div>
-
-          {/* School data */}
-          <div className="card">
-            <h2 className="text-lg font-bold mb-1" style={{ fontFamily: "'Playfair Display', Georgia, serif", color: '#2d3d26' }}>
-              School data: before and after
-            </h2>
-            <p className="text-xs mb-4" style={{ color: '#a0998f' }}>
-              Half term before counselling vs half term after it ends. Required at closing.
-            </p>
-            <div className="grid grid-cols-2 gap-3">
-              <div className="card-cream">
-                <div className="text-xs mb-1" style={{ color: '#6a655f' }}>Attendance</div>
-                <div className="text-xl font-bold" style={{ color: '#2d3d26' }}>
-                  {child.attendanceBefore}% → <span style={{ color: '#a0998f' }}>due at closing</span>
-                </div>
-              </div>
-              <div className="card-cream">
-                <div className="text-xs mb-1" style={{ color: '#6a655f' }}>Behaviour incidents and suspensions</div>
-                <div className="text-xl font-bold" style={{ color: '#2d3d26' }}>
-                  {child.behaviourBefore} → <span style={{ color: '#a0998f' }}>due at closing</span>
-                </div>
-              </div>
-            </div>
-          </div>
+          {/* Assessment results */}
+          <AssessmentResultsSection childCode={code} />
 
           {/* Sessions */}
           <div className="card">
@@ -366,11 +476,20 @@ This report is for school use only. It is not for sharing outside the school wit
               ))}
             </div>
             <p className="text-sm" style={{ color: '#6a655f' }}>
-              {child.sessionsAttended} attended · {child.sessionsMissed} missed · {child.sessionsRemaining} to go
-              {' · '}Half-term progress note due {child.progressNoteDate}
+              {child.sessionsAttended} attended · {child.sessionsMissed} missed · {sessionsRemaining} to go
             </p>
           </div>
         </div>
+      </div>
+
+      {/* Disclosures */}
+      <div className="mt-5">
+        <DisclosuresSection childCode={code} />
+      </div>
+
+      {/* Session notes */}
+      <div className="mt-5">
+        <SessionNotesSection childCode={code} />
       </div>
 
       {/* Summary reports */}
