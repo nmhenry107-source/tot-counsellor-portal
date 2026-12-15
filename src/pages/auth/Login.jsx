@@ -38,9 +38,9 @@ export default function Login() {
             style={{ width: 140, height: 88, background: 'white', boxShadow: '0 2px 12px rgba(45,61,38,0.08)' }}
           >
             <img
-              src={`${import.meta.env.BASE_URL}tot-logo.png`}
+              src={`${import.meta.env.BASE_URL}tot-logo-sofa.webp`}
               alt="Tea of Therapy"
-              style={{ width: 120, height: 72, objectFit: 'contain' }}
+              style={{ width: 130, height: 82, objectFit: 'contain' }}
               onError={e => {
                 e.target.style.display = 'none'
                 e.target.parentNode.innerHTML = '<div style="font-size:13px;color:#2d3d26;font-weight:700;text-align:center;padding:8px">Tea of Therapy</div>'
