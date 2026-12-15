@@ -39,11 +39,20 @@ export default function Recruitment() {
   const [signedOff, setSignedOff] = useState(false)
   const [cvFile, setCvFile]       = useState(null)
   const [cvEmailSent, setCvEmailSent] = useState(false)
+  const [cvError, setCvError]     = useState(null)
   const fileInputRef = useRef(null)
+
+  const MAX_CV_MB = 10
 
   const handleCvUpload = (e) => {
     const file = e.target.files?.[0]
     if (!file) return
+    if (file.size > MAX_CV_MB * 1024 * 1024) {
+      setCvError(`That file is ${(file.size / (1024 * 1024)).toFixed(0)} MB — CVs must be under ${MAX_CV_MB} MB. Please export as a compressed PDF and try again.`)
+      e.target.value = ''
+      return
+    }
+    setCvError(null)
     setCvFile(file.name)
     setCvEmailSent(true)
   }
@@ -147,6 +156,11 @@ export default function Recruitment() {
                 >
                   Upload CV
                 </button>
+              </div>
+            )}
+            {cvError && (
+              <div className="mt-2 rounded-lg px-3 py-2 text-xs" style={{ background: '#fef2f2', color: '#991b1b', border: '1px solid #fca5a5' }}>
+                {cvError}
               </div>
             )}
             <input
