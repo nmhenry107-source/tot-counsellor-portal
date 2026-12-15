@@ -166,8 +166,8 @@ export default function Recruitment() {
             <input
               ref={fileInputRef}
               type="file"
-              accept=".pdf,.doc,.docx"
-              className="hidden"
+              accept=".pdf,.doc,.docx,.pages,.odt,.rtf,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+              style={{ display: 'none' }}
               onChange={handleCvUpload}
             />
           </div>
