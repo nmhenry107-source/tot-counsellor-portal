@@ -1,57 +1,58 @@
 import { useState } from 'react'
 import { X } from 'lucide-react'
 
-const INITIAL_COUNSELLORS = []
+const SUPABASE_FN_URL = 'https://pnmrpazsxcovzsgwwhfz.supabase.co/functions/v1/send-counsellor-invite'
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBubXJwYXpzeGNvdnpzZ3d3aGZ6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc2MTk2NDYsImV4cCI6MjA5MzE5NTY0Nn0.IWRg02Z1eFAsHvpF9jNDFCmCwqmDJ9bNbC5WVmo62Bg'
 
 const CHECK_LABELS = {
   dbs: 'DBS check', insurance: 'Professional insurance', references: 'References',
   qualification: 'Qualification verified', membership: 'Professional membership',
 }
 
-const MEMBERSHIPS = ['BACP', 'UKCP', 'BPS', 'COSCA', 'NCS', 'Other']
-
 export default function AdminCounsellors() {
-  const [counsellors, setCounsellors] = useState(INITIAL_COUNSELLORS)
+  const [counsellors, setCounsellors] = useState([])
   const [expanded, setExpanded]       = useState(null)
   const [showForm, setShowForm]       = useState(false)
 
-  // Invite form state
   const [fname, setFname]       = useState('')
   const [femail, setFemail]     = useState('')
-  const [fqual, setFqual]       = useState('')
-  const [fmship, setFmship]     = useState('BACP')
-  const [fmshipNo, setFmshipNo] = useState('')
   const [finvited, setFinvited] = useState(false)
+  const [fsending, setFsending] = useState(false)
+  const [ferror, setFerror]     = useState('')
 
   const openForm = () => {
-    setFname(''); setFemail(''); setFqual(''); setFmship('BACP'); setFmshipNo('')
-    setFinvited(false)
+    setFname(''); setFemail(''); setFinvited(false); setFerror('')
     setShowForm(true)
   }
 
-  const sendInvite = () => {
+  const sendInvite = async () => {
     if (!fname.trim() || !femail.trim()) return
-    const initials = fname.trim().split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2)
-    setCounsellors(prev => [...prev, {
-      id: Date.now(),
-      name: fname.trim(),
-      initials,
-      email: femail.trim(),
-      qualification: fqual.trim() || '—',
-      membership: fmship,
-      membershipNo: fmshipNo.trim() || '—',
-      schools: [],
-      activeCaseload: 0,
-      lastSupervision: '—',
-      nextSupervision: '—',
-      supervisionHours: 0,
-      supervisionAllowance: 1,
-      dbsExpiry: '—',
-      status: 'Invited',
-      checks: { dbs: false, insurance: false, references: false, qualification: false, membership: false },
-    }])
-    setFinvited(true)
-    setTimeout(() => setShowForm(false), 1200)
+    setFsending(true); setFerror('')
+    try {
+      const res = await fetch(SUPABASE_FN_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_ANON_KEY },
+        body: JSON.stringify({ name: fname.trim(), email: femail.trim() }),
+      })
+      const data = await res.json()
+      if (!res.ok) { setFerror(data.error || 'Failed to send invite'); setFsending(false); return }
+      const initials = fname.trim().split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2)
+      setCounsellors(prev => [...prev, {
+        id: Date.now(),
+        name: fname.trim(), initials, email: femail.trim(),
+        membership: '—', membershipNo: '—', schools: [],
+        activeCaseload: 0, lastSupervision: '—', nextSupervision: '—',
+        supervisionHours: 0, supervisionAllowance: 1, dbsExpiry: '—',
+        status: 'Invited',
+        checks: { dbs: false, insurance: false, references: false, qualification: false, membership: false },
+      }])
+      setFinvited(true)
+      setFsending(false)
+      setTimeout(() => setShowForm(false), 1500)
+    } catch {
+      setFerror('Network error — please try again')
+      setFsending(false)
+    }
   }
 
   return (
@@ -76,10 +77,13 @@ export default function AdminCounsellors() {
 
           {finvited ? (
             <div className="text-sm text-center py-2" style={{ color: '#3a7d44' }}>
-              ✓ Invite sent to {femail}
+              ✓ Invite email sent to {femail}
             </div>
           ) : (
             <>
+              <p className="text-xs mb-4" style={{ color: '#6a655f' }}>
+                The counsellor will receive an email with a link to complete their DBS and membership details.
+              </p>
               <div className="grid grid-cols-2 gap-4 mb-4">
                 <div>
                   <label className="label">Full name</label>
@@ -90,25 +94,12 @@ export default function AdminCounsellors() {
                   <input className="input" type="email" placeholder="sarah@email.com" value={femail} onChange={e => setFemail(e.target.value)} />
                 </div>
               </div>
-              <div className="grid grid-cols-3 gap-4 mb-5">
-                <div className="col-span-1">
-                  <label className="label">Qualification</label>
-                  <input className="input" placeholder="BA (Hons) Counselling" value={fqual} onChange={e => setFqual(e.target.value)} />
-                </div>
-                <div>
-                  <label className="label">Professional membership</label>
-                  <select className="input" value={fmship} onChange={e => setFmship(e.target.value)}>
-                    {MEMBERSHIPS.map(m => <option key={m}>{m}</option>)}
-                  </select>
-                </div>
-                <div>
-                  <label className="label">Membership number</label>
-                  <input className="input" placeholder="BACP-000000" value={fmshipNo} onChange={e => setFmshipNo(e.target.value)} />
-                </div>
-              </div>
+              {ferror && (
+                <div className="mb-3 rounded-xl px-3 py-2 text-xs" style={{ background: '#fef2f2', color: '#991b1b' }}>{ferror}</div>
+              )}
               <div className="flex gap-3">
-                <button className="btn-primary text-sm px-5 py-2 rounded-xl" onClick={sendInvite}>
-                  Send invite
+                <button className="btn-primary text-sm px-5 py-2 rounded-xl" onClick={sendInvite} disabled={fsending}>
+                  {fsending ? 'Sending…' : 'Send invite'}
                 </button>
                 <button className="btn-outline text-sm px-5 py-2 rounded-xl" onClick={() => setShowForm(false)}>Cancel</button>
               </div>
