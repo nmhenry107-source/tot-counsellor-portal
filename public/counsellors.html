@@ -492,15 +492,55 @@
           </div>
           <div class="form-group">
             <label for="about">Tell us about you</label>
-            <textarea id="about" name="about" placeholder="Your experience with children and young people, any specialist areas, and what draws you to school-based work..."></textarea>
+            <textarea id="about" name="about" placeholder="What draws you to school-based counselling and what you enjoy most about working with children and young people..."></textarea>
           </div>
           <div class="form-group">
-            <label>Upload your CV</label>
-            <label class="form-file-label">
-              <input type="file" id="cv-file" accept=".pdf,.doc,.docx" />
-              <span>&#128206; Choose PDF or Word file (up to 5 MB)</span>
+            <label for="previous-experience">Previous experience</label>
+            <textarea id="previous-experience" name="previous_experience" placeholder="Briefly describe your relevant work history — settings you have worked in, the age ranges you have supported, and any notable roles or projects..."></textarea>
+          </div>
+          <div class="form-group">
+            <label for="specialist-training">Specialist training</label>
+            <input type="text" id="specialist-training" name="specialist_training" placeholder="e.g. Trauma-informed practice, play therapy, bereavement, CBT, EMDR..." />
+          </div>
+          <div class="form-group">
+            <label for="dbs-status">Enhanced DBS status</label>
+            <select id="dbs-status" name="dbs_status">
+              <option value="" disabled selected>Select...</option>
+              <option>Yes &#8212; I hold a current enhanced DBS</option>
+              <option>No &#8212; I do not currently hold one</option>
+              <option>In progress</option>
+              <option>On the DBS update service</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>References</label>
+            <p style="font-size:0.82rem;color:var(--muted);margin-bottom:10px;">Please provide two professional references. We will only contact them if we proceed with your application.</p>
+            <div class="form-row" style="margin-bottom:10px;">
+              <div class="form-group" style="margin-bottom:0">
+                <label for="ref1-name" style="font-size:0.8rem;font-weight:500;">Reference 1 — name</label>
+                <input type="text" id="ref1-name" name="ref1_name" placeholder="Full name and role" />
+              </div>
+              <div class="form-group" style="margin-bottom:0">
+                <label for="ref1-email" style="font-size:0.8rem;font-weight:500;">Reference 1 — email</label>
+                <input type="email" id="ref1-email" name="ref1_email" placeholder="Email address" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group" style="margin-bottom:0">
+                <label for="ref2-name" style="font-size:0.8rem;font-weight:500;">Reference 2 — name</label>
+                <input type="text" id="ref2-name" name="ref2_name" placeholder="Full name and role" />
+              </div>
+              <div class="form-group" style="margin-bottom:0">
+                <label for="ref2-email" style="font-size:0.8rem;font-weight:500;">Reference 2 — email</label>
+                <input type="email" id="ref2-email" name="ref2_email" placeholder="Email address" />
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-weight:400;">
+              <input type="checkbox" id="id-confirmed" name="id_confirmed" style="margin-top:3px;accent-color:var(--orange);width:16px;height:16px;flex-shrink:0;" />
+              <span style="font-size:0.88rem;color:var(--dark);">I confirm I am able to provide a copy of photo ID if invited to interview.</span>
             </label>
-            <p style="font-size:0.78rem;color:var(--muted);margin-top:4px;">We&#8217;ll follow up by email to collect your CV securely.</p>
           </div>
           <p class="form-privacy">Your application is handled in accordance with our privacy policy. We&#8217;ll only use your details to process your application.</p>
           <div id="form-error" style="display:none;color:#c0392b;font-size:0.85rem;margin-bottom:10px;"></div>
@@ -509,7 +549,7 @@
         <div id="form-success" style="display:none;text-align:center;padding:32px 20px;">
           <div style="font-size:2.5rem;margin-bottom:12px;">&#127807;</div>
           <h3 style="color:var(--dark);margin-bottom:8px;">Application received!</h3>
-          <p style="color:var(--muted);">Thank you for applying. We&#8217;ll review your details and be in touch within 5 working days. Please send your CV to <a href="mailto:hello@teaoftherapy.com" style="color:var(--orange);">hello@teaoftherapy.com</a>.</p>
+          <p style="color:var(--muted);">Thank you for applying. We&#8217;ll review your application and be in touch within 5 working days.</p>
         </div>
       </div>
     </div>
@@ -587,7 +627,6 @@
     btn.textContent = 'Sending...';
     errDiv.style.display = 'none';
 
-    const cvFile = document.getElementById('cv-file').files[0];
     const payload = {
       full_name: document.getElementById('full-name').value.trim(),
       email: document.getElementById('email').value.trim(),
@@ -598,7 +637,14 @@
       experience: document.getElementById('experience').value,
       days: document.getElementById('days').value.trim(),
       cover_note: document.getElementById('about').value.trim(),
-      cv_filename: cvFile ? cvFile.name : null,
+      previous_experience: document.getElementById('previous-experience').value.trim(),
+      specialist_training: document.getElementById('specialist-training').value.trim(),
+      dbs_status: document.getElementById('dbs-status').value,
+      ref1_name: document.getElementById('ref1-name').value.trim(),
+      ref1_email: document.getElementById('ref1-email').value.trim(),
+      ref2_name: document.getElementById('ref2-name').value.trim(),
+      ref2_email: document.getElementById('ref2-email').value.trim(),
+      id_confirmed: document.getElementById('id-confirmed').checked,
       status: 'pending'
     };
 
