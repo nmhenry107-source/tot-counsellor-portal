@@ -273,6 +273,112 @@ function DisclosuresSection({ childCode }) {
   )
 }
 
+function SessionsSection({ code, storedChild }) {
+  const allChildren = getFromStorage('tot_children', [])
+
+  // Session states per slot: 'upcoming' | 'attended' | 'missed'
+  const [slots, setSlots] = useState(() => {
+    const stored = getFromStorage(`tot_session_slots_${code}`, null)
+    if (stored) return stored
+    const total = storedChild?.totalSessions || 8
+    const attended = storedChild?.sessionsAttended || 0
+    const missed = storedChild?.sessionsMissed || 0
+    return Array.from({ length: total }, (_, i) => {
+      if (i < attended) return 'attended'
+      if (i < attended + missed) return 'missed'
+      return 'upcoming'
+    })
+  })
+
+  const saveSlots = (next) => {
+    setSlots(next)
+    localStorage.setItem(`tot_session_slots_${code}`, JSON.stringify(next))
+    // keep child record in sync
+    const attended = next.filter(s => s === 'attended').length
+    const missed = next.filter(s => s === 'missed').length
+    const updated = allChildren.map(c =>
+      c.code === code ? { ...c, sessionsAttended: attended, sessionsMissed: missed, totalSessions: next.length } : c
+    )
+    localStorage.setItem('tot_children', JSON.stringify(updated))
+  }
+
+  const cycleSlot = (i) => {
+    const order = ['upcoming', 'attended', 'missed']
+    const next = [...slots]
+    next[i] = order[(order.indexOf(next[i]) + 1) % 3]
+    saveSlots(next)
+  }
+
+  const addSessions = (n) => {
+    saveSlots([...slots, ...Array(n).fill('upcoming')])
+  }
+
+  const attended = slots.filter(s => s === 'attended').length
+  const missed = slots.filter(s => s === 'missed').length
+  const remaining = slots.filter(s => s === 'upcoming').length
+
+  const DOT_STYLE = {
+    attended: { background: '#2d3d26', title: 'Attended — click to change' },
+    missed:   { background: '#fca5a5', title: 'Missed — click to change' },
+    upcoming: { background: '#e8e0d4', title: 'Upcoming — click to mark' },
+  }
+
+  return (
+    <div className="card">
+      <div className="flex items-center justify-between mb-4">
+        <h2 className="text-lg font-bold" style={{ fontFamily: "'Playfair Display', Georgia, serif", color: '#2d3d26' }}>
+          Sessions
+        </h2>
+        <div className="flex items-center gap-2">
+          <button
+            onClick={() => addSessions(6)}
+            className="text-xs px-3 py-1.5 rounded-xl font-medium transition-all hover:bg-white/80"
+            style={{ background: '#faf6f0', color: '#2d3d26', border: '1.5px solid #d1c9be' }}
+            title="Add 6 more sessions"
+          >
+            + 6 sessions
+          </button>
+          <button
+            onClick={() => addSessions(1)}
+            className="text-xs px-3 py-1.5 rounded-xl font-medium transition-all hover:bg-white/80"
+            style={{ background: '#faf6f0', color: '#2d3d26', border: '1.5px solid #d1c9be' }}
+            title="Add 1 session"
+          >
+            + 1
+          </button>
+        </div>
+      </div>
+
+      <div className="flex gap-2 flex-wrap mb-3">
+        {slots.map((state, i) => (
+          <button
+            key={i}
+            onClick={() => cycleSlot(i)}
+            title={DOT_STYLE[state].title}
+            className="session-dot transition-transform hover:scale-110 active:scale-95"
+            style={{ background: DOT_STYLE[state].background, cursor: 'pointer', border: 'none', padding: 0 }}
+          />
+        ))}
+      </div>
+
+      <div className="flex gap-4 text-xs mt-1" style={{ color: '#6a655f' }}>
+        <span style={{ color: '#2d3d26', fontWeight: 600 }}>{attended} attended</span>
+        <span style={{ color: '#dc2626' }}>{missed} missed</span>
+        <span>{remaining} remaining</span>
+      </div>
+      <p className="text-xs mt-2" style={{ color: '#a0998f' }}>Click any dot to cycle: upcoming → attended → missed</p>
+    </div>
+  )
+}
+
+function summariseNotes(notes) {
+  if (!notes || notes.length === 0) return null
+  const count = notes.length
+  const first = notes[0].date
+  const last = notes[notes.length - 1].date
+  return `${count} session${count !== 1 ? 's' : ''} held (${first}${count > 1 ? ` – ${last}` : ''}). [Replace this line with a brief clinical narrative — key themes explored, the child's presentation and engagement, any significant shifts observed across the work.]`
+}
+
 export default function ChildProfile() {
   const { code } = useParams()
   const navigate = useNavigate()
@@ -298,20 +404,14 @@ export default function ChildProfile() {
     sessionTotal: storedChild?.totalSessions || 8,
     sessionsAttended: storedChild?.sessionsAttended || 0,
     sessionsMissed: storedChild?.sessionsMissed || 0,
-    sessionsRemaining: storedChild?.sessionsRemaining || 8,
-    progressNoteDate: '—',
     status: storedChild?.status || 'active',
   }
-
-  const sessionsRemaining = child.sessionTotal - child.sessionsAttended - child.sessionsMissed
-  const dots = Array.from({ length: child.sessionTotal }, (_, i) => ({
-    attended: i < child.sessionsAttended,
-  }))
 
   const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
 
   const allNotes = getFromStorage('tot_session_notes', {})
   const sessionNotes = allNotes[code] || []
+  const notesSummary = summariseNotes(sessionNotes)
 
   const halfTermAutoText = `HALF-TERM COUNSELLING SUMMARY
 ${child.code} | ${child.year} | Term: Autumn/Spring/Summer
@@ -324,11 +424,8 @@ ${child.sessionsAttended} of ${child.sessionTotal} sessions attended (${child.se
 PRESENTING CONCERNS
 Referred for: ${child.issues.join(', ') || '[presenting concerns]'}.
 
-SESSION FOCUS (Sessions 1–${child.sessionsAttended})
-${sessionNotes.length > 0
-    ? sessionNotes.map((n, i) => `Session ${i + 1} (${n.date}): ${n.text}`).join('\n\n')
-    : '[Add session summaries here]'
-  }
+SESSION OVERVIEW
+${notesSummary || '[Add a brief overview of the work so far — themes, approach, child\'s engagement]'}
 
 COUNSELLOR'S ASSESSMENT
 [Add your mid-point clinical summary here — progress made, areas of focus, any concerns]
@@ -350,10 +447,7 @@ PRESENTING CONCERNS
 ${child.issues.join(', ') || '[presenting concerns]'}.
 
 CLINICAL NARRATIVE
-${sessionNotes.length > 0
-    ? sessionNotes.map((n, i) => `Session ${i + 1} (${n.date}): ${n.text}`).join('\n\n')
-    : '[Add session summaries here]'
-  }
+${notesSummary || '[Add a brief narrative of the work — key themes, the child\'s journey, changes observed]'}
 
 COUNSELLOR'S CLOSING ASSESSMENT
 [Add your clinical summary — what changed, what was achieved, any ongoing concerns]
@@ -458,27 +552,8 @@ This report is for school use only. It is not for sharing outside the school wit
 
         {/* Right column */}
         <div className="col-span-3 space-y-4">
-          {/* Assessment results */}
           <AssessmentResultsSection childCode={code} />
-
-          {/* Sessions */}
-          <div className="card">
-            <h2 className="text-lg font-bold mb-4" style={{ fontFamily: "'Playfair Display', Georgia, serif", color: '#2d3d26' }}>
-              Sessions
-            </h2>
-            <div className="flex gap-2 flex-wrap mb-3">
-              {dots.map((d, i) => (
-                <div
-                  key={i}
-                  className="session-dot"
-                  style={{ background: d.attended ? '#2d3d26' : '#e8e0d4' }}
-                />
-              ))}
-            </div>
-            <p className="text-sm" style={{ color: '#6a655f' }}>
-              {child.sessionsAttended} attended · {child.sessionsMissed} missed · {sessionsRemaining} to go
-            </p>
-          </div>
+          <SessionsSection code={code} storedChild={storedChild} />
         </div>
       </div>
 
