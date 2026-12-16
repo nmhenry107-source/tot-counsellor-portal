@@ -196,7 +196,7 @@ export function AuthProvider({ children }) {
   // ── enrollMFA ─────────────────────────────────────────────────────────────
   // Cleans up any stale unverified TOTP factor first, then starts fresh enrollment.
   const enrollMFA = async () => {
-    if (IS_MOCK) return { data: { id: 'mock', totp: { uri: 'otpauth://totp/TOT:demo?secret=JBSWY3DPEHPK3PXP', secret: 'JBSWY3DPEHPK3PXP', qr_code: '' } }, error: null }
+    if (!supabase) return { error: { message: 'No database connection.' } }
 
     // Remove any previous unverified TOTP factor so we get a fresh URI
     const { data: factors } = await supabase.auth.mfa.listFactors()
