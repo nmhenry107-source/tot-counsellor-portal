@@ -18,13 +18,20 @@ export default function Login() {
     e.preventDefault()
     setError('')
     setLoading(true)
-    const { data, error: err } = await signIn(email, password)
+    const { data, mfaRequired, mfaEnrolled, error: err } = await signIn(email, password)
     setLoading(false)
     if (err) { setError(err.message); return }
-    const role = data?.role
-    if (role === 'admin')       navigate('/counsellorportal/admin/overview')
-    else if (role === 'school') navigate('/counsellorportal/school/overview')
-    else                        navigate('/counsellorportal/counsellor/today')
+
+    if (mfaRequired) {
+      navigate('/counsellorportal/mfa-challenge', { state: { role: data?.role } })
+    } else if (mfaEnrolled === false) {
+      navigate('/counsellorportal/mfa-setup', { state: { role: data?.role } })
+    } else {
+      const role = data?.role
+      if (role === 'admin')       navigate('/counsellorportal/admin/overview')
+      else if (role === 'school') navigate('/counsellorportal/school/overview')
+      else                        navigate('/counsellorportal/counsellor/caseload')
+    }
   }
 
   return (

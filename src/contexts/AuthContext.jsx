@@ -60,9 +60,11 @@ export function AuthProvider({ children }) {
   }
 
   // ── signIn ────────────────────────────────────────────────────────────────
-  // dontCommit=true → validates credentials only (used at step 1 of 2FA flow)
-  // dontCommit=false (default) → completes the session
-  const signIn = async (email, password, dontCommit = false) => {
+  // Returns { data, mfaRequired, mfaEnrolled, error }
+  // mfaRequired=true  → has TOTP enrolled, must verify on /mfa-challenge
+  // mfaEnrolled=false → no TOTP yet, must set up on /mfa-setup
+  // otherwise         → mock user, signed in directly
+  const signIn = async (email, password) => {
     // ── Mock path: check demo accounts first ──────────────────────────────
     if (IS_MOCK) {
       const found = MOCK_USERS.find(
@@ -70,15 +72,10 @@ export function AuthProvider({ children }) {
       )
       if (found) {
         const { password: _pw, ...safeUser } = found
-        if (!dontCommit) {
-          setUser(safeUser)
-          localStorage.setItem('tot_user', JSON.stringify(safeUser))
-        }
-        return { data: safeUser, error: null }
+        setUser(safeUser)
+        localStorage.setItem('tot_user', JSON.stringify(safeUser))
+        return { data: safeUser, mfaRequired: false, mfaEnrolled: true, error: null }
       }
-
-      // Demo credentials didn't match — fall through to real Supabase so the
-      // actual admin account (and any future real users) can still log in.
       if (!supabase) return { error: { message: 'Invalid email or password.' } }
     }
 
@@ -86,74 +83,74 @@ export function AuthProvider({ children }) {
     const { data, error } = await supabase.auth.signInWithPassword({ email, password })
     if (error) return { error: { message: error.message } }
 
-    if (dontCommit) {
-      await supabase.auth.signOut()
-      return { data: { email, role: null }, error: null }
+    // Check whether the user has MFA enrolled and needs to verify
+    const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel()
+    if (aal?.nextLevel === 'aal2') {
+      // Session created at aal1; user must supply TOTP code to reach aal2
+      return { data: { email, role: null }, mfaRequired: true, mfaEnrolled: true, error: null }
     }
 
-    const { data: profile, error: profileError } = await supabase
-      .from('profiles')
-      .select('*')
-      .eq('id', data.user.id)
-      .single()
+    // Check whether TOTP has been set up at all
+    const { data: factors } = await supabase.auth.mfa.listFactors()
+    const mfaEnrolled = (factors?.totp?.length || 0) > 0
 
+    const { data: profile, error: profileError } = await supabase
+      .from('profiles').select('*').eq('id', data.user.id).single()
     if (profileError) return { error: { message: 'Account found but no portal profile exists. Contact support.' } }
+
+    if (!mfaEnrolled) {
+      // No authenticator yet — keep the aal1 session open so setup can proceed
+      return { data: profile, mfaRequired: false, mfaEnrolled: false, error: null }
+    }
+
+    setUser(profile)
+    return { data: profile, mfaRequired: false, mfaEnrolled: true, error: null }
+  }
+
+  // ── completeMFAChallenge ──────────────────────────────────────────────────
+  // Called from /mfa-challenge: verifies the TOTP code for an aal1 session.
+  const completeMFAChallenge = async (code) => {
+    const { data: factors } = await supabase.auth.mfa.listFactors()
+    const factor = factors?.totp?.[0]
+    if (!factor) return { error: { message: 'No authenticator found. Please contact support.' } }
+
+    const { data: challenge, error: challengeError } = await supabase.auth.mfa.challenge({ factorId: factor.id })
+    if (challengeError) return { error: { message: 'Could not create challenge. Please try again.' } }
+
+    const { error: verifyError } = await supabase.auth.mfa.verify({
+      factorId:    factor.id,
+      challengeId: challenge.id,
+      code,
+    })
+    if (verifyError) return { error: { message: 'Incorrect code. Please try again.' } }
+
+    const { data: { session } } = await supabase.auth.getSession()
+    const { data: profile, error: profileError } = await supabase
+      .from('profiles').select('*').eq('id', session.user.id).single()
+    if (profileError) return { error: { message: 'Profile not found. Contact support.' } }
+
     setUser(profile)
     return { data: profile, error: null }
   }
 
-  // ── verifyMFA ─────────────────────────────────────────────────────────────
-  // Called at step 2: re-signs in and verifies the TOTP code in one atomic step.
-  const verifyMFA = async (email, password, totpCode) => {
-    if (IS_MOCK) {
-      // Mock validation: admin=123456, everyone else=any 6 digits
-      const found = MOCK_USERS.find(
-        u => u.email === email.toLowerCase().trim() && u.password === password
-      )
-      if (found) {
-        const valid = found.role === 'admin'
-          ? totpCode === '123456'
-          : /^\d{6}$/.test(totpCode)
-        if (!valid) return { error: { message: 'Incorrect code. Please try again.' } }
-        const { password: _pw, ...safeUser } = found
-        setUser(safeUser)
-        localStorage.setItem('tot_user', JSON.stringify(safeUser))
-        return { data: safeUser, error: null }
-      }
-      // Not a demo account — fall through to real Supabase MFA check
-      if (!supabase) return { error: { message: 'Session expired. Please start again.' } }
-    }
-
-    // Production: sign in fresh, then verify MFA factor
-    const { data: signInData, error: signInError } = await supabase.auth.signInWithPassword({ email, password })
-    if (signInError) return { error: { message: 'Session expired. Please start again.' } }
-
-    // Check if user has MFA enrolled
-    const { data: factors } = await supabase.auth.mfa.listFactors()
-    const totpFactor = factors?.totp?.[0]
-
-    if (!totpFactor) {
-      // No MFA enrolled yet — sign in succeeds without code (first-time users)
-      const { data: profile } = await supabase
-        .from('profiles').select('*').eq('id', signInData.user.id).single()
-      return { data: profile, error: null }
-    }
-
-    // Challenge → Verify
-    const { data: challenge, error: challengeError } = await supabase.auth.mfa.challenge({
-      factorId: totpFactor.id,
-    })
-    if (challengeError) return { error: { message: 'Could not send MFA challenge. Try again.' } }
+  // ── completeMFASetup ──────────────────────────────────────────────────────
+  // Called from /mfa-setup: verifies the first TOTP code and activates the factor.
+  const completeMFASetup = async (factorId, code) => {
+    const { data: challenge, error: challengeError } = await supabase.auth.mfa.challenge({ factorId })
+    if (challengeError) return { error: { message: 'Could not create verification challenge.' } }
 
     const { error: verifyError } = await supabase.auth.mfa.verify({
-      factorId:    totpFactor.id,
+      factorId,
       challengeId: challenge.id,
-      code:        totpCode,
+      code,
     })
-    if (verifyError) return { error: { message: 'Incorrect code. Please try again.' } }
+    if (verifyError) return { error: { message: 'Incorrect code. Check your app and try again.' } }
 
+    const { data: { session } } = await supabase.auth.getSession()
     const { data: profile } = await supabase
-      .from('profiles').select('*').eq('id', signInData.user.id).single()
+      .from('profiles').select('*').eq('id', session.user.id).single()
+
+    setUser(profile)
     return { data: profile, error: null }
   }
 
@@ -238,7 +235,7 @@ export function AuthProvider({ children }) {
   }
 
   return (
-    <AuthContext.Provider value={{ user, loading, signIn, signOut, resetPassword, verifyMFA, enrollMFA, inviteUser, updateProfile, IS_MOCK }}>
+    <AuthContext.Provider value={{ user, loading, signIn, signOut, resetPassword, enrollMFA, completeMFAChallenge, completeMFASetup, inviteUser, updateProfile, IS_MOCK }}>
       {children}
     </AuthContext.Provider>
   )
