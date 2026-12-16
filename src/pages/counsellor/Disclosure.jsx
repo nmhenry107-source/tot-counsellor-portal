@@ -206,8 +206,23 @@ export default function Disclosure() {
             {saved ? '✓ Saved' : isEdit ? 'Save changes' : 'Save disclosure'}
           </button>
 
+          <button
+            type="button"
+            className="w-full py-3 rounded-xl text-sm font-semibold transition-all"
+            style={{ background: '#fef9ec', color: '#78350f', border: '1.5px solid #fbbf24' }}
+            onClick={() => {
+              const subject = encodeURIComponent(`Safeguarding disclosure — ${selectedChild || 'unknown child'} — ${date}`)
+              const body = encodeURIComponent(
+                `Dear ${dsl || '[DSL name]'},\n\nPlease find below the record of a safeguarding disclosure made today.\n\nCHILD CODE: ${selectedChild || '—'}\nDATE: ${date}  TIME: ${time}\nCATEGORY: ${category}\n\nWHAT THE CHILD SAID:\n${words || '[not recorded]'}\n\nTIME PASSED TO DSL: ${timePassed || '—'}\nACTION TAKEN: ${action || '—'}\n${actionSteps ? `ACTION STEPS:\n${actionSteps}\n` : ''}NEXT REVIEW: ${nextReview || '—'}\n\nThis record has been saved in the TOT counselling portal.\n\nKind regards`
+              )
+              window.location.href = `mailto:?subject=${subject}&body=${body}`
+            }}
+          >
+            ✉ Email this record to the DSL
+          </button>
+
           <p className="text-xs" style={{ color: '#a0998f' }}>
-            Speaking to the DSL in person always comes first.
+            Speaking to the DSL in person always comes first. The email button opens your mail app with this record pre-filled.
           </p>
         </div>
       </div>
