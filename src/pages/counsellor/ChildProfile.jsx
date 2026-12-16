@@ -405,6 +405,60 @@ function summariseNotes(notes) {
   return `${count} session${count !== 1 ? 's' : ''} held (${first}${count > 1 ? ` – ${last}` : ''}). [Replace this line with a brief clinical narrative — key themes explored, the child's presentation and engagement, any significant shifts observed across the work.]`
 }
 
+function buildAssessmentText(childCode, includeClosing) {
+  const all = getFromStorage('tot_assessments', [])
+  const child = all.filter(a => a.childCode === childCode)
+  if (child.length === 0) return null
+
+  const lines = []
+  // Group by measure key
+  const byMeasure = {}
+  child.forEach(a => {
+    if (!byMeasure[a.measure]) byMeasure[a.measure] = {}
+    byMeasure[a.measure][a.type || 'opening'] = a
+  })
+
+  Object.entries(byMeasure).forEach(([, entries]) => {
+    const opening = entries['opening']
+    const closing = entries['closing']
+
+    if (!opening) return
+    const name = opening.measureName || opening.measure
+
+    if (opening.goals) {
+      // GBO
+      const filled = opening.goals.filter(g => g.text?.trim())
+      if (filled.length === 0) return
+      lines.push(`${name}:`)
+      filled.forEach((g, i) => {
+        const openScore = g.opening ?? '—'
+        const closeEntry = closing?.goals?.[i]
+        const closeScore = closeEntry?.closing ?? null
+        if (includeClosing && closeScore !== null) {
+          const change = closeScore - openScore
+          const arrow = change > 0 ? '↑' : change < 0 ? '↓' : '→'
+          lines.push(`  Goal ${i + 1}: "${g.text}" — opened ${openScore}/10, closed ${closeScore}/10 (${arrow}${Math.abs(change)})`)
+        } else {
+          lines.push(`  Goal ${i + 1}: "${g.text}" — opening rating ${openScore}/10`)
+        }
+      })
+    } else {
+      // Scored measure
+      const dateStr = opening.date ? new Date(opening.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '—'
+      if (includeClosing && closing) {
+        const closeDateStr = closing.date ? new Date(closing.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '—'
+        const change = closing.score - opening.score
+        const direction = change < 0 ? 'decrease' : change > 0 ? 'increase' : 'no change'
+        lines.push(`${name}: Opening ${opening.score} (${dateStr}) → Closing ${closing.score} (${closeDateStr}) — ${Math.abs(change)}-point ${direction}`)
+      } else {
+        lines.push(`${name}: Opening score ${opening.score} (${dateStr})`)
+      }
+    }
+  })
+
+  return lines.length > 0 ? lines.join('\n') : null
+}
+
 function AboutCard({ code, storedChild }) {
   const [editing, setEditing] = useState(false)
   const [form, setForm] = useState({
@@ -580,6 +634,9 @@ export default function ChildProfile() {
   const sessionNotes = allNotes[code] || []
   const notesSummary = summariseNotes(sessionNotes)
 
+  const halfTermAssessments = buildAssessmentText(code, false)
+  const closingAssessments = buildAssessmentText(code, true)
+
   const halfTermAutoText = `HALF-TERM COUNSELLING SUMMARY
 ${child.code} | ${child.year} | Term: Autumn/Spring/Summer
 Referring teacher: ${child.referredBy} | Referral date: ${child.referralDate}
@@ -590,7 +647,10 @@ ${child.sessionsAttended} of ${child.sessionTotal} sessions attended (${child.se
 
 PRESENTING CONCERNS
 Referred for: ${child.issues.join(', ') || '[presenting concerns]'}.
-
+${halfTermAssessments ? `
+ASSESSMENT MEASURES (OPENING)
+${halfTermAssessments}
+` : ''}
 COUNSELLOR'S ASSESSMENT
 [Add your mid-point clinical summary here — progress made, areas of focus, any concerns]
 
@@ -609,7 +669,10 @@ ${child.sessionsAttended} of ${child.sessionTotal} sessions attended (${child.se
 
 PRESENTING CONCERNS
 ${child.issues.join(', ') || '[presenting concerns]'}.
-
+${closingAssessments ? `
+OUTCOME MEASURES
+${closingAssessments}
+` : ''}
 CLINICAL NARRATIVE
 ${notesSummary || '[Add a brief narrative of the work — key themes, the child\'s journey, changes observed]'}
 
