@@ -7,25 +7,24 @@ function getSessions() {
 function saveSessions(list) {
   localStorage.setItem('tot_supervision', JSON.stringify(list))
 }
-function getChildren() {
-  try { return JSON.parse(localStorage.getItem('tot_children') || '[]') } catch { return [] }
-}
+
+const DURATIONS = [
+  '5 minutes', '10 minutes', '15 minutes', '20 minutes', '25 minutes',
+  '30 minutes', '45 minutes', '60 minutes', '75 minutes', '90 minutes',
+  '105 minutes', '120 minutes',
+]
 
 export default function Supervision() {
   const { user } = useAuth()
-  const [sessions, setSessions] = useState([])
-  const [date, setDate]         = useState('')
-  const [length, setLength]     = useState('60 minutes')
+  const [sessions, setSessions]     = useState([])
+  const [month, setMonth]           = useState('')
+  const [length, setLength]         = useState('60 minutes')
   const [supervisor, setSupervisor] = useState('')
-  const [cases, setCases]       = useState('')
-  const [agreed, setAgreed]     = useState('')
-  const [saved, setSaved]       = useState(false)
-
-  const caseloadChildren = getChildren().filter(c => c.status !== 'closed')
+  const [notes, setNotes]           = useState('')
+  const [saved, setSaved]           = useState(false)
 
   useEffect(() => {
     const all = getSessions()
-    // Show only sessions belonging to this counsellor's email
     const mine = user?.email
       ? all.filter(s => !s.counsellorEmail || s.counsellorEmail === user.email)
       : all
@@ -33,13 +32,12 @@ export default function Supervision() {
   }, [user])
 
   const handleSave = () => {
-    if (!date.trim()) return
+    if (!month.trim()) return
     const record = {
-      date: date.trim(),
+      date: month.trim(),
       duration: length,
       supervisor: supervisor.trim(),
-      cases: cases.trim(),
-      agreed: agreed.trim(),
+      notes: notes.trim(),
       counsellorEmail: user?.email || null,
       savedAt: new Date().toISOString(),
     }
@@ -53,10 +51,9 @@ export default function Supervision() {
     setSessions(mine)
 
     setSaved(true)
-    setDate('')
+    setMonth('')
     setSupervisor('')
-    setCases('')
-    setAgreed('')
+    setNotes('')
     setTimeout(() => setSaved(false), 2500)
   }
 
@@ -68,13 +65,13 @@ export default function Supervision() {
     return sum + (match ? parseInt(match[1]) : 0)
   }, 0)
   const hoursDisplay = totalMinutes >= 60
-    ? `${Math.floor(totalMinutes / 60)}h ${totalMinutes % 60 > 0 ? `${totalMinutes % 60}m` : ''}`.trim()
+    ? `${Math.floor(totalMinutes / 60)}h${totalMinutes % 60 > 0 ? ` ${totalMinutes % 60}m` : ''}`.trim()
     : totalMinutes > 0 ? `${totalMinutes}m` : '—'
 
   return (
     <div>
       <h1 className="page-title">Supervision log</h1>
-      <p className="page-subtitle">Monthly clinical supervision · Children are only ever named by their code</p>
+      <p className="page-subtitle">Clinical supervision · Children are only ever identified by their code</p>
 
       <div className="grid grid-cols-3 gap-4 mb-6">
         <div className="stat-tile">
@@ -105,21 +102,23 @@ export default function Supervision() {
             <div className="space-y-3">
               {sortedSessions.map((s, i) => (
                 <div key={i} className="card-cream">
-                  <div className="flex justify-between items-start mb-1">
+                  <div className="flex justify-between items-start mb-2">
                     <span className="text-sm font-semibold" style={{ color: '#2d3d26' }}>
-                      {s.date} · {s.duration}
+                      Supervision — {s.date} · {s.duration}
                     </span>
                     {s.supervisor && <span className="text-xs" style={{ color: '#a0998f' }}>{s.supervisor}</span>}
                   </div>
-                  {s.cases && (
-                    <div className="text-xs mb-0.5" style={{ color: '#6a655f' }}>
-                      Cases discussed: {s.cases}
-                    </div>
+                  {s.notes && (
+                    <p className="text-xs whitespace-pre-wrap" style={{ color: '#6a655f', lineHeight: 1.65 }}>
+                      {s.notes}
+                    </p>
                   )}
-                  {s.agreed && (
-                    <div className="text-xs" style={{ color: '#6a655f' }}>
-                      Agreed: {s.agreed}
-                    </div>
+                  {/* Legacy support for old format */}
+                  {!s.notes && s.cases && (
+                    <p className="text-xs" style={{ color: '#6a655f' }}>Cases: {s.cases}</p>
+                  )}
+                  {!s.notes && s.agreed && (
+                    <p className="text-xs mt-0.5" style={{ color: '#6a655f' }}>Agreed: {s.agreed}</p>
                   )}
                 </div>
               ))}
@@ -130,61 +129,46 @@ export default function Supervision() {
         {/* Add a session */}
         <div className="col-span-2 card space-y-4">
           <h2 className="text-lg font-bold" style={{ fontFamily: "'Playfair Display', Georgia, serif", color: '#2d3d26' }}>
-            Add a session
+            Log a session
           </h2>
+
+          <div>
+            <label className="label">Month / date</label>
+            <input className="input" placeholder="e.g. December, or 5 Jan" value={month} onChange={e => setMonth(e.target.value)} />
+          </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="label">Date</label>
-              <input className="input" placeholder="e.g. 5 Jan" value={date} onChange={e => setDate(e.target.value)} />
+              <label className="label">Duration</label>
+              <select className="input" value={length} onChange={e => setLength(e.target.value)}>
+                {DURATIONS.map(d => <option key={d}>{d}</option>)}
+              </select>
             </div>
             <div>
-              <label className="label">Length</label>
-              <select className="input" value={length} onChange={e => setLength(e.target.value)}>
-                <option>30 minutes</option>
-                <option>45 minutes</option>
-                <option>60 minutes</option>
-                <option>90 minutes</option>
-                <option>120 minutes</option>
-              </select>
+              <label className="label">Supervisor</label>
+              <input className="input" placeholder="Name" value={supervisor} onChange={e => setSupervisor(e.target.value)} />
             </div>
           </div>
 
           <div>
-            <label className="label">Supervisor</label>
-            <input className="input" placeholder="Supervisor name" value={supervisor} onChange={e => setSupervisor(e.target.value)} />
-          </div>
-
-          <div>
-            <label className="label">Cases discussed</label>
-            {caseloadChildren.length > 0 ? (
-              <select className="input" value={cases} onChange={e => setCases(e.target.value)}>
-                <option value="">Choose from your caseload</option>
-                {caseloadChildren.map(c => (
-                  <option key={c.code} value={c.code}>{c.code}{c.initials ? ` · ${c.initials}` : ''}</option>
-                ))}
-              </select>
-            ) : (
-              <input className="input" placeholder="e.g. STJ-AJ, GRN-04" value={cases} onChange={e => setCases(e.target.value)} />
-            )}
-          </div>
-
-          <div>
-            <label className="label">What was agreed</label>
+            <label className="label">Session notes</label>
+            <p className="text-xs mb-2" style={{ color: '#a0998f' }}>
+              Record all cases discussed in one entry — use codes only. Include what was raised, what was agreed, and any actions.
+            </p>
             <textarea
               className="textarea"
-              rows={6}
-              value={agreed}
-              onChange={e => setAgreed(e.target.value)}
-              placeholder="Notes from the session…"
+              rows={10}
+              value={notes}
+              onChange={e => setNotes(e.target.value)}
+              placeholder={`STJ-AJ — anxiety around friendships, explored coping strategies. Plan: continue creative work next session.\n\nGRN-04 — disclosure follow-up, DSL feedback received. Plan: closing assessment due in 2 sessions.\n\nOLV-12 — presenting with low mood, discussed referral to CAMHS. Action: counsellor to inform referring teacher.`}
             />
           </div>
 
           <button
             className="btn-dark w-full py-3"
             onClick={handleSave}
-            disabled={!date.trim()}
-            style={!date.trim() ? { opacity: 0.4, cursor: 'not-allowed' } : {}}
+            disabled={!month.trim()}
+            style={!month.trim() ? { opacity: 0.4, cursor: 'not-allowed' } : {}}
           >
             {saved ? '✓ Supervision saved' : 'Save supervision'}
           </button>
