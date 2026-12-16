@@ -106,8 +106,13 @@ export default function MFASetup() {
                   <div
                     className="flex justify-center rounded-2xl p-4 mb-2"
                     style={{ background: 'white', border: '1px solid #e8e0d4' }}
-                    dangerouslySetInnerHTML={{ __html: qrSvg }}
-                  />
+                  >
+                    {qrSvg.startsWith('<') ? (
+                      <div style={{ width: 200, height: 200 }} dangerouslySetInnerHTML={{ __html: qrSvg }} />
+                    ) : (
+                      <img src={qrSvg} alt="QR code" style={{ width: 200, height: 200 }} />
+                    )}
+                  </div>
                 )}
                 <div className="text-center">
                   <button
