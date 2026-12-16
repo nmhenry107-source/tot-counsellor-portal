@@ -194,9 +194,17 @@ export function AuthProvider({ children }) {
   }
 
   // ── enrollMFA ─────────────────────────────────────────────────────────────
-  // Returns a TOTP URI + QR code for the user to scan in their authenticator app.
+  // Cleans up any stale unverified TOTP factor first, then starts fresh enrollment.
   const enrollMFA = async () => {
-    if (IS_MOCK) return { data: { uri: 'otpauth://totp/TOT:demo?secret=DEMO', qr: null }, error: null }
+    if (IS_MOCK) return { data: { id: 'mock', totp: { uri: 'otpauth://totp/TOT:demo?secret=JBSWY3DPEHPK3PXP', secret: 'JBSWY3DPEHPK3PXP', qr_code: '' } }, error: null }
+
+    // Remove any previous unverified TOTP factor so we get a fresh URI
+    const { data: factors } = await supabase.auth.mfa.listFactors()
+    const unverified = factors?.totp?.filter(f => f.status === 'unverified') || []
+    for (const f of unverified) {
+      await supabase.auth.mfa.unenroll({ factorId: f.id })
+    }
+
     const { data, error } = await supabase.auth.mfa.enroll({ factorType: 'totp', issuer: 'Tea of Therapy' })
     return { data, error }
   }
