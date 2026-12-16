@@ -205,7 +205,14 @@ export function AuthProvider({ children }) {
       await supabase.auth.mfa.unenroll({ factorId: f.id })
     }
 
-    const { data, error } = await supabase.auth.mfa.enroll({ factorType: 'totp', issuer: 'Tea of Therapy' })
+    const { data: { session } } = await supabase.auth.getSession()
+    const email = session?.user?.email || ''
+
+    const { data, error } = await supabase.auth.mfa.enroll({
+      factorType: 'totp',
+      issuer: 'Tea of Therapy',
+      friendlyName: email,
+    })
     return { data, error }
   }
 
