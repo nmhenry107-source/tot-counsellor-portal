@@ -83,28 +83,27 @@ export function AuthProvider({ children }) {
     const { data, error } = await supabase.auth.signInWithPassword({ email, password })
     if (error) return { error: { message: error.message } }
 
-    // Check whether the user has MFA enrolled and needs to verify
-    const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel()
-    if (aal?.nextLevel === 'aal2') {
-      // Session created at aal1; user must supply TOTP code to reach aal2
+    // Check factors first — most reliable signal
+    const { data: factors } = await supabase.auth.mfa.listFactors()
+    const verifiedTotp = (factors?.totp || []).filter(f => f.status === 'verified')
+    const unverifiedTotp = (factors?.totp || []).filter(f => f.status === 'unverified')
+
+    if (verifiedTotp.length > 0) {
+      // User has an active TOTP factor — always require the code
       return { data: { email, role: null }, mfaRequired: true, mfaEnrolled: true, error: null }
     }
-
-    // Check whether TOTP has been set up at all
-    const { data: factors } = await supabase.auth.mfa.listFactors()
-    const mfaEnrolled = (factors?.totp?.length || 0) > 0
 
     const { data: profile, error: profileError } = await supabase
       .from('profiles').select('*').eq('id', data.user.id).single()
     if (profileError) return { error: { message: 'Account found but no portal profile exists. Contact support.' } }
 
-    if (!mfaEnrolled) {
-      // No authenticator yet — keep the aal1 session open so setup can proceed
+    if (unverifiedTotp.length === 0) {
+      // No authenticator at all — route to setup
       return { data: profile, mfaRequired: false, mfaEnrolled: false, error: null }
     }
 
-    setUser(profile)
-    return { data: profile, mfaRequired: false, mfaEnrolled: true, error: null }
+    // Has an unverified (incomplete) factor — also route to setup so they finish
+    return { data: profile, mfaRequired: false, mfaEnrolled: false, error: null }
   }
 
   // ── completeMFAChallenge ──────────────────────────────────────────────────
