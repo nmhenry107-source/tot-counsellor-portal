@@ -36,3 +36,21 @@ Thumbs.db
 # Vite
 *.local
 .vercel
+
+# Claude settings (may contain tokens)
+.claude/settings.local.json
+
+# Supabase functions (may contain API keys)
+supabase/functions/
+
+# Backup and temp files
+.vercel-marketing-backup/
+src.backup-*/
+supabase/.temp/
+
+# Video/recording scripts
+make_videos_el.mjs
+record_counsellor.js
+record_school.js
+record_teacher.js
+update-passwords.mjs

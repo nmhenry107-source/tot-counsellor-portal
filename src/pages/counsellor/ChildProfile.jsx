@@ -249,7 +249,7 @@ function DisclosuresSection({ childCode }) {
         <button
           className="text-xs font-semibold px-4 py-2 rounded-xl transition-all"
           style={{ background: '#fee2e2', color: '#991b1b' }}
-          onClick={() => navigate(`/teaportal/counsellor/disclosure?childCode=${childCode}`)}
+          onClick={() => navigate(`/counsellorportal/counsellor/disclosure?childCode=${childCode}`)}
         >
           + Record disclosure
         </button>
@@ -266,7 +266,7 @@ function DisclosuresSection({ childCode }) {
               key={d._idx}
               className="w-full text-left rounded-xl p-4 transition-all hover:brightness-95"
               style={{ background: '#fef2f2' }}
-              onClick={() => navigate(`/teaportal/counsellor/disclosure?idx=${d._idx}`)}
+              onClick={() => navigate(`/counsellorportal/counsellor/disclosure?idx=${d._idx}`)}
             >
               <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center gap-2">
@@ -691,7 +691,7 @@ This report is for school use only. It is not for sharing outside the school wit
     <div>
       {/* Breadcrumb */}
       <div className="breadcrumb">
-        <Link to="/teaportal/counsellor/caseload">My caseload</Link>
+        <Link to="/counsellorportal/counsellor/caseload">My caseload</Link>
         <span>/</span>
         <span style={{ color: '#3a3a3a' }}>Child profile</span>
       </div>

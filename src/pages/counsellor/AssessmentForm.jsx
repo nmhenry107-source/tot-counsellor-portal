@@ -373,7 +373,7 @@ export default function AssessmentForm() {
         { childCode: code, measure: measureKey, measureName: measure.name, score, subscaleScores, date: new Date().toISOString(), type: 'opening' },
       ]))
     } catch {}
-    navigate(`/teaportal/counsellor/assessments/${code}/results`, {
+    navigate(`/counsellorportal/counsellor/assessments/${code}/results`, {
       state: { measure: measureKey, measureName: measure.name, score, cutoffs: measure.cutoffs, subscaleScores },
     })
   }
@@ -381,9 +381,9 @@ export default function AssessmentForm() {
   return (
     <div>
       <div className="breadcrumb">
-        <Link to="/teaportal/counsellor/caseload">My caseload</Link>
+        <Link to="/counsellorportal/counsellor/caseload">My caseload</Link>
         <span>/</span>
-        <Link to="/teaportal/counsellor/assessments">Assessments</Link>
+        <Link to="/counsellorportal/counsellor/assessments">Assessments</Link>
         <span>/</span>
         <span style={{ color: '#3a3a3a' }}>{measure.name}</span>
       </div>
@@ -419,7 +419,7 @@ export default function AssessmentForm() {
               <button
                 className="px-4 py-2 rounded-xl text-sm font-semibold"
                 style={{ background: '#ef4444', color: 'white' }}
-                onClick={() => navigate('/teaportal/counsellor/disclosure')}
+                onClick={() => navigate('/counsellorportal/counsellor/disclosure')}
               >
                 Go to disclosure form
               </button>
@@ -517,7 +517,7 @@ export default function AssessmentForm() {
 
       {/* Submit / proceed */}
       <div className="flex items-center justify-between">
-        <Link to="/teaportal/counsellor/assessments" className="btn-outline text-sm px-4 py-2 rounded-xl">
+        <Link to="/counsellorportal/counsellor/assessments" className="btn-outline text-sm px-4 py-2 rounded-xl">
           Back
         </Link>
         {!submitted ? (
@@ -552,9 +552,9 @@ function GoalBasedForm({ code, goals, setGoals, navigate }) {
   return (
     <div>
       <div className="breadcrumb">
-        <Link to="/teaportal/counsellor/caseload">My caseload</Link>
+        <Link to="/counsellorportal/counsellor/caseload">My caseload</Link>
         <span>/</span>
-        <Link to="/teaportal/counsellor/assessments">Assessments</Link>
+        <Link to="/counsellorportal/counsellor/assessments">Assessments</Link>
         <span>/</span>
         <span style={{ color: '#3a3a3a' }}>Goal-Based Outcomes</span>
       </div>
@@ -604,7 +604,7 @@ function GoalBasedForm({ code, goals, setGoals, navigate }) {
       </div>
 
       <div className="flex items-center justify-between">
-        <Link to="/teaportal/counsellor/assessments" className="btn-outline text-sm px-4 py-2 rounded-xl">Back</Link>
+        <Link to="/counsellorportal/counsellor/assessments" className="btn-outline text-sm px-4 py-2 rounded-xl">Back</Link>
         <button
           className="btn-dark px-6 py-2.5 rounded-xl text-sm flex items-center gap-2"
           disabled={!canSubmit}
@@ -617,7 +617,7 @@ function GoalBasedForm({ code, goals, setGoals, navigate }) {
                 { childCode: code, measure: 'gbo', measureName: 'Goal-Based Outcomes', goals, date: new Date().toISOString(), type: 'opening' },
               ]))
             } catch {}
-            navigate(`/teaportal/counsellor/assessments/${code}/results`, {
+            navigate(`/counsellorportal/counsellor/assessments/${code}/results`, {
               state: { measure: 'gbo', measureName: 'Goal-Based Outcomes', goals },
             })
           }}

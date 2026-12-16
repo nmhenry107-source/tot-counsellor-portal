@@ -20,7 +20,7 @@ export default function SchoolOverview() {
           <p className="page-subtitle">Term overview · Spring 2025</p>
         </div>
         <a
-          href="/teaportal/school/referrals"
+          href="/counsellorportal/school/referrals"
           className="btn-primary text-sm px-4 py-2 rounded-xl inline-block"
         >
           + New referral
@@ -86,7 +86,7 @@ export default function SchoolOverview() {
           <div className="card">
             <div className="flex items-center justify-between mb-4">
               <h2 className="font-semibold text-sm" style={{ color: '#2d3d26' }}>Recent referrals</h2>
-              <a href="/teaportal/school/referrals" className="text-xs font-medium" style={{ color: '#e8683c' }}>View all</a>
+              <a href="/counsellorportal/school/referrals" className="text-xs font-medium" style={{ color: '#e8683c' }}>View all</a>
             </div>
             <div className="space-y-2">
               {RECENT_REFERRALS.map(r => (

@@ -36,7 +36,7 @@ export default function CounsellorDashboard() {
         </div>
         <button
           className="btn-primary shrink-0"
-          onClick={() => navigate('/teaportal/counsellor/disclosure')}
+          onClick={() => navigate('/counsellorportal/counsellor/disclosure')}
         >
           Record a disclosure
         </button>
@@ -102,7 +102,7 @@ export default function CounsellorDashboard() {
                   {s.type === 'normal' && !s.room && (
                     <button
                       className="btn-dark shrink-0 text-xs py-2 px-4"
-                      onClick={() => navigate(`/teaportal/counsellor/session/${s.code}`)}
+                      onClick={() => navigate(`/counsellorportal/counsellor/session/${s.code}`)}
                     >
                       Start session
                     </button>

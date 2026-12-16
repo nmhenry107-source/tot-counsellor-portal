@@ -22,9 +22,9 @@ export default function Login() {
     setLoading(false)
     if (err) { setError(err.message); return }
     const role = data?.role
-    if (role === 'admin')       navigate('/teaportal/admin/overview')
-    else if (role === 'school') navigate('/teaportal/school/overview')
-    else                        navigate('/teaportal/counsellor/today')
+    if (role === 'admin')       navigate('/counsellorportal/admin/overview')
+    else if (role === 'school') navigate('/counsellorportal/school/overview')
+    else                        navigate('/counsellorportal/counsellor/today')
   }
 
   return (
@@ -40,7 +40,7 @@ export default function Login() {
             style={{ width: 140, height: 88, background: 'white', boxShadow: '0 2px 12px rgba(45,61,38,0.08)' }}
           >
             <img
-              src="/teaportal/tot-logo-sofa.webp"
+              src="/counsellorportal/tot-logo-sofa.webp"
               alt="Tea of Therapy"
               style={{ width: 130, height: 82, objectFit: 'contain' }}
               onError={e => {

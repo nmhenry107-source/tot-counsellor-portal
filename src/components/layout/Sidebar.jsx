@@ -4,19 +4,19 @@ import { useAuth } from '../../contexts/AuthContext'
 import { useCounsellorSchool } from '../../contexts/CounsellorContext'
 
 const SCHOOL_NAV = [
-  { label: 'Caseload',    to: '/teaportal/counsellor/caseload' },
-  { label: 'Disclosures', to: '/teaportal/counsellor/disclosures' },
-  { label: 'Assessments', to: '/teaportal/counsellor/assessments' },
+  { label: 'Caseload',    to: '/counsellorportal/counsellor/caseload' },
+  { label: 'Disclosures', to: '/counsellorportal/counsellor/disclosures' },
+  { label: 'Assessments', to: '/counsellorportal/counsellor/assessments' },
 ]
 
 const ADMIN_NAV = [
-  { label: 'Overview',       to: '/teaportal/admin/overview' },
-  { label: 'Schools',        to: '/teaportal/admin/schools' },
-  { label: 'Counsellors',    to: '/teaportal/admin/counsellors' },
-  { label: 'Recruitment',    to: '/teaportal/admin/recruitment' },
-  { label: 'Disclosures',    to: '/teaportal/admin/disclosures' },
-  { label: 'Impact reports', to: '/teaportal/admin/reports' },
-  { label: 'Export data',    to: '/teaportal/admin/export' },
+  { label: 'Overview',       to: '/counsellorportal/admin/overview' },
+  { label: 'Schools',        to: '/counsellorportal/admin/schools' },
+  { label: 'Counsellors',    to: '/counsellorportal/admin/counsellors' },
+  { label: 'Recruitment',    to: '/counsellorportal/admin/recruitment' },
+  { label: 'Disclosures',    to: '/counsellorportal/admin/disclosures' },
+  { label: 'Impact reports', to: '/counsellorportal/admin/reports' },
+  { label: 'Export data',    to: '/counsellorportal/admin/export' },
 ]
 
 const ACTIVE_STYLE  = { background: '#c6d9b5', color: '#2d3d26' }
@@ -53,7 +53,7 @@ export default function Sidebar() {
 
   const handleSignOut = async () => {
     await signOut()
-    navigate('/teaportal/login')
+    navigate('/counsellorportal/login')
   }
 
   const displayName = user?.name
@@ -72,7 +72,7 @@ export default function Sidebar() {
           style={{ width: 174, height: 108, background: '#faf6f0' }}
         >
           <img
-            src="/teaportal/tot-logo-sofa.webp"
+            src="/counsellorportal/tot-logo-sofa.webp"
             alt="Tea of Therapy"
             style={{ width: 160, height: 100, objectFit: 'contain' }}
             onError={e => { e.target.style.display = 'none' }}
@@ -168,7 +168,7 @@ export default function Sidebar() {
             {schools.length > 0 && (
               <div className="pt-1 mt-1 border-t" style={{ borderColor: 'rgba(255,255,255,0.1)' }}>
                 <NavLink
-                  to="/teaportal/counsellor/supervision"
+                  to="/counsellorportal/counsellor/supervision"
                   className={({ isActive }) =>
                     `block px-4 py-2.5 rounded-xl text-sm font-medium transition-all ${
                       isActive ? 'font-semibold' : 'text-white/80 hover:text-white hover:bg-white/10'

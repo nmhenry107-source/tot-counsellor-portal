@@ -44,8 +44,8 @@ export default function Disclosure() {
   const [saved, setSaved]       = useState(false)
 
   const backTo = existing?.childCode
-    ? `/teaportal/counsellor/caseload/${existing.childCode}`
-    : '/teaportal/counsellor/disclosures'
+    ? `/counsellorportal/counsellor/caseload/${existing.childCode}`
+    : '/counsellorportal/counsellor/disclosures'
 
   const handleSave = () => {
     const record = {
@@ -71,13 +71,13 @@ export default function Disclosure() {
       <div className="breadcrumb">
         {isEdit ? (
           <>
-            <Link to="/teaportal/counsellor/disclosures">Disclosures</Link>
+            <Link to="/counsellorportal/counsellor/disclosures">Disclosures</Link>
             <span>/</span>
             <span style={{ color: '#3a3a3a' }}>Edit disclosure</span>
           </>
         ) : (
           <>
-            <Link to="/teaportal/counsellor/disclosures">Disclosures</Link>
+            <Link to="/counsellorportal/counsellor/disclosures">Disclosures</Link>
             <span>/</span>
             <span style={{ color: '#3a3a3a' }}>Record disclosure</span>
           </>

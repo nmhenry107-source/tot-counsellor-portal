@@ -28,14 +28,14 @@ export default function Session() {
 
   const handleSave = () => {
     setSaved(true)
-    setTimeout(() => navigate('/teaportal/counsellor/today'), 1200)
+    setTimeout(() => navigate('/counsellorportal/counsellor/today'), 1200)
   }
 
   return (
     <div>
       {/* Breadcrumb */}
       <div className="breadcrumb">
-        <Link to="/teaportal/counsellor/today">Today</Link>
+        <Link to="/counsellorportal/counsellor/today">Today</Link>
         <span>/</span>
         <span style={{ color: '#3a3a3a' }}>Session</span>
       </div>
@@ -48,7 +48,7 @@ export default function Session() {
         </div>
         <button
           className="btn-primary shrink-0"
-          onClick={() => navigate('/teaportal/counsellor/disclosure')}
+          onClick={() => navigate('/counsellorportal/counsellor/disclosure')}
         >
           Record a disclosure
         </button>

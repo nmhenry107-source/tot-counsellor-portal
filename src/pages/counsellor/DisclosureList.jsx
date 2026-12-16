@@ -51,7 +51,7 @@ export default function DisclosureList() {
           <h1 className="page-title">Disclosures</h1>
           <p className="page-subtitle">All safeguarding records for your caseload</p>
         </div>
-        <button className="btn-primary" onClick={() => navigate('/teaportal/counsellor/disclosure')}>
+        <button className="btn-primary" onClick={() => navigate('/counsellorportal/counsellor/disclosure')}>
           Record a disclosure
         </button>
       </div>
@@ -71,7 +71,7 @@ export default function DisclosureList() {
                   key={d._idx}
                   className="w-full flex items-center gap-4 rounded-xl px-5 py-4 text-left transition-all hover:brightness-95"
                   style={{ background: isOpen ? '#fef2f2' : '#faf6f0' }}
-                  onClick={() => navigate(`/teaportal/counsellor/disclosure?idx=${d._idx}`)}
+                  onClick={() => navigate(`/counsellorportal/counsellor/disclosure?idx=${d._idx}`)}
                 >
                   <div className="flex-1 min-w-0">
                     <div className="text-sm font-semibold" style={{ color: isOpen ? '#991b1b' : '#2d3d26' }}>

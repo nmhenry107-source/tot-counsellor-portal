@@ -163,7 +163,7 @@ export default function Caseload() {
         </div>
         <button
           className="btn-primary text-sm px-4 py-2 rounded-xl shrink-0"
-          onClick={() => navigate('/teaportal/counsellor/disclosure')}
+          onClick={() => navigate('/counsellorportal/counsellor/disclosure')}
         >
           Record a disclosure
         </button>
@@ -237,13 +237,13 @@ export default function Caseload() {
           </button>
           <button
             className="btn-dark text-sm px-4 py-2.5 rounded-xl w-full text-left"
-            onClick={() => navigate('/teaportal/counsellor/assessments')}
+            onClick={() => navigate('/counsellorportal/counsellor/assessments')}
           >
             Run an opening assessment
           </button>
           <button
             className="btn-outline text-sm px-4 py-2.5 rounded-xl w-full text-left"
-            onClick={() => navigate('/teaportal/counsellor/supervision')}
+            onClick={() => navigate('/counsellorportal/counsellor/supervision')}
           >
             Log supervision session
           </button>
@@ -410,7 +410,7 @@ export default function Caseload() {
               {/* Click area → profile */}
               <button
                 className="text-left flex-1"
-                onClick={() => navigate(`/teaportal/counsellor/caseload/${child.code}`)}
+                onClick={() => navigate(`/counsellorportal/counsellor/caseload/${child.code}`)}
               >
                 <div className="flex items-start justify-between mb-3">
                   <div>

@@ -40,12 +40,12 @@ function ProtectedRoute({ children, roles }) {
   }
 
   if (!user) {
-    return <Navigate to="/teaportal/login" state={{ from: location }} replace />
+    return <Navigate to="/counsellorportal/login" state={{ from: location }} replace />
   }
 
   if (roles && !roles.includes(user.role)) {
-    if (user.role === 'admin') return <Navigate to="/teaportal/admin/overview" replace />
-    return <Navigate to="/teaportal/counsellor/caseload" replace />
+    if (user.role === 'admin') return <Navigate to="/counsellorportal/admin/overview" replace />
+    return <Navigate to="/counsellorportal/counsellor/caseload" replace />
   }
 
   return children
@@ -60,9 +60,9 @@ function PortalRoot() {
       </div>
     )
   }
-  if (!user) return <Navigate to="/teaportal/login" replace />
-  if (user.role === 'admin') return <Navigate to="/teaportal/admin/overview" replace />
-  return <Navigate to="/teaportal/counsellor/caseload" replace />
+  if (!user) return <Navigate to="/counsellorportal/login" replace />
+  if (user.role === 'admin') return <Navigate to="/counsellorportal/admin/overview" replace />
+  return <Navigate to="/counsellorportal/counsellor/caseload" replace />
 }
 
 export default function App() {
@@ -70,13 +70,13 @@ export default function App() {
     <Routes>
       <Route path="/" element={<Navigate to="/teaportal" replace />} />
       <Route path="/teaportal" element={<PortalRoot />} />
-      <Route path="/teaportal/" element={<PortalRoot />} />
+      <Route path="/counsellorportal/" element={<PortalRoot />} />
 
       {/* Auth */}
-      <Route path="/teaportal/login" element={<Login />} />
+      <Route path="/counsellorportal/login" element={<Login />} />
 
       {/* Counsellor */}
-      <Route path="/teaportal/counsellor/*" element={
+      <Route path="/counsellorportal/counsellor/*" element={
         <ProtectedRoute roles={['counsellor', 'admin']}>
           <CounsellorProvider>
           <Layout>
@@ -90,7 +90,7 @@ export default function App() {
               <Route path="assessments/:code/questions"       element={<AssessmentForm />} />
               <Route path="assessments/:code/results"         element={<AssessmentResults />} />
               <Route path="supervision"               element={<Supervision />} />
-              <Route path="*"                         element={<Navigate to="/teaportal/counsellor/caseload" replace />} />
+              <Route path="*"                         element={<Navigate to="/counsellorportal/counsellor/caseload" replace />} />
             </Routes>
           </Layout>
           </CounsellorProvider>
@@ -98,7 +98,7 @@ export default function App() {
       } />
 
       {/* Admin */}
-      <Route path="/teaportal/admin/*" element={
+      <Route path="/counsellorportal/admin/*" element={
         <ProtectedRoute roles={['admin']}>
           <Layout>
             <Routes>
@@ -109,7 +109,7 @@ export default function App() {
               <Route path="disclosures" element={<AdminDisclosures />} />
               <Route path="reports"     element={<AdminReports />} />
               <Route path="export"      element={<ExportData />} />
-              <Route path="*"           element={<Navigate to="/teaportal/admin/overview" replace />} />
+              <Route path="*"           element={<Navigate to="/counsellorportal/admin/overview" replace />} />
             </Routes>
           </Layout>
         </ProtectedRoute>

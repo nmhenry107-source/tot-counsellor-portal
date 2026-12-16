@@ -76,7 +76,7 @@ export default function AdminDashboard() {
           </div>
           {schools.length === 0 ? (
             <div className="px-5 py-8 text-sm text-center" style={{ color: '#a0998f' }}>
-              No schools yet. <button className="underline" style={{ color: '#e8683c' }} onClick={() => navigate('/teaportal/admin/schools')}>Add a school →</button>
+              No schools yet. <button className="underline" style={{ color: '#e8683c' }} onClick={() => navigate('/counsellorportal/admin/schools')}>Add a school →</button>
             </div>
           ) : (
             <table className="w-full text-sm">
@@ -93,7 +93,7 @@ export default function AdminDashboard() {
                     key={s.id}
                     style={{ borderBottom: i < schools.length - 1 ? '1px solid #e8e3dd' : 'none' }}
                     className="hover:bg-tot-mist transition-colors cursor-pointer"
-                    onClick={() => navigate('/teaportal/admin/schools')}
+                    onClick={() => navigate('/counsellorportal/admin/schools')}
                   >
                     <td className="px-4 py-3">
                       <div className="font-semibold text-sm" style={{ color: '#2d3d26' }}>{s.name}</div>
@@ -121,10 +121,10 @@ export default function AdminDashboard() {
             </h2>
             <div className="space-y-2">
               {[
-                ['Add a new school',       '/teaportal/admin/schools'],
-                ['Invite a counsellor',    '/teaportal/admin/counsellors'],
-                ['View recruitment',       '/teaportal/admin/recruitment'],
-                ['View disclosures',       '/teaportal/admin/disclosures'],
+                ['Add a new school',       '/counsellorportal/admin/schools'],
+                ['Invite a counsellor',    '/counsellorportal/admin/counsellors'],
+                ['View recruitment',       '/counsellorportal/admin/recruitment'],
+                ['View disclosures',       '/counsellorportal/admin/disclosures'],
               ].map(([label, path]) => (
                 <button
                   key={label}

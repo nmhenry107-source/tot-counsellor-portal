@@ -44,7 +44,7 @@ export default function AssessmentResults() {
   return (
     <div>
       <div className="breadcrumb">
-        <Link to="/teaportal/counsellor/assessments">Assessments</Link>
+        <Link to="/counsellorportal/counsellor/assessments">Assessments</Link>
         <span>/</span>
         <span style={{ color: '#3a3a3a' }}>Results</span>
       </div>

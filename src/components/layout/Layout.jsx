@@ -11,7 +11,7 @@ export default function Layout({ children }) {
           style={{ borderColor: '#e8e3dd', background: '#faf6f0', position: 'sticky', top: 0, zIndex: 10 }}
         >
           <img
-            src="/teaportal/tot-logo-sofa.webp"
+            src="/counsellorportal/tot-logo-sofa.webp"
             alt="Tea of Therapy"
             style={{ height: 44, width: 'auto', objectFit: 'contain' }}
             onError={e => { e.target.style.display = 'none' }}

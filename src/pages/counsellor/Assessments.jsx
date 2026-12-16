@@ -177,7 +177,7 @@ export default function Assessments() {
           className="btn-dark px-8 py-3"
           disabled={!canStart}
           style={!canStart ? { opacity: 0.4, cursor: 'not-allowed' } : {}}
-          onClick={() => navigate(`/teaportal/counsellor/assessments/${selectedChild}/questions?measure=${selected}`)}
+          onClick={() => navigate(`/counsellorportal/counsellor/assessments/${selectedChild}/questions?measure=${selected}`)}
         >
           {selectedChild ? `Start with ${selectedChild}` : 'Select a child to continue'}
         </button>

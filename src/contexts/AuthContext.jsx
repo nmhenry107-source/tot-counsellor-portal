@@ -225,7 +225,7 @@ export function AuthProvider({ children }) {
       return { error: null }
     }
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${window.location.origin}/teaportal/reset-password`,
+      redirectTo: `${window.location.origin}/counsellorportal/reset-password`,
     })
     return { error }
   }
