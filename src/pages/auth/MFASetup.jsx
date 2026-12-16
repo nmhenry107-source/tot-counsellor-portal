@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
+import QRCode from 'qrcode'
 import { useAuth } from '../../contexts/AuthContext'
 
 export default function MFASetup() {
@@ -9,9 +10,9 @@ export default function MFASetup() {
   const role      = location.state?.role
   const inputRef  = useRef(null)
 
-  const [qrSvg,    setQrSvg]    = useState('')
-  const [secret,   setSecret]   = useState('')
-  const [factorId, setFactorId] = useState('')
+  const [qrDataUrl, setQrDataUrl] = useState('')
+  const [secret,    setSecret]   = useState('')
+  const [factorId,  setFactorId] = useState('')
   const [showSecret, setShowSecret] = useState(false)
   const [code,     setCode]     = useState('')
   const [error,    setError]    = useState('')
@@ -19,12 +20,18 @@ export default function MFASetup() {
   const [enrolling, setEnrolling] = useState(true)
 
   useEffect(() => {
-    enrollMFA().then(({ data, error: err }) => {
+    enrollMFA().then(async ({ data, error: err }) => {
       setEnrolling(false)
       if (err) { setError('Could not start setup. Please go back and sign in again.'); return }
       setFactorId(data.id)
-      setQrSvg(data.totp?.qr_code || '')
       setSecret(data.totp?.secret || '')
+      const uri = data.totp?.uri
+      if (uri) {
+        try {
+          const url = await QRCode.toDataURL(uri, { width: 200, margin: 1, color: { dark: '#30072E', light: '#ffffff' } })
+          setQrDataUrl(url)
+        } catch {}
+      }
       setTimeout(() => inputRef.current?.focus(), 100)
     })
   }, [])
@@ -102,16 +109,12 @@ export default function MFASetup() {
                 <p className="text-xs mb-3" style={{ color: '#6a655f' }}>
                   Google Authenticator, Microsoft Authenticator, or Authy all work.
                 </p>
-                {qrSvg && (
+                {qrDataUrl && (
                   <div
                     className="flex justify-center rounded-2xl p-4 mb-2"
                     style={{ background: 'white', border: '1px solid #e8e0d4' }}
                   >
-                    {qrSvg.startsWith('<') ? (
-                      <div style={{ width: 200, height: 200 }} dangerouslySetInnerHTML={{ __html: qrSvg }} />
-                    ) : (
-                      <img src={qrSvg} alt="QR code" style={{ width: 200, height: 200 }} />
-                    )}
+                    <img src={qrDataUrl} alt="QR code for authenticator" style={{ width: 200, height: 200 }} />
                   </div>
                 )}
                 <div className="text-center">

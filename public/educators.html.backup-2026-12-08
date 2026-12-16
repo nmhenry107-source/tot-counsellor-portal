@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Schools — Tea of Therapy</title>
+  <meta name="description" content="Tea of Therapy embeds structured wellbeing into your school — counsellors, strategy, TEA Portal, and Ofsted-ready reporting. Book a free consultation today." />
+  <link rel="stylesheet" href="tot.css" />
+  <link rel="icon" href="favicon.svg" />
+  <style>
+    /* ── Educators hero ── */
+    .edu-hero {
+      background: linear-gradient(135deg, #7a9e65 0%, #9fbd84 60%, #c6d9b5 100%);
+    }
+
+    .edu-hero .page-hero-label { color: rgba(255,255,255,0.8); }
+    .edu-hero h1 { color: var(--white); }
+    .edu-hero h1 em { color: var(--cream); font-style: italic; }
+    .edu-hero .sub { color: rgba(255,255,255,0.75); }
+
+    /* ── Services section ── */
+    .services-section {
+      background: var(--cream);
+      padding: 96px 60px;
+    }
+
+    .services-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 72px;
+      align-items: flex-start;
+    }
+
+    /* ── Portal callout section ── */
+    .portal-callout {
+      background: var(--charcoal);
+      padding: 96px 60px;
+    }
+
+    .portal-callout-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .portal-callout .section-label { color: var(--sage-light); opacity: 0.8; }
+    .portal-callout .section-title { color: var(--white); }
+    .portal-callout .section-title em { color: var(--sage-light); }
+
+    .portal-bullet-list {
+      list-style: none;
+      margin: 24px 0 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .portal-bullet-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.75);
+    }
+
+    .portal-bullet-list li::before {
+      content: '✓';
+      width: 22px;
+      height: 22px;
+      background: var(--sage);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 1024px) {
+      .services-inner,
+      .portal-callout-inner,
+      .join-inner {
+        grid-template-columns: 1fr;
+        gap: 44px;
+      }
+      .services-section { padding: 72px 32px; }
+      .portal-callout { padding: 72px 32px; }
+    }
+
+    @media (max-width: 680px) {
+      .services-section { padding: 60px 20px; }
+      .portal-callout { padding: 60px 20px; }
+    }
+
+    /* ── My Tea Collection section ── */
+    .mytea-section {
+      background: var(--cream);
+      padding: 100px 60px;
+    }
+    .mytea-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 60px;
+    }
+    .mytea-header {
+      text-align: center;
+    }
+    /* Covers image */
+    .mytea-covers {
+      width: 100%;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 16px 60px rgba(58,58,58,0.12);
+    }
+    .covers-img {
+      width: 100%;
+      display: block;
+      border-radius: 24px;
+    }
+    /* Topics chips */
+    .mytea-topics { text-align: center; }
+    .topics-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--sage-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin-bottom: 16px;
+    }
+    .topics-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+    .topic-chip {
+      display: inline-block;
+      padding: 7px 18px;
+      border-radius: 100px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #fff;
+    }
+    .chip-teal    { background: #009688; }
+    .chip-purple  { background: #7c4d8a; }
+    .chip-green   { background: #4a6340; }
+    .chip-red     { background: #c0392b; }
+    .chip-blue    { background: #3a7abf; }
+    .chip-pink    { background: #e07da0; }
+    .chip-olive   { background: #5a6e2a; }
+    .chip-orange  { background: #d4622e; }
+    .chip-coral   { background: #e05a3a; }
+    /* Preview row */
+    .mytea-preview-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: center;
+    }
+    .mytea-preview-imgs {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .preview-img {
+      width: 100%;
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(58,58,58,0.12);
+      display: block;
+    }
+    .mytea-preview-text {
+      text-align: center;
+    }
+    .mytea-preview-text h3 {
+      font-size: 1.55rem;
+      color: var(--charcoal);
+      margin-bottom: 14px;
+    }
+    .mytea-preview-text > p {
+      color: var(--warm-dark);
+      font-size: 0.97rem;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+    .mytea-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 22px;
+      align-items: center;
+    }
+    .mytea-list li {
+      font-size: 0.93rem;
+      color: var(--charcoal);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .mytea-use-note {
+      background: rgba(159,189,132,0.15);
+      border-left: 3px solid var(--sage-dark);
+      padding: 14px 18px;
+      border-radius: 0 10px 10px 0;
+      font-size: 0.88rem;
+      color: var(--charcoal);
+      font-style: italic;
+      line-height: 1.6;
+      text-align: left;
+    }
+    /* CTA cards row */
+    .mytea-cta-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .mytea-cta-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 32px 28px;
+      border: 1px solid rgba(159,189,132,0.25);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .mytea-cta-card.featured-cta {
+      background: var(--sage-dark);
+      border-color: var(--sage-dark);
+    }
+    .cta-card-icon { font-size: 2rem; }
+    .mytea-cta-card h4 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--charcoal);
+      margin: 0;
+    }
+    .mytea-cta-card.featured-cta h4 { color: #fff; }
+    .mytea-cta-card p {
+      font-size: 0.86rem;
+      color: var(--warm-dark);
+      line-height: 1.6;
+      margin: 0;
+      flex: 1;
+    }
+    .mytea-cta-card.featured-cta p { color: rgba(255,255,255,0.8); }
+    .mytea-btn {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 11px 22px;
+      border-radius: 100px;
+      background: var(--cream);
+      color: var(--charcoal);
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1.5px solid rgba(159,189,132,0.4);
+      transition: background 0.2s, border-color 0.2s;
+      align-self: flex-start;
+    }
+    .mytea-btn:hover { background: #e8f0e0; border-color: var(--sage-dark); }
+    .mytea-btn-primary {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 11px 22px;
+      border-radius: 100px;
+      background: #fff;
+      color: var(--sage-dark);
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+      align-self: flex-start;
+    }
+    .mytea-btn-primary:hover { background: #f0f7e8; transform: translateX(2px); }
+
+    @media (max-width: 1024px) {
+      .mytea-preview-row { grid-template-columns: 1fr; gap: 36px; }
+      .mytea-cta-row { grid-template-columns: 1fr; }
+      .mytea-section { padding: 72px 32px; }
+    }
+    @media (max-width: 680px) {
+      .mytea-section { padding: 60px 20px; }
+      .mytea-inner { gap: 40px; }
+    }
+
+    /* ── Colouring book banner ── */
+    .book-banner {
+      background: linear-gradient(135deg, var(--cream) 0%, #f5ede8 100%);
+      border-top: 1px solid rgba(159,189,132,0.2);
+      border-bottom: 1px solid rgba(159,189,132,0.2);
+      padding: 48px 60px;
+    }
+    .book-banner-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .book-banner-emoji { font-size: 3.2rem; flex-shrink: 0; }
+    .book-banner-text { flex: 1; }
+    .book-banner-label {
+      display: inline-block;
+      background: var(--sage-dark);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 12px;
+      border-radius: 100px;
+      margin-bottom: 8px;
+    }
+    .book-banner-text h3 { font-size: 1.3rem; color: var(--charcoal); margin-bottom: 6px; }
+    .book-banner-text p { font-size: 0.88rem; color: var(--warm-dark); line-height: 1.6; margin: 0; max-width: 520px; }
+    .book-banner-btn {
+      display: inline-block;
+      background: #FF9900;
+      color: #111;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 13px 26px;
+      border-radius: 100px;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 16px rgba(255,153,0,0.3);
+    }
+    .book-banner-btn:hover { background: #e68a00; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,153,0,0.35); }
+    @media (max-width: 768px) {
+      .book-banner { padding: 40px 32px; }
+      .book-banner-inner { flex-wrap: wrap; gap: 20px; }
+    }
+    @media (max-width: 480px) {
+      .book-banner { padding: 36px 20px; }
+      .book-banner-emoji { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Navigation ─────────────────────────────────────────────── -->
+<nav id="site-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">Tea of <span>Therapy</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="educators.html">For Schools</a></li>
+      <li><a href="children.html">For Parents</a></li>
+      <li><a href="counsellors.html">For Counsellors</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="/teaportal/login" class="nav-cta" style="margin-right:8px;background:transparent;color:var(--sage-dark);border:1.5px solid var(--sage-dark);">Log in</a><a href="contact.html" class="nav-cta">Get in Touch</a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ── Mobile Menu ─────────────────────────────────────────────── -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html#about">About</a>
+  <a href="educators.html">For Schools</a>
+  <a href="children.html">For Parents</a>
+  <a href="counsellors.html">For Counsellors</a>
+  <a href="contact.html">Contact</a>
+  <a href="/teaportal/login" class="mobile-cta" style="background:transparent;color:var(--sage-dark);border:1.5px solid var(--sage-dark);">Log in</a><a href="contact.html" class="mobile-cta">Get in Touch</a>
+</div>
+
+<!-- ── Page Hero ─────────────────────────────────────────────────── -->
+<div class="page-hero edu-hero">
+  <div style="max-width:1240px; margin:0 auto; width:100%; display:flex; align-items:center; gap:60px;">
+    <div style="flex:1; min-width:0;">
+      <span class="page-hero-label">For Schools</span>
+      <h1>Your students' mental health, <em>held by someone who's already in the room</em></h1>
+      <p class="sub">Rising absences. School refusal. Behaviour that leaves staff stretched thin. You already know the need is there — what you need is someone qualified, embedded, and consistent to hold it. We become your school's in-house social and emotional therapist, working inside your school, not parachuted in for a term and gone.</p>
+      <div class="page-hero-actions">
+        <button onclick="document.getElementById('consultModal').classList.add('open')" class="btn-primary">Book a consultation &rarr;</button>
+        <a href="contact.html" class="btn-ghost">Get in touch</a>
+      </div>
+    </div>
+    <div style="flex-shrink:0; width:420px; max-width:40%;">
+      <img src="school-refusal.png" alt="Child holding school bag at a doorway" style="width:100%; border-radius:24px; display:block; box-shadow:0 24px 64px rgba(0,0,0,0.18); object-fit:cover; aspect-ratio:1/1;" loading="eager" />
+    </div>
+  </div>
+</div>
+<style>
+  @media (max-width: 900px) {
+    .edu-hero > div { flex-direction: column !important; }
+    .edu-hero > div > div:last-child { width: 100% !important; max-width: 100% !important; }
+  }
+</style>
+
+<!-- ── Client Logos ─────────────────────────────────────────────── -->
+<div class="clients-section">
+  <p class="clients-label">Schools we work with</p>
+  <div class="clients-track-wrap">
+    <div class="clients-track">
+      <div class="client-logo accent-sage"><span class="logo-name">The Sydney Russell School</span><span class="logo-type">Secondary</span></div>
+      <div class="client-logo"><span class="logo-name">Vicarage Primary</span><span class="logo-type">Primary</span></div>
+      <div class="client-logo accent-coral"><span class="logo-name">Holy Trinity CE Primary</span><span class="logo-type">Primary</span></div>
+      <div class="client-logo accent-gold"><span class="logo-name">St Ann's CoE Primary</span><span class="logo-type">Primary</span></div>
+      <div class="client-logo accent-sage"><span class="logo-name">St Michael's CE Primary</span><span class="logo-type">Primary</span></div>
+      <div class="client-logo"><span class="logo-name">Tollgate Primary</span><span class="logo-type">Primary</span></div>
+      <div class="client-logo accent-coral"><span class="logo-name">Meridian Angel Primary</span><span class="logo-type">Primary</span></div>
+      <div class="client-logo accent-gold"><span class="logo-name">East Bergholt High School</span><span class="logo-type">Secondary</span></div>
+      <div class="client-logo accent-sage"><span class="logo-name">Gallions Primary School</span><span class="logo-type">Primary</span></div>
+      <div class="client-logo"><span class="logo-name">St Joseph's Catholic School</span><span class="logo-type">Secondary</span></div>
+      <div class="client-logo accent-coral"><span class="logo-name">St Joseph's Catholic Primary</span><span class="logo-type">Primary</span></div>
+      <div class="client-logo accent-gold"><span class="logo-name">Our Lady of Victories</span><span class="logo-type">Primary</span></div>
+      <div class="client-logo accent-sage"><span class="logo-name">New City Primary School</span><span class="logo-type">Primary</span></div>
+      <div class="client-logo"><span class="logo-name">Monega Primary School</span><span class="logo-type">Primary</span></div>
+      <div class="client-logo accent-coral"><span class="logo-name">Ravenscroft Primary</span><span class="logo-type">Primary</span></div>
+      <div class="client-logo accent-gold"><span class="logo-name">Boleyn Trust</span><span class="logo-type">Trust</span></div>
+      <div class="client-logo accent-sage"><span class="logo-name">The Sydney Russell School</span><span class="logo-type">Secondary</span></div>
+      <div class="client-logo"><span class="logo-name">Vicarage Primary</span><span class="logo-type">Primary</span></div>
+      <div class="client-logo accent-coral"><span class="logo-name">Holy Trinity CE Primary</span><span class="logo-type">Primary</span></div>
+      <div class="client-logo accent-gold"><span class="logo-name">St Ann's CoE Primary</span><span class="logo-type">Primary</span></div>
+      <div class="client-logo accent-sage"><span class="logo-name">St Michael's CE Primary</span><span class="logo-type">Primary</span></div>
+      <div class="client-logo"><span class="logo-name">Tollgate Primary</span><span class="logo-type">Primary</span></div>
+      <div class="client-logo accent-coral"><span class="logo-name">Meridian Angel Primary</span><span class="logo-type">Primary</span></div>
+      <div class="client-logo accent-gold"><span class="logo-name">East Bergholt High School</span><span class="logo-type">Secondary</span></div>
+      <div class="client-logo accent-sage"><span class="logo-name">Gallions Primary School</span><span class="logo-type">Primary</span></div>
+      <div class="client-logo"><span class="logo-name">St Joseph's Catholic School</span><span class="logo-type">Secondary</span></div>
+      <div class="client-logo accent-coral"><span class="logo-name">St Joseph's Catholic Primary</span><span class="logo-type">Primary</span></div>
+      <div class="client-logo accent-gold"><span class="logo-name">Our Lady of Victories</span><span class="logo-type">Primary</span></div>
+      <div class="client-logo accent-sage"><span class="logo-name">New City Primary School</span><span class="logo-type">Primary</span></div>
+      <div class="client-logo"><span class="logo-name">Monega Primary School</span><span class="logo-type">Primary</span></div>
+      <div class="client-logo accent-coral"><span class="logo-name">Ravenscroft Primary</span><span class="logo-type">Primary</span></div>
+      <div class="client-logo accent-gold"><span class="logo-name">Boleyn Trust</span><span class="logo-type">Trust</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Services Section ───────────────────────────────────────── -->
+<section class="services-section">
+  <div class="services-inner">
+    <div>
+      <span class="section-label reveal">What We Provide</span>
+      <h2 class="section-title reveal">Comprehensive wellbeing <em>for your whole school</em></h2>
+      <p class="section-sub reveal">We provide a qualified therapist who works with children and young people aged 5–18 — embedded in your school, familiar to your students, and part of your community.</p>
+
+      <ul class="feat-list">
+        <li class="feat-item reveal">
+          <div class="feat-icon">🧠</div>
+          <div class="feat-text">
+            <h4>An embedded qualified therapist — in your school</h4>
+            <p>Not a drop-in. Not a rota. One consistent, qualified therapist working regularly in your school so students build real trust.</p>
+          </div>
+        </li>
+        <li class="feat-item reveal">
+          <div class="feat-icon">🎨</div>
+          <div class="feat-text">
+            <h4>Talking and creative therapy for ages 5–18</h4>
+            <p>We work with primary-age children through to sixth form, using approaches that meet each child where they are.</p>
+          </div>
+        </li>
+        <li class="feat-item reveal">
+          <div class="feat-icon">💬</div>
+          <div class="feat-text">
+            <h4>Anxiety, low mood, behaviour, and school refusal</h4>
+            <p>The issues your staff are seeing every day — we're trained to work with them, so your teachers don't have to carry it alone.</p>
+          </div>
+        </li>
+        <li class="feat-item reveal">
+          <div class="feat-icon">🤝</div>
+          <div class="feat-text">
+            <h4>Bullying and peer relationship support</h4>
+            <p>Supporting students navigating social difficulty, friendship breakdowns, and the emotional weight of being excluded or targeted.</p>
+          </div>
+        </li>
+        <li class="feat-item reveal">
+          <div class="feat-icon">👨‍👩‍👧</div>
+          <div class="feat-text">
+            <h4>Family therapeutic support</h4>
+            <p>Where appropriate, we bring families into the work — helping parents understand what their child is experiencing and how to support them at home.</p>
+          </div>
+        </li>
+        <li class="feat-item reveal">
+          <div class="feat-icon">🛡️</div>
+          <div class="feat-text">
+            <h4>Safeguarding-first, always</h4>
+            <p>Every practitioner is DBS-checked, trained in safeguarding, and works within your school's existing framework — escalating when it matters.</p>
+          </div>
+        </li>
+      </ul>
+
+      <div class="reveal">
+        <button onclick="document.getElementById('consultModal').classList.add('open')" class="btn-primary">Book a school consultation &rarr;</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="reveal" style="margin-bottom:28px;">
+        <img src="classroom-primary-blue.png" alt="Primary school children with hands raised in class" style="width:100%; border-radius:20px; display:block; object-fit:cover; aspect-ratio:4/3;" loading="lazy" />
+      </div>
+      <div class="quote-card reveal">
+        <blockquote>"Having Tea of Therapy embedded in our school has genuinely changed the culture. Students feel safer, staff feel supported, and we have the data to prove it works. I wouldn't go back to how things were."</blockquote>
+        <div class="quote-attr">— Head of Wellbeing, East London School</div>
+      </div>
+      <div class="mini-stats reveal">
+        <div class="mini-stat">
+          <span class="mini-stat-num">94%</span>
+          <span class="mini-stat-label">of students report feeling better after sessions</span>
+        </div>
+        <div class="mini-stat">
+          <span class="mini-stat-num">3&times;</span>
+          <span class="mini-stat-label">faster referral-to-session time vs NHS CAMHS</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── How We Work ────────────────────────────────────────────── -->
+<section class="portal-callout">
+  <div style="max-width:1240px; margin:0 auto;display:flex;gap:72px;align-items:center;">
+    <div style="flex:1;min-width:0;">
+    <span class="section-label reveal" style="color:var(--sage-light);opacity:0.8;">How It Works</span>
+    <h2 class="section-title reveal" style="color:var(--white);max-width:680px;">How we work <em>with your school</em></h2>
+    <p class="section-sub reveal" style="color:rgba(255,255,255,0.6);max-width:640px;">Every school is different. We take time to understand yours before we place anyone in it.</p>
+
+    <div style="margin-top:40px;display:flex;flex-direction:column;gap:28px;max-width:680px;">
+      <div class="reveal" style="display:flex;align-items:flex-start;gap:20px;">
+        <div style="min-width:40px;height:40px;background:var(--sage);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:1.05rem;flex-shrink:0;">1</div>
+        <div>
+          <h4 style="color:#fff;margin:0 0 6px;font-size:1.05rem;">We meet, listen, and understand your school</h4>
+          <p style="color:rgba(255,255,255,0.65);margin:0;font-size:0.93rem;line-height:1.7;">A free consultation where we talk through your student need, current provision, and what you're hoping to change. No pressure, no pitch.</p>
+        </div>
+      </div>
+      <div class="reveal" style="display:flex;align-items:flex-start;gap:20px;">
+        <div style="min-width:40px;height:40px;background:var(--sage);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:1.05rem;flex-shrink:0;">2</div>
+        <div>
+          <h4 style="color:#fff;margin:0 0 6px;font-size:1.05rem;">We match you with the right therapist</h4>
+          <p style="color:rgba(255,255,255,0.65);margin:0;font-size:0.93rem;line-height:1.7;">We place a qualified therapist who fits your school's culture, student age range, and presenting needs — not just whoever is available.</p>
+        </div>
+      </div>
+      <div class="reveal" style="display:flex;align-items:flex-start;gap:20px;">
+        <div style="min-width:40px;height:40px;background:var(--sage);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:1.05rem;flex-shrink:0;">3</div>
+        <div>
+          <h4 style="color:#fff;margin:0 0 6px;font-size:1.05rem;">Your therapist becomes part of your school</h4>
+          <p style="color:rgba(255,255,255,0.65);margin:0;font-size:0.93rem;line-height:1.7;">They attend regularly, build relationships with staff, and see students consistently — so the support is real, not a gesture. We review with you termly and adjust as needs change.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal" style="margin-top:40px;">
+      <button onclick="document.getElementById('consultModal').classList.add('open')" class="btn-portal">Book a free consultation &rarr;</button>
+    </div>
+    </div>
+    <div class="reveal" style="flex-shrink:0;width:380px;max-width:38%;display:flex;align-items:center;">
+      <img src="library-group.png" alt="Students working together with support" style="width:100%;border-radius:20px;box-shadow:0 16px 56px rgba(0,0,0,0.3);object-fit:cover;aspect-ratio:3/4;" />
+    </div>
+  </div>
+</section>
+
+<!-- ── My Tea Collection ───────────────────────────────────────── -->
+<section class="mytea-section" id="my-tea">
+  <div class="mytea-inner">
+
+    <!-- Header -->
+    <div class="mytea-header reveal">
+      <span class="section-label" style="color:var(--sage-dark);">Group Workshops &amp; Activity Booklets</span>
+      <h2 class="section-title">The <em>My TEA</em> Collection</h2>
+      <p class="section-sub" style="max-width:660px; margin:0 auto;">15 beautifully designed activity booklets — packed with mindfulness colouring, journalling, cooking, interactive activities and more. Purpose-built to help learning mentors open conversations about mental health with children and young people.</p>
+    </div>
+
+    <!-- Magazine covers image -->
+    <div class="mytea-covers reveal">
+      <img src="mytea-covers.jpeg" alt="My Tea Collection — 15 magazine covers showing different mental health topics" class="covers-img" onerror="this.parentElement.style.display='none'" />
+    </div>
+
+    <!-- Topics grid -->
+    <div class="mytea-topics reveal">
+      <p class="topics-label">15 topics covered:</p>
+      <div class="topics-chips">
+        <span class="topic-chip chip-teal">Relationships</span>
+        <span class="topic-chip chip-purple">Anxiety</span>
+        <span class="topic-chip chip-green">Transition</span>
+        <span class="topic-chip chip-red">Abuse</span>
+        <span class="topic-chip chip-blue">Covid-19</span>
+        <span class="topic-chip chip-pink">Self-Love</span>
+        <span class="topic-chip chip-olive">Eating</span>
+        <span class="topic-chip chip-orange">Stress</span>
+        <span class="topic-chip chip-coral">Get Fit</span>
+        <span class="topic-chip chip-red">Anger</span>
+        <span class="topic-chip chip-purple">Depression</span>
+        <span class="topic-chip chip-teal">Bullying</span>
+        <span class="topic-chip chip-green">New Beginnings</span>
+        <span class="topic-chip chip-blue">Holidays</span>
+        <span class="topic-chip chip-olive">Reflection</span>
+      </div>
+    </div>
+
+    <!-- Preview + text two-col -->
+    <div class="mytea-preview-row">
+      <div class="mytea-preview-imgs reveal">
+        <img src="mytea-preview-1.jpeg" alt="My Tea booklet preview — body positivity activity page and word search" class="preview-img" onerror="this.style.display='none'" />
+        <img src="mytea-preview-2.jpeg" alt="My Tea booklet preview — eating disorder information spread" class="preview-img" onerror="this.style.display='none'" />
+      </div>
+      <div class="mytea-preview-text reveal">
+        <h3>Inside each booklet</h3>
+        <p>Each issue is themed around a specific mental health topic and filled with age-appropriate activities that spark conversation, build self-awareness, and reduce stigma.</p>
+        <ul class="mytea-list">
+          <li>🎨 Mindfulness colouring pages</li>
+          <li>📓 Guided journalling prompts</li>
+          <li>🍳 Nourishing cooking activities</li>
+          <li>🔍 Word searches &amp; quizzes</li>
+          <li>💬 Conversation starters</li>
+          <li>📚 Age-appropriate psychoeducation</li>
+        </ul>
+        <p class="mytea-use-note">Perfect for learning mentors, pastoral leads, and teachers to use in 1:1 sessions or small groups — no therapy training required.</p>
+      </div>
+    </div>
+
+    <!-- Bottom CTA cards -->
+    <div class="mytea-cta-row reveal">
+      <div class="mytea-cta-card">
+        <span class="cta-card-icon">📦</span>
+        <h4>Order the collection</h4>
+        <p>Get all 15 booklets for your school. Available in print and digital formats. Contact us to enquire about bulk pricing.</p>
+        <a href="contact.html" class="mytea-btn">Enquire now &rarr;</a>
+      </div>
+      <div class="mytea-cta-card featured-cta">
+        <span class="cta-card-icon">🎓</span>
+        <h4>Tailored workshops</h4>
+        <p>We can deliver bespoke My Tea workshops in your school — facilitated by our trained counsellors and tailored to your students' needs.</p>
+        <a href="contact.html" class="mytea-btn-primary">Book a workshop &rarr;</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── Colouring Book Banner ──────────────────────────────────── -->
+<div class="book-banner">
+  <div class="book-banner-inner reveal">
+    <div class="book-banner-emoji">🎨</div>
+    <div class="book-banner-text">
+      <span class="book-banner-label">Available on Amazon</span>
+      <h3>Our My TEA Colouring Book</h3>
+      <p>A therapeutic colouring book designed to help children explore their emotions. Perfect for home use — available for anyone to purchase directly from Amazon.</p>
+    </div>
+    <a href="https://amzn.eu/d/0aChn0KX" target="_blank" rel="noopener noreferrer" class="book-banner-btn">Buy on Amazon &rarr;</a>
+  </div>
+</div>
+
+<!-- ── THRIVE Audit ───────────────────────────────────────────── -->
+<section id="thrive-audit" style="background:var(--cream);padding:72px 60px;">
+  <div style="max-width:860px;margin:0 auto;">
+
+    <!-- Intro header -->
+    <div style="text-align:center;margin-bottom:48px;">
+      <span class="section-label reveal" style="display:block;margin-bottom:12px;">Free 5-Minute Diagnostic</span>
+      <h2 class="section-title reveal">The <em>THRIVE</em> Audit</h2>
+      <p class="section-sub reveal" style="max-width:600px;margin:0 auto;">Where does your school stand on student mental health support? Rate each statement and get a personalised results report across all six THRIVE pillars — instantly.</p>
+    </div>
+
+    <!-- Progress -->
+    <div class="ta-audit-progress" id="taAuditProgress">
+      <div class="ta-progress-track"><div class="ta-progress-fill" id="taProgressFill" style="width:0%"></div></div>
+      <div class="ta-progress-label">
+        <span id="taProgressText">Pillar 1 of 6</span>
+        <span id="taProgressPct">0% complete</span>
+      </div>
+    </div>
+
+    <!-- PILLAR T -->
+    <div class="ta-pillar-block ta-active" data-pillar="0">
+      <div class="ta-pillar-header"><div class="ta-pillar-badge">T</div><div><h3 style="font-size:1.1rem;color:var(--charcoal);margin:0 0 2px;">Thoughtful Leadership</h3><p style="font-size:0.83rem;color:var(--warm-dark);margin:0;">Rate each statement: 0 (Never) → 4 (Always)</p></div></div>
+      <div class="ta-question-group">
+        <div class="ta-question-item" data-pillar="0" data-q="0"><p class="ta-question-text">We have a clearly defined counselling and mental health strategy.</p><div class="ta-rating-scale"><button class="ta-rating-btn" data-val="0"><span class="ta-rn">0</span><span class="ta-rw">Never</span></button><button class="ta-rating-btn" data-val="1"><span class="ta-rn">1</span><span class="ta-rw">Rarely</span></button><button class="ta-rating-btn" data-val="2"><span class="ta-rn">2</span><span class="ta-rw">Sometimes</span></button><button class="ta-rating-btn" data-val="3"><span class="ta-rn">3</span><span class="ta-rw">Often</span></button><button class="ta-rating-btn" data-val="4"><span class="ta-rn">4</span><span class="ta-rw">Always</span></button></div></div>
+        <div class="ta-question-item" data-pillar="0" data-q="1"><p class="ta-question-text">Senior leadership understands the role and impact of school counselling.</p><div class="ta-rating-scale"><button class="ta-rating-btn" data-val="0"><span class="ta-rn">0</span><span class="ta-rw">Never</span></button><button class="ta-rating-btn" data-val="1"><span class="ta-rn">1</span><span class="ta-rw">Rarely</span></button><button class="ta-rating-btn" data-val="2"><span class="ta-rn">2</span><span class="ta-rw">Sometimes</span></button><button class="ta-rating-btn" data-val="3"><span class="ta-rn">3</span><span class="ta-rw">Often</span></button><button class="ta-rating-btn" data-val="4"><span class="ta-rn">4</span><span class="ta-rw">Always</span></button></div></div>
+        <div class="ta-question-item" data-pillar="0" data-q="2"><p class="ta-question-text">There is clear ownership of counselling provision (e.g. DSL / wellbeing lead).</p><div class="ta-rating-scale"><button class="ta-rating-btn" data-val="0"><span class="ta-rn">0</span><span class="ta-rw">Never</span></button><button class="ta-rating-btn" data-val="1"><span class="ta-rn">1</span><span class="ta-rw">Rarely</span></button><button class="ta-rating-btn" data-val="2"><span class="ta-rn">2</span><span class="ta-rw">Sometimes</span></button><button class="ta-rating-btn" data-val="3"><span class="ta-rn">3</span><span class="ta-rw">Often</span></button><button class="ta-rating-btn" data-val="4"><span class="ta-rn">4</span><span class="ta-rw">Always</span></button></div></div>
+        <div class="ta-question-item" data-pillar="0" data-q="3"><p class="ta-question-text">Counselling is included in safeguarding and school improvement discussions.</p><div class="ta-rating-scale"><button class="ta-rating-btn" data-val="0"><span class="ta-rn">0</span><span class="ta-rw">Never</span></button><button class="ta-rating-btn" data-val="1"><span class="ta-rn">1</span><span class="ta-rw">Rarely</span></button><button class="ta-rating-btn" data-val="2"><span class="ta-rn">2</span><span class="ta-rw">Sometimes</span></button><button class="ta-rating-btn" data-val="3"><span class="ta-rn">3</span><span class="ta-rw">Often</span></button><button class="ta-rating-btn" data-val="4"><span class="ta-rn">4</span><span class="ta-rw">Always</span></button></div></div>
+      </div>
+      <div class="ta-pillar-nav"><span></span><button class="ta-btn-next" onclick="taNext(0)">Next: Healthy Environment &rarr;</button></div>
+    </div>
+
+    <!-- PILLAR H -->
+    <div class="ta-pillar-block" data-pillar="1">
+      <div class="ta-pillar-header"><div class="ta-pillar-badge">H</div><div><h3 style="font-size:1.1rem;color:var(--charcoal);margin:0 0 2px;">Healthy Environment</h3><p style="font-size:0.83rem;color:var(--warm-dark);margin:0;">Rate each statement: 0 (Never) → 4 (Always)</p></div></div>
+      <div class="ta-question-group">
+        <div class="ta-question-item" data-pillar="1" data-q="0"><p class="ta-question-text">Students know what counselling support is available and how to access it.</p><div class="ta-rating-scale"><button class="ta-rating-btn" data-val="0"><span class="ta-rn">0</span><span class="ta-rw">Never</span></button><button class="ta-rating-btn" data-val="1"><span class="ta-rn">1</span><span class="ta-rw">Rarely</span></button><button class="ta-rating-btn" data-val="2"><span class="ta-rn">2</span><span class="ta-rw">Sometimes</span></button><button class="ta-rating-btn" data-val="3"><span class="ta-rn">3</span><span class="ta-rw">Often</span></button><button class="ta-rating-btn" data-val="4"><span class="ta-rn">4</span><span class="ta-rw">Always</span></button></div></div>
+        <div class="ta-question-item" data-pillar="1" data-q="1"><p class="ta-question-text">There is a safe, confidential space available for counselling sessions.</p><div class="ta-rating-scale"><button class="ta-rating-btn" data-val="0"><span class="ta-rn">0</span><span class="ta-rw">Never</span></button><button class="ta-rating-btn" data-val="1"><span class="ta-rn">1</span><span class="ta-rw">Rarely</span></button><button class="ta-rating-btn" data-val="2"><span class="ta-rn">2</span><span class="ta-rw">Sometimes</span></button><button class="ta-rating-btn" data-val="3"><span class="ta-rn">3</span><span class="ta-rw">Often</span></button><button class="ta-rating-btn" data-val="4"><span class="ta-rn">4</span><span class="ta-rw">Always</span></button></div></div>
+        <div class="ta-question-item" data-pillar="1" data-q="2"><p class="ta-question-text">Mental health support is normalised across the school.</p><div class="ta-rating-scale"><button class="ta-rating-btn" data-val="0"><span class="ta-rn">0</span><span class="ta-rw">Never</span></button><button class="ta-rating-btn" data-val="1"><span class="ta-rn">1</span><span class="ta-rw">Rarely</span></button><button class="ta-rating-btn" data-val="2"><span class="ta-rn">2</span><span class="ta-rw">Sometimes</span></button><button class="ta-rating-btn" data-val="3"><span class="ta-rn">3</span><span class="ta-rw">Often</span></button><button class="ta-rating-btn" data-val="4"><span class="ta-rn">4</span><span class="ta-rw">Always</span></button></div></div>
+        <div class="ta-question-item" data-pillar="1" data-q="3"><p class="ta-question-text">Students feel comfortable seeking help without stigma.</p><div class="ta-rating-scale"><button class="ta-rating-btn" data-val="0"><span class="ta-rn">0</span><span class="ta-rw">Never</span></button><button class="ta-rating-btn" data-val="1"><span class="ta-rn">1</span><span class="ta-rw">Rarely</span></button><button class="ta-rating-btn" data-val="2"><span class="ta-rn">2</span><span class="ta-rw">Sometimes</span></button><button class="ta-rating-btn" data-val="3"><span class="ta-rn">3</span><span class="ta-rw">Often</span></button><button class="ta-rating-btn" data-val="4"><span class="ta-rn">4</span><span class="ta-rw">Always</span></button></div></div>
+      </div>
+      <div class="ta-pillar-nav"><button class="ta-btn-back" onclick="taPrev(1)">&larr; Back</button><button class="ta-btn-next" onclick="taNext(1)">Next: Relationships &amp; Referrals &rarr;</button></div>
+    </div>
+
+    <!-- PILLAR R -->
+    <div class="ta-pillar-block" data-pillar="2">
+      <div class="ta-pillar-header"><div class="ta-pillar-badge">R</div><div><h3 style="font-size:1.1rem;color:var(--charcoal);margin:0 0 2px;">Relationships &amp; Referral Pathways</h3><p style="font-size:0.83rem;color:var(--warm-dark);margin:0;">Rate each statement: 0 (Never) → 4 (Always)</p></div></div>
+      <div class="ta-question-group">
+        <div class="ta-question-item" data-pillar="2" data-q="0"><p class="ta-question-text">Staff know how to identify students who may need support.</p><div class="ta-rating-scale"><button class="ta-rating-btn" data-val="0"><span class="ta-rn">0</span><span class="ta-rw">Never</span></button><button class="ta-rating-btn" data-val="1"><span class="ta-rn">1</span><span class="ta-rw">Rarely</span></button><button class="ta-rating-btn" data-val="2"><span class="ta-rn">2</span><span class="ta-rw">Sometimes</span></button><button class="ta-rating-btn" data-val="3"><span class="ta-rn">3</span><span class="ta-rw">Often</span></button><button class="ta-rating-btn" data-val="4"><span class="ta-rn">4</span><span class="ta-rw">Always</span></button></div></div>
+        <div class="ta-question-item" data-pillar="2" data-q="1"><p class="ta-question-text">There is a clear and consistent referral process into counselling.</p><div class="ta-rating-scale"><button class="ta-rating-btn" data-val="0"><span class="ta-rn">0</span><span class="ta-rw">Never</span></button><button class="ta-rating-btn" data-val="1"><span class="ta-rn">1</span><span class="ta-rw">Rarely</span></button><button class="ta-rating-btn" data-val="2"><span class="ta-rn">2</span><span class="ta-rw">Sometimes</span></button><button class="ta-rating-btn" data-val="3"><span class="ta-rn">3</span><span class="ta-rw">Often</span></button><button class="ta-rating-btn" data-val="4"><span class="ta-rn">4</span><span class="ta-rw">Always</span></button></div></div>
+        <div class="ta-question-item" data-pillar="2" data-q="2"><p class="ta-question-text">Students can self-refer where appropriate.</p><div class="ta-rating-scale"><button class="ta-rating-btn" data-val="0"><span class="ta-rn">0</span><span class="ta-rw">Never</span></button><button class="ta-rating-btn" data-val="1"><span class="ta-rn">1</span><span class="ta-rw">Rarely</span></button><button class="ta-rating-btn" data-val="2"><span class="ta-rn">2</span><span class="ta-rw">Sometimes</span></button><button class="ta-rating-btn" data-val="3"><span class="ta-rn">3</span><span class="ta-rw">Often</span></button><button class="ta-rating-btn" data-val="4"><span class="ta-rn">4</span><span class="ta-rw">Always</span></button></div></div>
+        <div class="ta-question-item" data-pillar="2" data-q="3"><p class="ta-question-text">Parents are appropriately involved and informed when needed.</p><div class="ta-rating-scale"><button class="ta-rating-btn" data-val="0"><span class="ta-rn">0</span><span class="ta-rw">Never</span></button><button class="ta-rating-btn" data-val="1"><span class="ta-rn">1</span><span class="ta-rw">Rarely</span></button><button class="ta-rating-btn" data-val="2"><span class="ta-rn">2</span><span class="ta-rw">Sometimes</span></button><button class="ta-rating-btn" data-val="3"><span class="ta-rn">3</span><span class="ta-rw">Often</span></button><button class="ta-rating-btn" data-val="4"><span class="ta-rn">4</span><span class="ta-rw">Always</span></button></div></div>
+      </div>
+      <div class="ta-pillar-nav"><button class="ta-btn-back" onclick="taPrev(2)">&larr; Back</button><button class="ta-btn-next" onclick="taNext(2)">Next: Intentional Curriculum &rarr;</button></div>
+    </div>
+
+    <!-- PILLAR I -->
+    <div class="ta-pillar-block" data-pillar="3">
+      <div class="ta-pillar-header"><div class="ta-pillar-badge">I</div><div><h3 style="font-size:1.1rem;color:var(--charcoal);margin:0 0 2px;">Intentional Curriculum</h3><p style="font-size:0.83rem;color:var(--warm-dark);margin:0;">Rate each statement: 0 (Never) → 4 (Always)</p></div></div>
+      <div class="ta-question-group">
+        <div class="ta-question-item" data-pillar="3" data-q="0"><p class="ta-question-text">Students are taught about mental health and when to seek support.</p><div class="ta-rating-scale"><button class="ta-rating-btn" data-val="0"><span class="ta-rn">0</span><span class="ta-rw">Never</span></button><button class="ta-rating-btn" data-val="1"><span class="ta-rn">1</span><span class="ta-rw">Rarely</span></button><button class="ta-rating-btn" data-val="2"><span class="ta-rn">2</span><span class="ta-rw">Sometimes</span></button><button class="ta-rating-btn" data-val="3"><span class="ta-rn">3</span><span class="ta-rw">Often</span></button><button class="ta-rating-btn" data-val="4"><span class="ta-rn">4</span><span class="ta-rw">Always</span></button></div></div>
+        <div class="ta-question-item" data-pillar="3" data-q="1"><p class="ta-question-text">PSHE / wellbeing lessons link directly to available counselling support.</p><div class="ta-rating-scale"><button class="ta-rating-btn" data-val="0"><span class="ta-rn">0</span><span class="ta-rw">Never</span></button><button class="ta-rating-btn" data-val="1"><span class="ta-rn">1</span><span class="ta-rw">Rarely</span></button><button class="ta-rating-btn" data-val="2"><span class="ta-rn">2</span><span class="ta-rw">Sometimes</span></button><button class="ta-rating-btn" data-val="3"><span class="ta-rn">3</span><span class="ta-rw">Often</span></button><button class="ta-rating-btn" data-val="4"><span class="ta-rn">4</span><span class="ta-rw">Always</span></button></div></div>
+        <div class="ta-question-item" data-pillar="3" data-q="2"><p class="ta-question-text">Staff reinforce help-seeking behaviours in the classroom.</p><div class="ta-rating-scale"><button class="ta-rating-btn" data-val="0"><span class="ta-rn">0</span><span class="ta-rw">Never</span></button><button class="ta-rating-btn" data-val="1"><span class="ta-rn">1</span><span class="ta-rw">Rarely</span></button><button class="ta-rating-btn" data-val="2"><span class="ta-rn">2</span><span class="ta-rw">Sometimes</span></button><button class="ta-rating-btn" data-val="3"><span class="ta-rn">3</span><span class="ta-rw">Often</span></button><button class="ta-rating-btn" data-val="4"><span class="ta-rn">4</span><span class="ta-rw">Always</span></button></div></div>
+        <div class="ta-question-item" data-pillar="3" data-q="3"><p class="ta-question-text">Students understand what counselling is (and what it isn't).</p><div class="ta-rating-scale"><button class="ta-rating-btn" data-val="0"><span class="ta-rn">0</span><span class="ta-rw">Never</span></button><button class="ta-rating-btn" data-val="1"><span class="ta-rn">1</span><span class="ta-rw">Rarely</span></button><button class="ta-rating-btn" data-val="2"><span class="ta-rn">2</span><span class="ta-rw">Sometimes</span></button><button class="ta-rating-btn" data-val="3"><span class="ta-rn">3</span><span class="ta-rw">Often</span></button><button class="ta-rating-btn" data-val="4"><span class="ta-rn">4</span><span class="ta-rw">Always</span></button></div></div>
+      </div>
+      <div class="ta-pillar-nav"><button class="ta-btn-back" onclick="taPrev(3)">&larr; Back</button><button class="ta-btn-next" onclick="taNext(3)">Next: Vital Support Systems &rarr;</button></div>
+    </div>
+
+    <!-- PILLAR V -->
+    <div class="ta-pillar-block" data-pillar="4">
+      <div class="ta-pillar-header"><div class="ta-pillar-badge">V</div><div><h3 style="font-size:1.1rem;color:var(--charcoal);margin:0 0 2px;">Vital Support Systems</h3><p style="font-size:0.83rem;color:var(--warm-dark);margin:0;">Rate each statement: 0 (Never) → 4 (Always)</p></div></div>
+      <div class="ta-question-group">
+        <div class="ta-question-item" data-pillar="4" data-q="0"><p class="ta-question-text">Students can access support within a reasonable timeframe.</p><div class="ta-rating-scale"><button class="ta-rating-btn" data-val="0"><span class="ta-rn">0</span><span class="ta-rw">Never</span></button><button class="ta-rating-btn" data-val="1"><span class="ta-rn">1</span><span class="ta-rw">Rarely</span></button><button class="ta-rating-btn" data-val="2"><span class="ta-rn">2</span><span class="ta-rw">Sometimes</span></button><button class="ta-rating-btn" data-val="3"><span class="ta-rn">3</span><span class="ta-rw">Often</span></button><button class="ta-rating-btn" data-val="4"><span class="ta-rn">4</span><span class="ta-rw">Always</span></button></div></div>
+        <div class="ta-question-item" data-pillar="4" data-q="1"><p class="ta-question-text">There is a balance between early intervention and targeted support.</p><div class="ta-rating-scale"><button class="ta-rating-btn" data-val="0"><span class="ta-rn">0</span><span class="ta-rw">Never</span></button><button class="ta-rating-btn" data-val="1"><span class="ta-rn">1</span><span class="ta-rw">Rarely</span></button><button class="ta-rating-btn" data-val="2"><span class="ta-rn">2</span><span class="ta-rw">Sometimes</span></button><button class="ta-rating-btn" data-val="3"><span class="ta-rn">3</span><span class="ta-rw">Often</span></button><button class="ta-rating-btn" data-val="4"><span class="ta-rn">4</span><span class="ta-rw">Always</span></button></div></div>
+        <div class="ta-question-item" data-pillar="4" data-q="2"><p class="ta-question-text">Counsellors are integrated into the wider school system (not isolated).</p><div class="ta-rating-scale"><button class="ta-rating-btn" data-val="0"><span class="ta-rn">0</span><span class="ta-rw">Never</span></button><button class="ta-rating-btn" data-val="1"><span class="ta-rn">1</span><span class="ta-rw">Rarely</span></button><button class="ta-rating-btn" data-val="2"><span class="ta-rn">2</span><span class="ta-rw">Sometimes</span></button><button class="ta-rating-btn" data-val="3"><span class="ta-rn">3</span><span class="ta-rw">Often</span></button><button class="ta-rating-btn" data-val="4"><span class="ta-rn">4</span><span class="ta-rw">Always</span></button></div></div>
+        <div class="ta-question-item" data-pillar="4" data-q="3"><p class="ta-question-text">There is clarity on caseload, capacity, and delivery model.</p><div class="ta-rating-scale"><button class="ta-rating-btn" data-val="0"><span class="ta-rn">0</span><span class="ta-rw">Never</span></button><button class="ta-rating-btn" data-val="1"><span class="ta-rn">1</span><span class="ta-rw">Rarely</span></button><button class="ta-rating-btn" data-val="2"><span class="ta-rn">2</span><span class="ta-rw">Sometimes</span></button><button class="ta-rating-btn" data-val="3"><span class="ta-rn">3</span><span class="ta-rw">Often</span></button><button class="ta-rating-btn" data-val="4"><span class="ta-rn">4</span><span class="ta-rw">Always</span></button></div></div>
+      </div>
+      <div class="ta-pillar-nav"><button class="ta-btn-back" onclick="taPrev(4)">&larr; Back</button><button class="ta-btn-next" onclick="taNext(4)">Next: Evaluation &amp; Impact &rarr;</button></div>
+    </div>
+
+    <!-- PILLAR E -->
+    <div class="ta-pillar-block" data-pillar="5">
+      <div class="ta-pillar-header"><div class="ta-pillar-badge">E</div><div><h3 style="font-size:1.1rem;color:var(--charcoal);margin:0 0 2px;">Evaluation &amp; Impact</h3><p style="font-size:0.83rem;color:var(--warm-dark);margin:0;">Rate each statement: 0 (Never) → 4 (Always)</p></div></div>
+      <div class="ta-question-group">
+        <div class="ta-question-item" data-pillar="5" data-q="0"><p class="ta-question-text">We track outcomes of counselling support (not just attendance).</p><div class="ta-rating-scale"><button class="ta-rating-btn" data-val="0"><span class="ta-rn">0</span><span class="ta-rw">Never</span></button><button class="ta-rating-btn" data-val="1"><span class="ta-rn">1</span><span class="ta-rw">Rarely</span></button><button class="ta-rating-btn" data-val="2"><span class="ta-rn">2</span><span class="ta-rw">Sometimes</span></button><button class="ta-rating-btn" data-val="3"><span class="ta-rn">3</span><span class="ta-rw">Often</span></button><button class="ta-rating-btn" data-val="4"><span class="ta-rn">4</span><span class="ta-rw">Always</span></button></div></div>
+        <div class="ta-question-item" data-pillar="5" data-q="1"><p class="ta-question-text">Feedback is gathered from students accessing support.</p><div class="ta-rating-scale"><button class="ta-rating-btn" data-val="0"><span class="ta-rn">0</span><span class="ta-rw">Never</span></button><button class="ta-rating-btn" data-val="1"><span class="ta-rn">1</span><span class="ta-rw">Rarely</span></button><button class="ta-rating-btn" data-val="2"><span class="ta-rn">2</span><span class="ta-rw">Sometimes</span></button><button class="ta-rating-btn" data-val="3"><span class="ta-rn">3</span><span class="ta-rw">Often</span></button><button class="ta-rating-btn" data-val="4"><span class="ta-rn">4</span><span class="ta-rw">Always</span></button></div></div>
+        <div class="ta-question-item" data-pillar="5" data-q="2"><p class="ta-question-text">Data is used to improve provision and identify trends.</p><div class="ta-rating-scale"><button class="ta-rating-btn" data-val="0"><span class="ta-rn">0</span><span class="ta-rw">Never</span></button><button class="ta-rating-btn" data-val="1"><span class="ta-rn">1</span><span class="ta-rw">Rarely</span></button><button class="ta-rating-btn" data-val="2"><span class="ta-rn">2</span><span class="ta-rw">Sometimes</span></button><button class="ta-rating-btn" data-val="3"><span class="ta-rn">3</span><span class="ta-rw">Often</span></button><button class="ta-rating-btn" data-val="4"><span class="ta-rn">4</span><span class="ta-rw">Always</span></button></div></div>
+        <div class="ta-question-item" data-pillar="5" data-q="3"><p class="ta-question-text">Senior leadership receives regular updates on impact.</p><div class="ta-rating-scale"><button class="ta-rating-btn" data-val="0"><span class="ta-rn">0</span><span class="ta-rw">Never</span></button><button class="ta-rating-btn" data-val="1"><span class="ta-rn">1</span><span class="ta-rw">Rarely</span></button><button class="ta-rating-btn" data-val="2"><span class="ta-rn">2</span><span class="ta-rw">Sometimes</span></button><button class="ta-rating-btn" data-val="3"><span class="ta-rn">3</span><span class="ta-rw">Often</span></button><button class="ta-rating-btn" data-val="4"><span class="ta-rn">4</span><span class="ta-rw">Always</span></button></div></div>
+      </div>
+      <div class="ta-pillar-nav"><button class="ta-btn-back" onclick="taPrev(5)">&larr; Back</button><button class="ta-btn-next" onclick="taShowLead()">See My Results &rarr;</button></div>
+    </div>
+
+    <!-- Lead capture -->
+    <div id="ta-lead-capture" style="display:none;">
+      <div style="background:#fff;border-radius:24px;padding:44px 40px;box-shadow:0 8px 48px rgba(58,58,58,0.09);border:1px solid rgba(159,189,132,0.15);">
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--charcoal);margin:0 0 8px;">Almost there — where should we send your results?</h3>
+        <p style="font-size:0.9rem;color:var(--warm-dark);line-height:1.6;margin:0 0 24px;">Enter your details to receive your personalised THRIVE report. We'll never share your information.</p>
+        <form id="taLeadForm" style="display:flex;flex-direction:column;gap:14px;">
+          <div><label style="display:block;font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--charcoal);margin-bottom:6px;">Your name</label><input type="text" id="ta-lead-name" required placeholder="Nicole Henry" style="width:100%;padding:12px 16px;border:1.5px solid rgba(159,189,132,0.35);border-radius:10px;font-family:'DM Sans',sans-serif;font-size:0.95rem;background:var(--cream);box-sizing:border-box;" /></div>
+          <div><label style="display:block;font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--charcoal);margin-bottom:6px;">School name</label><input type="text" id="ta-lead-school" required placeholder="Hillside Primary School" style="width:100%;padding:12px 16px;border:1.5px solid rgba(159,189,132,0.35);border-radius:10px;font-family:'DM Sans',sans-serif;font-size:0.95rem;background:var(--cream);box-sizing:border-box;" /></div>
+          <div><label style="display:block;font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--charcoal);margin-bottom:6px;">Your role</label><input type="text" id="ta-lead-role" required placeholder="e.g. Headteacher, DSL, Wellbeing Lead" style="width:100%;padding:12px 16px;border:1.5px solid rgba(159,189,132,0.35);border-radius:10px;font-family:'DM Sans',sans-serif;font-size:0.95rem;background:var(--cream);box-sizing:border-box;" /></div>
+          <div><label style="display:block;font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--charcoal);margin-bottom:6px;">Email address</label><input type="email" id="ta-lead-email" required placeholder="nicole@school.org.uk" style="width:100%;padding:12px 16px;border:1.5px solid rgba(159,189,132,0.35);border-radius:10px;font-family:'DM Sans',sans-serif;font-size:0.95rem;background:var(--cream);box-sizing:border-box;" /></div>
+          <button type="submit" style="padding:15px;background:#2d3d26;color:#fff;border:none;border-radius:100px;font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;">Show My Results &rarr;</button>
+          <p style="font-size:0.73rem;color:var(--warm-dark);text-align:center;margin:0;">Your information is handled securely. We'll be in touch with your results and nothing else.</p>
+        </form>
+      </div>
+    </div>
+
+    <!-- Results -->
+    <div id="ta-results" style="display:none;">
+      <div style="text-align:center;margin-bottom:48px;">
+        <span class="section-label" style="display:block;margin-bottom:12px;">Your THRIVE Results</span>
+        <h2 class="section-title">Your school's wellbeing <em>provision profile</em></h2>
+        <div style="display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:140px;height:140px;border-radius:50%;border:6px solid #2d3d26;margin:24px auto;">
+          <strong id="ta-score-display" style="font-size:2.4rem;font-weight:800;color:#2d3d26;line-height:1;">—</strong>
+          <span style="font-size:0.75rem;color:var(--warm-dark);text-transform:uppercase;letter-spacing:0.06em;">out of 96</span>
+        </div>
+        <div id="ta-band-badge" style="display:inline-block;padding:8px 20px;border-radius:100px;font-size:0.85rem;font-weight:700;margin-bottom:16px;"></div>
+      </div>
+      <div id="ta-band-desc" style="background:#fff;border-radius:18px;padding:28px 32px;border-left:4px solid #2d3d26;margin-bottom:48px;"></div>
+      <div style="margin-bottom:48px;"><h3 style="font-size:1.1rem;color:var(--charcoal);margin-bottom:24px;text-align:center;">Your profile across the six THRIVE pillars</h3><div id="ta-pillar-bars"></div><div id="ta-capstone" style="background:#2d3d26;color:#fff;border-radius:16px;padding:22px 28px;font-size:0.95rem;line-height:1.65;margin-bottom:40px;text-align:center;"></div></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:16px;">
+        <div style="background:#fff;border-radius:18px;padding:28px 24px;border:1px solid rgba(159,189,132,0.2);display:flex;flex-direction:column;gap:10px;">
+          <h4 style="font-size:0.95rem;color:var(--charcoal);margin:0;">🎯 Take the next step</h4>
+          <p style="font-size:0.84rem;color:var(--warm-dark);line-height:1.55;margin:0;flex:1;">Book a free 20-minute Wellbeing Systems Review with Nicole. We'll walk through your results and tell you honestly what your school needs most.</p>
+          <button onclick="document.getElementById('consultModal').classList.add('open')" style="display:inline-block;padding:10px 20px;border-radius:100px;background:#2d3d26;color:#fff;font-size:0.85rem;font-weight:700;border:none;cursor:pointer;align-self:flex-start;">Book a Wellbeing Systems Review &rarr;</button>
+        </div>
+        <div style="background:#fff;border-radius:18px;padding:28px 24px;border:1px solid rgba(159,189,132,0.2);display:flex;flex-direction:column;gap:10px;">
+          <h4 style="font-size:0.95rem;color:var(--charcoal);margin:0;">🚀 Apply for the 30-Day Pilot</h4>
+          <p style="font-size:0.84rem;color:var(--warm-dark);line-height:1.55;margin:0;flex:1;">Try structured wellbeing provision inside your school for 30 days — no long-term commitment. Three places open each term.</p>
+          <a href="pilot.html" style="display:inline-block;padding:10px 20px;border-radius:100px;background:var(--cream);color:var(--charcoal);border:1.5px solid rgba(159,189,132,0.3);font-size:0.85rem;font-weight:700;text-decoration:none;align-self:flex-start;">Apply for the Pilot &rarr;</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  /* THRIVE Audit embedded styles */
+  .ta-audit-progress { margin-bottom:40px; }
+  .ta-progress-track { height:6px;background:rgba(159,189,132,0.2);border-radius:100px;overflow:hidden;margin-bottom:10px; }
+  .ta-progress-fill { height:100%;background:#2d3d26;border-radius:100px;transition:width 0.4s ease; }
+  .ta-progress-label { font-size:0.8rem;color:var(--warm-dark);display:flex;justify-content:space-between; }
+  .ta-pillar-block { display:none;animation:taFadeIn 0.35s ease; }
+  .ta-active { display:block; }
+  @keyframes taFadeIn { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+  .ta-pillar-header { display:flex;align-items:center;gap:16px;margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid rgba(159,189,132,0.2); }
+  .ta-pillar-badge { width:52px;height:52px;background:#2d3d26;color:#fff;border-radius:14px;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;flex-shrink:0; }
+  .ta-question-group { display:flex;flex-direction:column;gap:20px;margin-bottom:36px; }
+  .ta-question-item { background:#fff;border-radius:14px;padding:20px 22px;border:1px solid rgba(159,189,132,0.18); }
+  .ta-question-text { font-size:0.95rem;color:var(--charcoal);font-weight:500;margin-bottom:14px;line-height:1.5; }
+  .ta-rating-scale { display:grid;grid-template-columns:repeat(5,1fr);gap:8px; }
+  .ta-rating-btn { display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border-radius:10px;border:1.5px solid rgba(159,189,132,0.25);background:var(--cream);cursor:pointer;transition:all 0.18s;font-family:'DM Sans',sans-serif; }
+  .ta-rating-btn:hover { border-color:#7a9e65;background:rgba(159,189,132,0.08); }
+  .ta-rating-btn.ta-sel { background:#2d3d26;border-color:#2d3d26; }
+  .ta-rating-btn.ta-sel .ta-rn, .ta-rating-btn.ta-sel .ta-rw { color:#fff; }
+  .ta-rn { font-size:1.1rem;font-weight:700;color:#2d3d26;line-height:1; }
+  .ta-rw { font-size:0.65rem;text-transform:uppercase;letter-spacing:0.05em;color:var(--warm-dark);line-height:1;text-align:center; }
+  .ta-pillar-nav { display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:20px;border-top:1px solid rgba(159,189,132,0.15); }
+  .ta-btn-back { padding:12px 24px;border-radius:100px;border:1.5px solid rgba(159,189,132,0.35);background:transparent;color:var(--charcoal);font-family:'DM Sans',sans-serif;font-size:0.92rem;font-weight:600;cursor:pointer;transition:background 0.2s; }
+  .ta-btn-back:hover { background:rgba(159,189,132,0.08); }
+  .ta-btn-next { padding:12px 28px;border-radius:100px;border:none;background:#2d3d26;color:#fff;font-family:'DM Sans',sans-serif;font-size:0.95rem;font-weight:700;cursor:pointer;transition:background 0.2s,transform 0.2s; }
+  .ta-btn-next:hover { background:#1e2a1a;transform:translateX(2px); }
+  .ta-bar-track { height:10px;background:rgba(159,189,132,0.15);border-radius:100px;overflow:hidden;margin-bottom:6px; }
+  .ta-bar-fill { height:100%;border-radius:100px;transition:width 0.8s ease; }
+  @media(max-width:680px){
+    .ta-rating-scale{gap:4px;}
+    .ta-rw{display:none;}
+    #ta-results > div:last-child{grid-template-columns:1fr;}
+  }
+</style>
+
+<!-- ── CTA Band ─────────────────────────────────────────────────── -->
+<section class="cta-section">
+  <h2 class="reveal">Ready to bring Tea of Therapy <em>into your school?</em></h2>
+  <p class="cta-sub reveal">Free 30-minute consultation — no obligation. We'll talk through your needs and build the right package for you.</p>
+  <div class="cta-actions reveal">
+    <button onclick="document.getElementById('consultModal').classList.add('open')" class="btn-portal">Book a free consultation &rarr;</button>
+  </div>
+</section>
+
+<!-- ── Footer ─────────────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="index.html" class="footer-logo">Tea of <span>Therapy</span></a>
+      <p>Where mental health meets everyday school life. Specialist children's counselling, embedded in primary and secondary schools across London.</p>
+      <p>128 City Road, London, EC1V 2NX</p>
+      <p style="margin-top:6px;">Company Reg. 12896692</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="educators.html">For Schools</a></li>
+        <li><a href="children.html">For Parents</a></li>
+        <li><a href="counsellors.html">Join as Counsellor</a></li>
+        <li><a href="https://amzn.eu/d/0aChn0KX" target="_blank" rel="noopener noreferrer">🎨 Colouring Book</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="index.html#about">About Us</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#thrive-audit">THRIVE Audit</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="brochure.pdf">Download Brochure</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:hello@teaoftherapy.com">hello@teaoftherapy.com</a></li>
+        <li><a href="contact.html">Send a message</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Safeguarding Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 Tea of Therapy LTD. Company Reg. 12896692. All rights reserved.</p>
+    <div style="display:flex;gap:20px;">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Safeguarding</a>
+      <a href="#">BACP Member</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Consultation Modal ─────────────────────────────────────── -->
+<div id="consultModal" style="position:fixed;inset:0;z-index:9999;align-items:center;justify-content:center;padding:20px;">
+  <div style="position:absolute;inset:0;background:rgba(45,61,38,0.6);backdrop-filter:blur(4px);" onclick="document.getElementById('consultModal').classList.remove('open')"></div>
+  <div style="position:relative;background:#fff;border-radius:24px;padding:44px 40px;max-width:520px;width:100%;box-shadow:0 32px 80px rgba(0,0,0,0.2);max-height:90vh;overflow-y:auto;">
+    <button onclick="document.getElementById('consultModal').classList.remove('open')" style="position:absolute;top:16px;right:20px;background:none;border:none;font-size:1.5rem;color:#888;cursor:pointer;line-height:1;">&times;</button>
+    <h3 style="font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:#3a3a3a;margin:0 0 6px;">Book a free consultation</h3>
+    <p style="font-size:0.88rem;color:#6b7280;margin:0 0 24px;">30 minutes, no obligation. We'll talk through your school's needs and build the right package for you.</p>
+    <form id="consultForm" action="https://formspree.io/f/xwlkabrq" method="POST" style="display:flex;flex-direction:column;gap:14px;">
+      <div>
+        <label style="display:block;font-size:0.82rem;font-weight:600;color:#3a3a3a;margin-bottom:5px;">Your name <span style="color:#c0392b;">*</span></label>
+        <input type="text" name="name" required placeholder="Full name" style="width:100%;padding:11px 14px;border:1.5px solid #d1d5db;border-radius:10px;font-size:0.92rem;font-family:'DM Sans',sans-serif;box-sizing:border-box;outline:none;transition:border-color 0.2s;" onfocus="this.style.borderColor='#7a9e65'" onblur="this.style.borderColor='#d1d5db'" />
+      </div>
+      <div>
+        <label style="display:block;font-size:0.82rem;font-weight:600;color:#3a3a3a;margin-bottom:5px;">School name <span style="color:#c0392b;">*</span></label>
+        <input type="text" name="school_name" required placeholder="e.g. Tollgate Primary School" style="width:100%;padding:11px 14px;border:1.5px solid #d1d5db;border-radius:10px;font-size:0.92rem;font-family:'DM Sans',sans-serif;box-sizing:border-box;outline:none;transition:border-color 0.2s;" onfocus="this.style.borderColor='#7a9e65'" onblur="this.style.borderColor='#d1d5db'" />
+      </div>
+      <div>
+        <label style="display:block;font-size:0.82rem;font-weight:600;color:#3a3a3a;margin-bottom:5px;">Email address <span style="color:#c0392b;">*</span></label>
+        <input type="email" name="email" required placeholder="you@school.org.uk" style="width:100%;padding:11px 14px;border:1.5px solid #d1d5db;border-radius:10px;font-size:0.92rem;font-family:'DM Sans',sans-serif;box-sizing:border-box;outline:none;transition:border-color 0.2s;" onfocus="this.style.borderColor='#7a9e65'" onblur="this.style.borderColor='#d1d5db'" />
+      </div>
+      <div>
+        <label style="display:block;font-size:0.82rem;font-weight:600;color:#3a3a3a;margin-bottom:5px;">School postcode <span style="color:#c0392b;">*</span></label>
+        <input type="text" name="postcode" required placeholder="e.g. E6 1AA" style="width:100%;padding:11px 14px;border:1.5px solid #d1d5db;border-radius:10px;font-size:0.92rem;font-family:'DM Sans',sans-serif;box-sizing:border-box;outline:none;transition:border-color 0.2s;" onfocus="this.style.borderColor='#7a9e65'" onblur="this.style.borderColor='#d1d5db'" />
+      </div>
+      <button type="submit" style="padding:14px;background:#2d3d26;color:#fff;border:none;border-radius:100px;font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:600;cursor:pointer;margin-top:4px;transition:background 0.2s;">Book my consultation &rarr;</button>
+      <p style="font-size:0.78rem;color:#9ca3af;text-align:center;margin:0;">We aim to respond within one working day.</p>
+    </form>
+    <div id="consultSuccess" style="display:none;text-align:center;padding:20px 0;">
+      <div style="font-size:2.5rem;margin-bottom:12px;">🍵</div>
+      <h3 style="font-size:1.1rem;font-weight:700;color:#3a3a3a;margin:0 0 8px;">Request received!</h3>
+      <p style="font-size:0.9rem;color:#6b7280;margin:0;">We'll be in touch within one working day to arrange your free consultation.</p>
+    </div>
+  </div>
+</div>
+<style>
+  #consultModal { display: none; }
+  #consultModal.open { display: flex; }
+</style>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('on'), i * 70);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => io.observe(el));
+
+  window.addEventListener('scroll', () => {
+    document.getElementById('site-nav').style.boxShadow =
+      window.scrollY > 40 ? '0 4px 28px rgba(58,58,58,0.07)' : 'none';
+  }, { passive: true });
+
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+    });
+  });
+  window.addEventListener('scroll', () => {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+  }, { passive: true });
+
+  (function() {
+    const path = window.location.pathname.split('/').pop() || 'index.html';
+    document.querySelectorAll('.nav-links a, .mobile-menu a').forEach(a => {
+      const href = a.getAttribute('href').split('/').pop();
+      if (href === path) a.classList.add('active');
+    });
+  })();
+
+  // Consultation modal form submission
+  document.getElementById('consultForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const btn = this.querySelector('button[type="submit"]');
+    btn.textContent = 'Sending…';
+    btn.disabled = true;
+    try {
+      const res = await fetch(this.action, {
+        method: 'POST',
+        body: new FormData(this),
+        headers: { 'Accept': 'application/json' }
+      });
+      if (res.ok) {
+        this.style.display = 'none';
+        document.getElementById('consultSuccess').style.display = 'block';
+      } else {
+        btn.textContent = 'Try again';
+        btn.disabled = false;
+      }
+    } catch {
+      btn.textContent = 'Try again';
+      btn.disabled = false;
+    }
+  });
+
+  // ── THRIVE Audit ──────────────────────────────────────────────
+  const taScores = Array.from({length:6}, () => [null,null,null,null]);
+  const taPillarNames = ['Thoughtful Leadership','Healthy Environment','Relationships & Referrals','Intentional Curriculum','Vital Support Systems','Evaluation & Impact'];
+
+  document.querySelectorAll('.ta-rating-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const item = this.closest('.ta-question-item');
+      const p = +item.dataset.pillar, q = +item.dataset.q;
+      taScores[p][q] = +this.dataset.val;
+      item.querySelectorAll('.ta-rating-btn').forEach(b => b.classList.remove('ta-sel'));
+      this.classList.add('ta-sel');
+      taUpdateProgress();
+    });
+  });
+
+  function taUpdateProgress() {
+    const answered = taScores.flat().filter(v => v !== null).length;
+    const pct = Math.round((answered / 24) * 100);
+    document.getElementById('taProgressFill').style.width = pct + '%';
+    document.getElementById('taProgressPct').textContent = pct + '% complete';
+    const current = +document.querySelector('.ta-pillar-block.ta-active').dataset.pillar;
+    document.getElementById('taProgressText').textContent = 'Pillar ' + (current + 1) + ' of 6';
+  }
+
+  function taShowPillar(idx) {
+    document.querySelectorAll('.ta-pillar-block').forEach(b => b.classList.remove('ta-active'));
+    const block = document.querySelector('.ta-pillar-block[data-pillar="'+idx+'"]');
+    if (block) {
+      block.classList.add('ta-active');
+      block.scrollIntoView({behavior:'smooth', block:'nearest'});
+    }
+    taUpdateProgress();
+  }
+
+  function taNext(idx) {
+    if (taScores[idx].some(v => v === null)) {
+      alert('Please rate all four statements before continuing.');
+      return;
+    }
+    taShowPillar(idx + 1);
+  }
+
+  function taPrev(idx) { taShowPillar(idx - 1); }
+
+  function taShowLead() {
+    if (taScores[5].some(v => v === null)) {
+      alert('Please rate all four statements before continuing.');
+      return;
+    }
+    document.querySelectorAll('.ta-pillar-block').forEach(b => b.classList.remove('ta-active'));
+    document.getElementById('ta-lead-capture').style.display = 'block';
+    document.getElementById('ta-lead-capture').scrollIntoView({behavior:'smooth', block:'nearest'});
+    document.getElementById('taAuditProgress').style.display = 'none';
+  }
+
+  document.getElementById('taLeadForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const btn = this.querySelector('button[type="submit"]');
+    btn.textContent = 'Calculating...';
+    btn.disabled = true;
+    const total = taScores.flat().reduce((a,b) => a + b, 0);
+    const data = {
+      name: document.getElementById('ta-lead-name').value,
+      school: document.getElementById('ta-lead-school').value,
+      role: document.getElementById('ta-lead-role').value,
+      email: document.getElementById('ta-lead-email').value,
+      total_score: total,
+    };
+    taPillarNames.forEach((n, i) => {
+      data['pillar_' + (i+1) + '_' + n.replace(/[^a-z]/gi,'_').toLowerCase()] = taScores[i].reduce((a,b)=>a+b,0);
+    });
+    try {
+      await fetch('https://formspree.io/f/xrejlvrk', {
+        method:'POST', headers:{'Accept':'application/json','Content-Type':'application/json'},
+        body: JSON.stringify(data)
+      });
+    } catch(err) { /* continue to results even if submission fails */ }
+    document.getElementById('ta-lead-capture').style.display = 'none';
+    taShowResults(total);
+  });
+
+  function taShowResults(total) {
+    const bands = [
+      {min:0, max:23, label:'Reactive', color:'#c0392b', desc:'Your school is operating in reactive mode — responding to mental health crises as they arise without a structured framework in place. This is common, and the good news is that with the right foundations, change can happen quickly.'},
+      {min:24, max:47, label:'Developing', color:'#e67e22', desc:'There are clear signs of intent and some positive practices in place, but provision is inconsistent. Building a more structured approach now will have a significant impact on student outcomes.'},
+      {min:48, max:71, label:'Structured', color:'#2980b9', desc:'Your school has meaningful structures in place and students are generally well supported. The next step is embedding and evaluating what you have, so that quality remains consistent regardless of staff changes.'},
+      {min:72, max:96, label:'Embedded', color:'#27ae60', desc:'You have built genuinely embedded wellbeing provision. Your school is operating as a model of best practice. The focus now is on evaluation, impact measurement, and continuous improvement.'},
+    ];
+    const band = bands.find(b => total >= b.min && total <= b.max) || bands[0];
+    document.getElementById('ta-score-display').textContent = total;
+    const badge = document.getElementById('ta-band-badge');
+    badge.textContent = band.label;
+    badge.style.background = band.color + '20';
+    badge.style.color = band.color;
+    badge.style.border = '1.5px solid ' + band.color + '40';
+    document.getElementById('ta-band-desc').innerHTML = '<strong style="color:var(--charcoal);">' + band.label + ' (' + band.min + '–' + band.max + ')</strong><br><span style="font-size:0.9rem;color:var(--warm-dark);line-height:1.7;">' + band.desc + '</span>';
+    const barsEl = document.getElementById('ta-pillar-bars');
+    barsEl.innerHTML = '';
+    const colours = ['#2d3d26','#5a7a4a','#7a9e65','#9fbd84','#c5d9b0','#e2edd8'];
+    taScores.forEach((scores, i) => {
+      const s = scores.reduce((a,b)=>a+b,0);
+      const pct = Math.round((s/16)*100);
+      barsEl.innerHTML += '<div style="margin-bottom:16px;"><div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span style="font-size:0.85rem;font-weight:600;color:var(--charcoal);">' + taPillarNames[i] + '</span><span style="font-size:0.82rem;color:var(--warm-dark);">' + s + '/16</span></div><div class="ta-bar-track"><div class="ta-bar-fill" style="width:' + pct + '%;background:' + colours[i] + ';"></div></div></div>';
+    });
+    const weakest = taScores.map((s,i) => ({i, v:s.reduce((a,b)=>a+b,0)})).sort((a,b)=>a.v-b.v)[0];
+    document.getElementById('ta-capstone').innerHTML = '🎯 <strong>Your priority pillar:</strong> ' + taPillarNames[weakest.i] + ' — this is where targeted improvement will have the greatest impact for your students.';
+    document.getElementById('ta-results').style.display = 'block';
+    document.getElementById('ta-results').scrollIntoView({behavior:'smooth', block:'nearest'});
+  }
+</script>
+</body>
+</html>
