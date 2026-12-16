@@ -28,6 +28,9 @@ export default function AdminCounsellors() {
   const [recCounsellors,    setRecCounsellors]    = useState(() => getStored('tot_placed_counsellors', []))
   const [loading,  setLoading]  = useState(true)
   const [expanded, setExpanded] = useState(null)
+  const [editing,  setEditing]  = useState(null)   // counsellor id being edited
+  const [editVals, setEditVals] = useState({})
+  const [saving,   setSaving]   = useState(false)
   const [showForm, setShowForm] = useState(false)
 
   const [fname,    setFname]    = useState('')
@@ -113,6 +116,31 @@ export default function AdminCounsellors() {
       setFerror('Network error — please try again')
       setFsending(false)
     }
+  }
+
+  const openEdit = (c) => {
+    setEditing(c.id)
+    setEditVals({ dbsNumber: c.dbsNumber === '—' ? '' : c.dbsNumber, dbsExpiry: c.dbsExpiry === '—' ? '' : c.dbsExpiry, membership: c.membership === '—' ? '' : c.membership, membershipNo: c.membershipNo === '—' ? '' : c.membershipNo })
+  }
+
+  const saveEdit = async (c) => {
+    setSaving(true)
+    if (c.source === 'invite') {
+      // Parse the uuid from id (inv_<uuid>)
+      const uuid = String(c.id).replace('inv_', '')
+      await fetch(`${SUPABASE_URL}/rest/v1/counsellor_invites?id=eq.${uuid}`, {
+        method: 'PATCH',
+        headers: { 'apikey': SUPABASE_ANON_KEY, 'Authorization': `Bearer ${SUPABASE_ANON_KEY}`, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+        body: JSON.stringify({ dbs_number: editVals.dbsNumber || null, dbs_expiry: editVals.dbsExpiry || null, membership: editVals.membership || null, membership_number: editVals.membershipNo || null }),
+      })
+      setInviteCounsellors(prev => prev.map(x => x.id !== c.id ? x : { ...x, dbsNumber: editVals.dbsNumber || '—', dbsExpiry: editVals.dbsExpiry || '—', membership: editVals.membership || '—', membershipNo: editVals.membershipNo || '—', checks: { ...x.checks, dbs: !!editVals.dbsNumber, membership: !!editVals.membership } }))
+    } else {
+      const updated = recCounsellors.map(x => x.id !== c.id ? x : { ...x, dbsNumber: editVals.dbsNumber || '—', dbsExpiry: editVals.dbsExpiry || '—', membership: editVals.membership || '—', membershipNo: editVals.membershipNo || '—' })
+      setRecCounsellors(updated)
+      localStorage.setItem('tot_placed_counsellors', JSON.stringify(updated))
+    }
+    setSaving(false)
+    setEditing(null)
   }
 
   return (
@@ -204,16 +232,56 @@ export default function AdminCounsellors() {
                   <div className="text-xs mt-1" style={{ color: '#3a3a3a' }}>Schools: {c.schools.join(', ')}</div>
                 )}
               </div>
-              <button
-                onClick={() => setExpanded(expanded === c.id ? null : c.id)}
-                className="text-xs font-medium transition-colors"
-                style={{ color: '#e8683c' }}
-              >
-                {expanded === c.id ? 'Close ↑' : 'View ↓'}
-              </button>
+              <div className="flex gap-3 items-center">
+                <button
+                  onClick={() => { openEdit(c); setExpanded(c.id) }}
+                  className="text-xs font-medium"
+                  style={{ color: '#87aa6a' }}
+                >
+                  Edit
+                </button>
+                <button
+                  onClick={() => { setEditing(null); setExpanded(expanded === c.id ? null : c.id) }}
+                  className="text-xs font-medium transition-colors"
+                  style={{ color: '#e8683c' }}
+                >
+                  {expanded === c.id ? 'Close ↑' : 'View ↓'}
+                </button>
+              </div>
             </div>
 
-            {expanded === c.id && (
+            {expanded === c.id && editing === c.id && (
+              <div className="mt-4 pt-4 border-t" style={{ borderColor: '#e8e3dd' }}>
+                <div className="text-xs font-semibold mb-3" style={{ color: '#2d3d26' }}>Edit counsellor details</div>
+                <div className="grid grid-cols-2 gap-4 mb-4">
+                  {[
+                    ['DBS number', 'dbsNumber', 'text', 'e.g. 001234567890'],
+                    ['DBS expiry', 'dbsExpiry', 'date', ''],
+                    ['Professional membership', 'membership', 'text', 'e.g. BACP'],
+                    ['Membership number', 'membershipNo', 'text', 'e.g. 123456'],
+                  ].map(([label, key, type, placeholder]) => (
+                    <div key={key}>
+                      <label className="label">{label}</label>
+                      <input
+                        className="input"
+                        type={type}
+                        placeholder={placeholder}
+                        value={editVals[key] || ''}
+                        onChange={e => setEditVals(v => ({ ...v, [key]: e.target.value }))}
+                      />
+                    </div>
+                  ))}
+                </div>
+                <div className="flex gap-3">
+                  <button className="btn-primary text-sm px-5 py-2 rounded-xl" onClick={() => saveEdit(c)} disabled={saving}>
+                    {saving ? 'Saving…' : 'Save changes'}
+                  </button>
+                  <button className="btn-outline text-sm px-5 py-2 rounded-xl" onClick={() => setEditing(null)}>Cancel</button>
+                </div>
+              </div>
+            )}
+
+            {expanded === c.id && editing !== c.id && (
               <div className="mt-4 pt-4 border-t grid grid-cols-3 gap-6" style={{ borderColor: '#e8e3dd' }}>
                 {/* Supervision */}
                 <div>
@@ -280,6 +348,7 @@ export default function AdminCounsellors() {
                 </div>
               </div>
             )}
+
           </div>
         ))}
       </div>

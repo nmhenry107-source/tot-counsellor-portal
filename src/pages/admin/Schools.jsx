@@ -1,7 +1,29 @@
 import React, { useState, useEffect } from 'react'
 import { X, Send, Copy, Check, Mail } from 'lucide-react'
 
-const COUNSELLORS = []
+const SUPABASE_URL      = 'https://pnmrpazsxcovzsgwwhfz.supabase.co'
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBubXJwYXpzeGNvdnpzZ3d3aGZ6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc2MTk2NDYsImV4cCI6MjA5MzE5NTY0Nn0.IWRg02Z1eFAsHvpF9jNDFCmCwqmDJ9bNbC5WVmo62Bg'
+
+function useCounsellors() {
+  const [counsellors, setCounsellors] = useState([])
+  useEffect(() => {
+    const stored = (() => { try { return JSON.parse(localStorage.getItem('tot_placed_counsellors') || '[]') } catch { return [] } })()
+    fetch(`${SUPABASE_URL}/rest/v1/counsellor_invites?order=name.asc`, {
+      headers: { 'apikey': SUPABASE_ANON_KEY, 'Authorization': `Bearer ${SUPABASE_ANON_KEY}` }
+    })
+      .then(r => r.json())
+      .then(rows => {
+        const fromInvites = rows.map(r => ({ id: `inv_${r.id}`, name: r.name, email: r.email }))
+        const all = [...fromInvites]
+        stored.forEach(c => { if (!all.find(x => x.email === c.email)) all.push({ id: c.id, name: c.name, email: c.email }) })
+        setCounsellors(all)
+      })
+      .catch(() => {
+        setCounsellors(stored.map(c => ({ id: c.id, name: c.name, email: c.email })))
+      })
+  }, [])
+  return counsellors
+}
 
 const CURRENT_YEAR = 2026
 
@@ -103,6 +125,7 @@ function EmailPreview({ email, feedbackUrl }) {
 }
 
 export default function AdminSchools() {
+  const allCounsellors = useCounsellors()
   const [schools, setSchools] = useState(() => {
     try { return JSON.parse(localStorage.getItem('tot_schools') || '[]') } catch { return [] }
   })
@@ -200,7 +223,7 @@ export default function AdminSchools() {
     setTimeout(() => setCopiedId(null), 2000)
   }
 
-  const counsellorName = (id) => COUNSELLORS.find(c => c.id === id)?.name || '—'
+  const counsellorName = (id) => id ? (allCounsellors.find(c => c.id === id)?.name || '—') : '—'
   const linksThisYear  = (school) => school.feedbackLinks.filter(f => f.year === CURRENT_YEAR).length
 
   return (
@@ -253,7 +276,7 @@ export default function AdminSchools() {
               <label className="label">Assign counsellor</label>
               <select className="input" value={fcid} onChange={e => setFcid(e.target.value)}>
                 <option value="">— Unassigned —</option>
-                {COUNSELLORS.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
+                {allCounsellors.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
               </select>
             </div>
           </div>
