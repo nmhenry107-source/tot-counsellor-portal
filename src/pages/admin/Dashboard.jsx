@@ -32,7 +32,8 @@ export default function AdminDashboard() {
 
   const activeSchools  = schools.filter(s => s.status === 'Active').length
   const totalSchools   = schools.length
-  const totalChildren  = schools.reduce((n, s) => n + (s.activeChildren || 0), 0)
+  const allChildren    = getStored('tot_children', [])
+  const totalChildren  = allChildren.filter(c => c.status !== 'closed').length
 
   const kpis = [
     { label: 'Schools on programme', value: totalSchools || '—' },
