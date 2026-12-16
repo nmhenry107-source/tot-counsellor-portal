@@ -3,7 +3,7 @@
   "buildCommand": "",
   "outputDirectory": "public",
   "rewrites": [
-    { "source": "/teaportal/:path*", "destination": "/teaportal/index.html" }
+    { "source": "/counsellorportal/:path*", "destination": "/counsellorportal/index.html" }
   ],
   "headers": [
     {
@@ -16,13 +16,13 @@
       ]
     },
     {
-      "source": "/teaportal/index.html",
+      "source": "/counsellorportal/index.html",
       "headers": [
         { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
       ]
     },
     {
-      "source": "/teaportal",
+      "source": "/counsellorportal",
       "headers": [
         { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
       ]
