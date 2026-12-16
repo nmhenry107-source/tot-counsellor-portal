@@ -1,7 +1,8 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { X } from 'lucide-react'
 
-const SUPABASE_FN_URL = 'https://pnmrpazsxcovzsgwwhfz.supabase.co/functions/v1/send-counsellor-invite'
+const SUPABASE_URL     = 'https://pnmrpazsxcovzsgwwhfz.supabase.co'
+const SUPABASE_FN_URL  = `${SUPABASE_URL}/functions/v1/send-counsellor-invite`
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBubXJwYXpzeGNvdnpzZ3d3aGZ6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc2MTk2NDYsImV4cCI6MjA5MzE5NTY0Nn0.IWRg02Z1eFAsHvpF9jNDFCmCwqmDJ9bNbC5WVmo62Bg'
 
 const CHECK_LABELS = {
@@ -9,45 +10,104 @@ const CHECK_LABELS = {
   qualification: 'Qualification verified', membership: 'Professional membership',
 }
 
-export default function AdminCounsellors() {
-  const [counsellors, setCounsellors] = useState([])
-  const [expanded, setExpanded]       = useState(null)
-  const [showForm, setShowForm]       = useState(false)
+function getStored(key, fallback) {
+  try { return JSON.parse(localStorage.getItem(key) || 'null') ?? fallback } catch { return fallback }
+}
 
-  const [fname, setFname]       = useState('')
-  const [femail, setFemail]     = useState('')
+// Merge two counsellor arrays by email, preferring the richer record
+function mergeByEmail(a, b) {
+  const map = {}
+  ;[...a, ...b].forEach(c => {
+    if (!map[c.email] || c.source === 'invite') map[c.email] = c
+  })
+  return Object.values(map)
+}
+
+export default function AdminCounsellors() {
+  const [inviteCounsellors, setInviteCounsellors] = useState([])
+  const [recCounsellors,    setRecCounsellors]    = useState(() => getStored('tot_placed_counsellors', []))
+  const [loading,  setLoading]  = useState(true)
+  const [expanded, setExpanded] = useState(null)
+  const [showForm, setShowForm] = useState(false)
+
+  const [fname,    setFname]    = useState('')
+  const [femail,   setFemail]   = useState('')
   const [finvited, setFinvited] = useState(false)
   const [fsending, setFsending] = useState(false)
-  const [ferror, setFerror]     = useState('')
+  const [ferror,   setFerror]   = useState('')
 
-  const openForm = () => {
-    setFname(''); setFemail(''); setFinvited(false); setFerror('')
-    setShowForm(true)
-  }
+  // Fetch invited counsellors from Supabase on every mount (picks up completed onboarding)
+  useEffect(() => {
+    fetch(`${SUPABASE_URL}/rest/v1/counsellor_invites?order=created_at.desc`, {
+      headers: { 'apikey': SUPABASE_ANON_KEY, 'Authorization': `Bearer ${SUPABASE_ANON_KEY}` }
+    })
+      .then(r => r.json())
+      .then(rows => {
+        setInviteCounsellors(rows.map(r => ({
+          id:            r.id,
+          source:        'invite',
+          name:          r.name,
+          initials:      r.name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2),
+          email:         r.email,
+          membership:    r.membership    || '—',
+          membershipNo:  r.membership_number || '—',
+          dbsNumber:     r.dbs_number    || '—',
+          dbsExpiry:     r.dbs_expiry    || '—',
+          schools:       [],
+          activeCaseload: 0,
+          lastSupervision: '—',
+          nextSupervision: '—',
+          supervisionHours: 0,
+          supervisionAllowance: 1,
+          status: r.status === 'completed' ? 'Ready to place' : 'Invited — awaiting details',
+          checks: { dbs: !!r.dbs_number, insurance: false, references: false, qualification: false, membership: !!r.membership },
+        })))
+        setLoading(false)
+      })
+      .catch(() => setLoading(false))
+  }, [])
+
+  // Also watch localStorage for recruitment-moved counsellors (updated by Recruitment page)
+  useEffect(() => {
+    const sync = () => setRecCounsellors(getStored('tot_placed_counsellors', []))
+    window.addEventListener('storage', sync)
+    return () => window.removeEventListener('storage', sync)
+  }, [])
+
+  const counsellors = mergeByEmail(inviteCounsellors, recCounsellors)
+
+  const openForm = () => { setFname(''); setFemail(''); setFinvited(false); setFerror(''); setShowForm(true) }
 
   const sendInvite = async () => {
     if (!fname.trim() || !femail.trim()) return
     setFsending(true); setFerror('')
     try {
-      const res = await fetch(SUPABASE_FN_URL, {
+      const res  = await fetch(SUPABASE_FN_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_ANON_KEY },
         body: JSON.stringify({ name: fname.trim(), email: femail.trim() }),
       })
       const data = await res.json()
       if (!res.ok) { setFerror(data.error || 'Failed to send invite'); setFsending(false); return }
-      const initials = fname.trim().split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2)
-      setCounsellors(prev => [...prev, {
-        id: Date.now(),
-        name: fname.trim(), initials, email: femail.trim(),
-        membership: '—', membershipNo: '—', schools: [],
-        activeCaseload: 0, lastSupervision: '—', nextSupervision: '—',
-        supervisionHours: 0, supervisionAllowance: 1, dbsExpiry: '—',
-        status: 'Invited',
-        checks: { dbs: false, insurance: false, references: false, qualification: false, membership: false },
-      }])
       setFinvited(true)
       setFsending(false)
+      // Refresh invite list from Supabase
+      fetch(`${SUPABASE_URL}/rest/v1/counsellor_invites?order=created_at.desc`, {
+        headers: { 'apikey': SUPABASE_ANON_KEY, 'Authorization': `Bearer ${SUPABASE_ANON_KEY}` }
+      }).then(r => r.json()).then(rows => {
+        setInviteCounsellors(rows.map(r => ({
+          id: r.id, source: 'invite',
+          name: r.name,
+          initials: r.name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2),
+          email: r.email,
+          membership: r.membership || '—', membershipNo: r.membership_number || '—',
+          dbsNumber: r.dbs_number || '—', dbsExpiry: r.dbs_expiry || '—',
+          schools: [], activeCaseload: 0, lastSupervision: '—', nextSupervision: '—',
+          supervisionHours: 0, supervisionAllowance: 1,
+          status: r.status === 'completed' ? 'Ready to place' : 'Invited — awaiting details',
+          checks: { dbs: !!r.dbs_number, insurance: false, references: false, qualification: false, membership: !!r.membership },
+        })))
+      })
       setTimeout(() => setShowForm(false), 1500)
     } catch {
       setFerror('Network error — please try again')
@@ -74,11 +134,8 @@ export default function AdminCounsellors() {
             <h2 className="font-semibold text-sm" style={{ color: '#2d3d26' }}>Invite a new counsellor</h2>
             <button onClick={() => setShowForm(false)}><X size={16} style={{ color: '#6a655f' }} /></button>
           </div>
-
           {finvited ? (
-            <div className="text-sm text-center py-2" style={{ color: '#3a7d44' }}>
-              ✓ Invite email sent to {femail}
-            </div>
+            <div className="text-sm text-center py-2" style={{ color: '#3a7d44' }}>✓ Invite email sent to {femail}</div>
           ) : (
             <>
               <p className="text-xs mb-4" style={{ color: '#6a655f' }}>
@@ -94,9 +151,7 @@ export default function AdminCounsellors() {
                   <input className="input" type="email" placeholder="sarah@email.com" value={femail} onChange={e => setFemail(e.target.value)} />
                 </div>
               </div>
-              {ferror && (
-                <div className="mb-3 rounded-xl px-3 py-2 text-xs" style={{ background: '#fef2f2', color: '#991b1b' }}>{ferror}</div>
-              )}
+              {ferror && <div className="mb-3 rounded-xl px-3 py-2 text-xs" style={{ background: '#fef2f2', color: '#991b1b' }}>{ferror}</div>}
               <div className="flex gap-3">
                 <button className="btn-primary text-sm px-5 py-2 rounded-xl" onClick={sendInvite} disabled={fsending}>
                   {fsending ? 'Sending…' : 'Send invite'}
@@ -108,10 +163,17 @@ export default function AdminCounsellors() {
         </div>
       )}
 
+      {loading && <p className="text-sm" style={{ color: '#a0998f' }}>Loading counsellors…</p>}
+
+      {!loading && counsellors.length === 0 && (
+        <div className="card text-center py-10">
+          <p className="text-sm" style={{ color: '#a0998f' }}>No counsellors yet. Invite one above, or mark an applicant as Ready to place in Recruitment.</p>
+        </div>
+      )}
+
       <div className="space-y-4">
         {counsellors.map(c => (
           <div key={c.id} className="card">
-            {/* Header row */}
             <div className="flex items-start gap-4">
               <div
                 className="rounded-full flex items-center justify-center shrink-0 font-bold text-sm"
@@ -120,15 +182,26 @@ export default function AdminCounsellors() {
                 {c.initials}
               </div>
               <div className="flex-1">
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-3 flex-wrap">
                   <span className="font-semibold text-sm" style={{ color: '#2d3d26' }}>{c.name}</span>
-                  <span className={c.status === 'Active' ? 'badge-green' : c.status === 'Invited' ? 'badge-amber' : 'badge-amber'}>{c.status}</span>
+                  <span className={
+                    c.status === 'Ready to place' ? 'badge-green' :
+                    c.status === 'Active' ? 'badge-green' : 'badge-amber'
+                  }>{c.status}</span>
+                  {c.source === 'recruitment' && (
+                    <span className="text-xs rounded-full px-2 py-0.5" style={{ background: '#fdf4e7', color: '#92400e' }}>From recruitment</span>
+                  )}
                 </div>
-                <div className="text-xs mt-0.5" style={{ color: '#6a655f' }}>{c.email} · {c.membership} · {c.qualification}</div>
-                {c.schools.length > 0 && (
-                  <div className="text-xs mt-1" style={{ color: '#3a3a3a' }}>
-                    Schools: {c.schools.join(', ')}
-                  </div>
+                <div className="text-xs mt-0.5" style={{ color: '#6a655f' }}>
+                  {c.email}
+                  {c.membership !== '—' && ` · ${c.membership}`}
+                  {c.membershipNo !== '—' && ` · ${c.membershipNo}`}
+                </div>
+                {c.dbsNumber !== '—' && (
+                  <div className="text-xs mt-0.5" style={{ color: '#a0998f' }}>DBS: {c.dbsNumber}{c.dbsExpiry !== '—' ? ` (expires ${c.dbsExpiry})` : ''}</div>
+                )}
+                {c.schools?.length > 0 && (
+                  <div className="text-xs mt-1" style={{ color: '#3a3a3a' }}>Schools: {c.schools.join(', ')}</div>
                 )}
               </div>
               <button
@@ -163,9 +236,7 @@ export default function AdminCounsellors() {
                         className="text-xs rounded-lg px-2 py-1"
                         style={{ border: '1px solid #c6d9b5', background: '#f9f6f2', color: '#2d3d26' }}
                         value={c.supervisionAllowance}
-                        onChange={e => setCounsellors(prev => prev.map(x =>
-                          x.id === c.id ? { ...x, supervisionAllowance: parseFloat(e.target.value) } : x
-                        ))}
+                        onChange={() => {}}
                       >
                         <option value={1}>1 hour</option>
                         <option value={1.5}>1 hour 30 mins</option>
@@ -181,10 +252,7 @@ export default function AdminCounsellors() {
                   <div className="space-y-1.5">
                     {Object.entries(c.checks).map(([key, passed]) => (
                       <div key={key} className="check-item" style={{ padding: '6px 8px' }}>
-                        <span
-                          className="text-xs font-bold mr-2"
-                          style={{ color: passed ? '#3a7d44' : '#c0392b' }}
-                        >
+                        <span className="text-xs font-bold mr-2" style={{ color: passed ? '#3a7d44' : '#c0392b' }}>
                           {passed ? '✓' : '✗'}
                         </span>
                         <span className="text-xs" style={{ color: '#3a3a3a' }}>{CHECK_LABELS[key]}</span>
@@ -193,12 +261,14 @@ export default function AdminCounsellors() {
                   </div>
                 </div>
 
-                {/* Quick info */}
+                {/* Details */}
                 <div>
                   <div className="text-xs font-semibold mb-2" style={{ color: '#2d3d26' }}>Details</div>
                   <div className="space-y-1.5 text-xs">
                     {[
+                      ['Membership', c.membership],
                       ['Membership No.', c.membershipNo],
+                      ['DBS number', c.dbsNumber],
                       ['DBS expiry', c.dbsExpiry],
                     ].map(([label, val]) => (
                       <div key={label} className="flex justify-between py-1 border-b" style={{ borderColor: '#e8e3dd' }}>

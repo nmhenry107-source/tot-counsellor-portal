@@ -57,7 +57,36 @@ export default function Recruitment() {
   const getNotes = id => notes[id] || ''
   const getChecks = id => checks[id] || []
 
-  const setStage = (id, s) => setStages(prev => ({ ...prev, [id]: s }))
+  const setStage = (id, s) => {
+    setStages(prev => ({ ...prev, [id]: s }))
+    if (s === 'Ready to place') {
+      const app = applications.find(a => a.id === id)
+      if (app) {
+        const existing = (() => { try { return JSON.parse(localStorage.getItem('tot_placed_counsellors') || '[]') } catch { return [] } })()
+        if (!existing.find(c => c.email === app.email)) {
+          const initials = app.full_name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2)
+          const updated = [...existing, {
+            id:      `rec_${app.id}`,
+            source:  'recruitment',
+            name:    app.full_name,
+            initials,
+            email:   app.email,
+            membership:   app.membership   || '—',
+            membershipNo: '—',
+            dbsNumber:    app.dbs_status   || '—',
+            dbsExpiry:    '—',
+            schools: [],
+            activeCaseload: 0, lastSupervision: '—', nextSupervision: '—',
+            supervisionHours: 0, supervisionAllowance: 1,
+            status:  'Ready to place',
+            checks:  { dbs: false, insurance: false, references: false, qualification: false, membership: !!app.membership },
+          }]
+          localStorage.setItem('tot_placed_counsellors', JSON.stringify(updated))
+          window.dispatchEvent(new Event('storage'))
+        }
+      }
+    }
+  }
   const setNote  = (id, n) => setNotes(prev => ({ ...prev, [id]: n }))
   const toggleCheck = (id, i) => setChecks(prev => {
     const cur = prev[id] || []
@@ -157,6 +186,12 @@ function Detail({ app: a, stage, note, ticked, onStage, onNote, onToggle, onBack
       >
         <ArrowLeft size={16} /> Back to all applications
       </button>
+
+      {stage === 'Ready to place' && (
+        <div className="rounded-xl px-4 py-3 mb-5 text-sm font-medium" style={{ background: '#eef4e8', color: '#2d3d26', border: '1px solid #c6d9b5' }}>
+          ✓ This counsellor has been moved to the Counsellors section and is ready to be assigned to a school.
+        </div>
+      )}
 
       <div className="flex items-start justify-between mb-6">
         <div>
