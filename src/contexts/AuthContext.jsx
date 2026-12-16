@@ -218,6 +218,18 @@ export function AuthProvider({ children }) {
     return { error }
   }
 
+  // ── resetPassword ─────────────────────────────────────────────────────────
+  const resetPassword = async (email) => {
+    if (IS_MOCK || !supabase) {
+      // In demo mode there's no real auth — just pretend it worked
+      return { error: null }
+    }
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: `${window.location.origin}/teaportal/reset-password`,
+    })
+    return { error }
+  }
+
   // ── signOut ───────────────────────────────────────────────────────────────
   const signOut = async () => {
     setUser(null)
@@ -226,7 +238,7 @@ export function AuthProvider({ children }) {
   }
 
   return (
-    <AuthContext.Provider value={{ user, loading, signIn, signOut, verifyMFA, enrollMFA, inviteUser, updateProfile, IS_MOCK }}>
+    <AuthContext.Provider value={{ user, loading, signIn, signOut, resetPassword, verifyMFA, enrollMFA, inviteUser, updateProfile, IS_MOCK }}>
       {children}
     </AuthContext.Provider>
   )

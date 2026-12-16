@@ -3,14 +3,16 @@ import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../../contexts/AuthContext'
 
 export default function Login() {
-  const { signIn } = useAuth()
+  const { signIn, resetPassword } = useAuth()
   const navigate = useNavigate()
 
   const [email, setEmail]           = useState('')
   const [password, setPassword]     = useState('')
   const [error, setError]           = useState('')
   const [loading, setLoading]       = useState(false)
-  const [showForgot, setShowForgot] = useState(false)
+  const [showForgot,  setShowForgot]  = useState(false)
+  const [resetSent,   setResetSent]   = useState(false)
+  const [resetLoading,setResetLoading]= useState(false)
 
   const handleLogin = async (e) => {
     e.preventDefault()
@@ -115,30 +117,49 @@ export default function Login() {
             </>
           ) : (
             <div className="space-y-4">
-              <p className="text-sm" style={{ color: '#6a655f' }}>
-                Enter your email address and we'll send you a link to reset your password.
-              </p>
-              <div>
-                <label className="label">Email address</label>
-                <input
-                  type="email"
-                  className="input"
-                  placeholder="you@school.sch.uk"
-                  value={email}
-                  onChange={e => setEmail(e.target.value)}
-                  autoFocus
-                />
-              </div>
-              <button
-                className="btn-primary w-full"
-                style={{ padding: '12px', fontSize: '15px' }}
-                onClick={() => { setShowForgot(false); setError('') }}
-              >
-                Send reset link
-              </button>
+              {resetSent ? (
+                <div className="rounded-xl px-4 py-3 text-sm text-center" style={{ background: '#eef4e8', color: '#2d3d26' }}>
+                  ✓ Reset link sent to <strong>{email}</strong>. Check your inbox (and spam folder).
+                </div>
+              ) : (
+                <>
+                  <p className="text-sm" style={{ color: '#6a655f' }}>
+                    Enter your email address and we'll send you a link to reset your password.
+                  </p>
+                  <div>
+                    <label className="label">Email address</label>
+                    <input
+                      type="email"
+                      className="input"
+                      placeholder="you@school.sch.uk"
+                      value={email}
+                      onChange={e => setEmail(e.target.value)}
+                      autoFocus
+                    />
+                  </div>
+                  {error && (
+                    <div className="rounded-xl px-4 py-3 text-sm" style={{ background: '#fef2f2', color: '#991b1b' }}>{error}</div>
+                  )}
+                  <button
+                    className="btn-primary w-full"
+                    style={{ padding: '12px', fontSize: '15px' }}
+                    disabled={resetLoading}
+                    onClick={async () => {
+                      if (!email.trim()) { setError('Please enter your email address.'); return }
+                      setResetLoading(true); setError('')
+                      const { error: err } = await resetPassword(email.trim())
+                      setResetLoading(false)
+                      if (err) { setError(err.message); return }
+                      setResetSent(true)
+                    }}
+                  >
+                    {resetLoading ? 'Sending…' : 'Send reset link'}
+                  </button>
+                </>
+              )}
               <div className="text-center">
                 <button
-                  onClick={() => { setShowForgot(false); setError('') }}
+                  onClick={() => { setShowForgot(false); setResetSent(false); setError('') }}
                   className="text-xs"
                   style={{ color: '#a0998f' }}
                 >
