@@ -424,9 +424,6 @@ ${child.sessionsAttended} of ${child.sessionTotal} sessions attended (${child.se
 PRESENTING CONCERNS
 Referred for: ${child.issues.join(', ') || '[presenting concerns]'}.
 
-SESSION OVERVIEW
-${notesSummary || '[Add a brief overview of the work so far — themes, approach, child\'s engagement]'}
-
 COUNSELLOR'S ASSESSMENT
 [Add your mid-point clinical summary here — progress made, areas of focus, any concerns]
 
