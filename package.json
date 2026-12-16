@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node -e \"const fs=require('fs'),path=require('path');fs.rmSync('public/teaportal/assets',{recursive:true,force:true});fs.cpSync('dist/assets','public/teaportal/assets',{recursive:true});fs.copyFileSync('dist/index.html','public/teaportal/index.html');console.log('Portal copied to public/teaportal/')\"",
+    "build": "vite build && node -e \"const fs=require('fs'),path=require('path');fs.rmSync('public/teaportal/assets',{recursive:true,force:true});fs.cpSync('dist/assets','public/teaportal/assets',{recursive:true});fs.copyFileSync('dist/index.html','public/teaportal/index.html');fs.copyFileSync('public/tot-logo-sofa.webp','public/teaportal/tot-logo-sofa.webp');fs.copyFileSync('public/tot-logo.png','public/teaportal/tot-logo.png');console.log('Portal copied to public/teaportal/')\"",
     "build:portal": "node -e \"const fs=require('fs');fs.renameSync('public/index.html','public/index.html.bak')\" && vite build && node -e \"const fs=require('fs');fs.renameSync('public/index.html.bak','public/index.html')\"",
     "preview": "vite preview"
   },
