@@ -227,47 +227,73 @@ function SessionNotesSection({ childCode }) {
 }
 
 function DisclosuresSection({ childCode }) {
+  const navigate = useNavigate()
   const all = getFromStorage('tot_disclosures', [])
-  const childDisclosures = all.filter(d => d.childCode === childCode)
+  const childDisclosures = all
+    .map((d, idx) => ({ ...d, _idx: idx }))
+    .filter(d => d.childCode === childCode)
 
-  if (childDisclosures.length === 0) {
-    return (
-      <div className="card">
-        <h2 className="text-xl font-bold mb-2" style={{ fontFamily: "'Playfair Display', Georgia, serif", color: '#2d3d26' }}>Disclosures</h2>
-        <div className="rounded-xl p-4 text-center" style={{ background: '#faf6f0', border: '1.5px dashed #d1c9be' }}>
-          <p className="text-sm" style={{ color: '#6a655f' }}>No disclosures recorded for this child.</p>
-        </div>
-      </div>
-    )
+  const STATUS_LABEL = { open: 'Open', 'follow-up': 'Follow-up', closed: 'Closed' }
+  const STATUS_STYLE = {
+    open:       { background: '#fee2e2', color: '#991b1b' },
+    'follow-up':{ background: '#fef3c7', color: '#78350f' },
+    closed:     { background: '#eef4e8', color: '#2d3d26' },
   }
 
   return (
-    <div className="card" style={{ border: '1.5px solid #fca5a5' }}>
-      <h2 className="text-xl font-bold mb-4" style={{ fontFamily: "'Playfair Display', Georgia, serif", color: '#991b1b' }}>
-        Disclosures ({childDisclosures.length})
-      </h2>
-      <div className="space-y-3">
-        {childDisclosures.map((d, i) => (
-          <div key={i} className="rounded-xl p-4" style={{ background: '#fef2f2' }}>
-            <div className="flex items-center justify-between mb-2">
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-semibold px-2 py-0.5 rounded-full" style={{ background: '#fee2e2', color: '#991b1b' }}>{d.category}</span>
-                <span className="text-xs" style={{ color: '#a0998f' }}>{d.date}{d.time ? ` · ${d.time}` : ''}</span>
-              </div>
-              <span className="text-xs px-2 py-0.5 rounded-full" style={{ background: '#f3f4f6', color: '#6a655f' }}>{d.status}</span>
-            </div>
-            {d.words && (
-              <p className="text-sm mb-2" style={{ color: '#3a3a3a', lineHeight: 1.6 }}>
-                <span className="font-medium">What was said: </span>{d.words}
-              </p>
-            )}
-            {d.dsl && <p className="text-xs" style={{ color: '#6a655f' }}>DSL informed: {d.dsl}</p>}
-            {d.action && <p className="text-xs mt-1" style={{ color: '#6a655f' }}>Action taken: {d.action}</p>}
-          </div>
-        ))}
+    <div className="card" style={childDisclosures.length > 0 ? { border: '1.5px solid #fca5a5' } : {}}>
+      <div className="flex items-center justify-between mb-4">
+        <h2 className="text-xl font-bold" style={{ fontFamily: "'Playfair Display', Georgia, serif", color: childDisclosures.length > 0 ? '#991b1b' : '#2d3d26' }}>
+          Disclosures {childDisclosures.length > 0 ? `(${childDisclosures.length})` : ''}
+        </h2>
+        <button
+          className="text-xs font-semibold px-4 py-2 rounded-xl transition-all"
+          style={{ background: '#fee2e2', color: '#991b1b' }}
+          onClick={() => navigate(`/teaportal/counsellor/disclosure?childCode=${childCode}`)}
+        >
+          + Record disclosure
+        </button>
       </div>
+
+      {childDisclosures.length === 0 ? (
+        <div className="rounded-xl p-4 text-center" style={{ background: '#faf6f0', border: '1.5px dashed #d1c9be' }}>
+          <p className="text-sm" style={{ color: '#6a655f' }}>No disclosures recorded for this child.</p>
+        </div>
+      ) : (
+        <div className="space-y-3">
+          {childDisclosures.map((d) => (
+            <button
+              key={d._idx}
+              className="w-full text-left rounded-xl p-4 transition-all hover:brightness-95"
+              style={{ background: '#fef2f2' }}
+              onClick={() => navigate(`/teaportal/counsellor/disclosure?idx=${d._idx}`)}
+            >
+              <div className="flex items-center justify-between mb-2">
+                <div className="flex items-center gap-2">
+                  <span className="text-xs font-semibold px-2 py-0.5 rounded-full" style={{ background: '#fee2e2', color: '#991b1b' }}>{d.category}</span>
+                  <span className="text-xs" style={{ color: '#a0998f' }}>{d.date}{d.time ? ` · ${d.time}` : ''}</span>
+                </div>
+                <span className="text-xs px-2 py-0.5 rounded-full" style={STATUS_STYLE[d.status] || STATUS_STYLE.open}>
+                  {STATUS_LABEL[d.status] || d.status}
+                </span>
+              </div>
+              {d.words && (
+                <p className="text-sm mb-2" style={{ color: '#3a3a3a', lineHeight: 1.6 }}>
+                  <span className="font-medium">What was said: </span>{d.words}
+                </p>
+              )}
+              {d.dsl && <p className="text-xs" style={{ color: '#6a655f' }}>DSL informed: {d.dsl}</p>}
+              {d.action && <p className="text-xs mt-1" style={{ color: '#6a655f' }}>Action taken: {d.action}</p>}
+              {d.actionSteps && <p className="text-xs mt-1" style={{ color: '#6a655f' }}>Action steps: {d.actionSteps}</p>}
+              {d.followUp === 'waiting' && (
+                <p className="text-xs mt-2 font-medium" style={{ color: '#78350f' }}>⏳ Awaiting follow-up — tap to update</p>
+              )}
+            </button>
+          ))}
+        </div>
+      )}
       <p className="text-xs mt-3" style={{ color: '#a0998f' }}>
-        Disclosure records are for school use only. They are managed in line with the school's safeguarding policy.
+        Disclosure records are for school use only. Managed in line with the school's safeguarding policy.
       </p>
     </div>
   )
@@ -379,6 +405,147 @@ function summariseNotes(notes) {
   return `${count} session${count !== 1 ? 's' : ''} held (${first}${count > 1 ? ` – ${last}` : ''}). [Replace this line with a brief clinical narrative — key themes explored, the child's presentation and engagement, any significant shifts observed across the work.]`
 }
 
+function AboutCard({ code, storedChild }) {
+  const [editing, setEditing] = useState(false)
+  const [form, setForm] = useState({
+    referredBy:   storedChild?.referredBy   || '',
+    referralDate: storedChild?.referralDate || '',
+    waitingTime:  storedChild?.waitingTime  || '',
+    year:         storedChild?.year         || '',
+    age:          storedChild?.age          || '',
+    sex:          storedChild?.sex          || '',
+    send:         storedChild?.send         || '',
+    pupilPremium: storedChild?.pupilPremium || '',
+    lookedAfter:  storedChild?.lookedAfter  || 'No',
+    youngCarerEal:storedChild?.youngCarerEal|| 'No / No',
+    consent:      storedChild?.consent !== undefined ? storedChild.consent : true,
+    issue:        storedChild?.issue        || '',
+    status:       storedChild?.status       || 'active',
+  })
+
+  const save = () => {
+    const all = getFromStorage('tot_children', [])
+    const updated = all.map(c => c.code === code ? { ...c, ...form } : c)
+    localStorage.setItem('tot_children', JSON.stringify(updated))
+    setEditing(false)
+  }
+
+  const F = (key) => ({
+    value: form[key],
+    onChange: e => setForm(f => ({ ...f, [key]: e.target.value })),
+    className: 'input text-sm',
+  })
+
+  const display = { ...form }
+
+  if (editing) {
+    return (
+      <div className="card">
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="text-lg font-bold" style={{ fontFamily: "'Playfair Display', Georgia, serif", color: '#2d3d26' }}>Edit details</h2>
+          <div className="flex gap-2">
+            <button className="btn-primary text-xs px-4 py-2 rounded-xl" onClick={save}>Save</button>
+            <button className="btn-outline text-xs px-4 py-2 rounded-xl" onClick={() => setEditing(false)}>Cancel</button>
+          </div>
+        </div>
+        <div className="space-y-3 text-sm">
+          {[
+            ['Year group', 'year'], ['Age', 'age'], ['Sex', 'sex'],
+            ['SEND', 'send'], ['Pupil Premium', 'pupilPremium'],
+            ['Looked-after', 'lookedAfter'], ['Young carer / EAL', 'youngCarerEal'],
+            ['Referred by', 'referredBy'], ['Referral date', 'referralDate'],
+            ['Waiting time', 'waitingTime'], ['Presenting issue', 'issue'],
+          ].map(([label, key]) => (
+            <div key={key}>
+              <label className="label">{label}</label>
+              <input {...F(key)} />
+            </div>
+          ))}
+          <div>
+            <label className="label">Consent</label>
+            <div className="flex gap-2 mt-1">
+              {[true, false].map(v => (
+                <button key={String(v)} onClick={() => setForm(f => ({ ...f, consent: v }))}
+                  className="flex-1 py-2 rounded-xl text-xs font-medium"
+                  style={form.consent === v ? { background: '#2d3d26', color: 'white' } : { background: '#f3f4f6', color: '#6a655f' }}>
+                  {v ? 'Yes' : 'No'}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div>
+            <label className="label">Status</label>
+            <div className="flex gap-2 mt-1">
+              {[['active','Active'],['closed','Closed']].map(([v, l]) => (
+                <button key={v} onClick={() => setForm(f => ({ ...f, status: v }))}
+                  className="flex-1 py-2 rounded-xl text-xs font-medium"
+                  style={form.status === v ? { background: '#2d3d26', color: 'white' } : { background: '#f3f4f6', color: '#6a655f' }}>
+                  {l}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <div className="card">
+      <div className="flex items-center justify-between mb-4">
+        <h2 className="text-lg font-bold" style={{ fontFamily: "'Playfair Display', Georgia, serif", color: '#2d3d26' }}>About</h2>
+        <button className="btn-outline text-xs px-3 py-1.5 rounded-xl" onClick={() => setEditing(true)}>Edit</button>
+      </div>
+      <table className="w-full text-sm">
+        <tbody className="divide-y">
+          {[
+            ['Age', display.age], ['Year group', display.year], ['Sex', display.sex],
+            ['SEND', display.send], ['Pupil Premium', display.pupilPremium],
+            ['Looked-after', display.lookedAfter], ['Young carer / EAL', display.youngCarerEal],
+          ].map(([label, value]) => (
+            <tr key={label}>
+              <td className="py-2.5 pr-4" style={{ color: '#6a655f' }}>{label}</td>
+              <td className="py-2.5 font-medium text-right" style={{ color: '#2d3d26' }}>{value || '—'}</td>
+            </tr>
+          ))}
+          <tr>
+            <td className="py-2.5 pr-4" style={{ color: '#6a655f' }}>Consent received</td>
+            <td className="py-2.5 text-right">
+              <div className="flex justify-end gap-2">
+                <span className="px-3 py-0.5 rounded-full text-xs font-medium"
+                  style={display.consent ? { background: '#2d3d26', color: 'white' } : { background: '#f3f4f6', color: '#a0998f', border: '1px solid #d1c9be' }}>Yes</span>
+                <span className="px-3 py-0.5 rounded-full text-xs font-medium border"
+                  style={!display.consent ? { background: '#fee2e2', color: '#991b1b', border: '1px solid #fca5a5' } : { borderColor: '#d1c9be', color: '#a0998f' }}>No</span>
+              </div>
+            </td>
+          </tr>
+          {[
+            ['Referred by', display.referredBy], ['Referral date', display.referralDate], ['Waiting time', display.waitingTime],
+          ].map(([label, value]) => (
+            <tr key={label}>
+              <td className="py-2.5 pr-4" style={{ color: '#6a655f' }}>{label}</td>
+              <td className="py-2.5 font-medium text-right" style={{ color: '#2d3d26' }}>{value || '—'}</td>
+            </tr>
+          ))}
+          {display.issue && (
+            <tr>
+              <td className="py-2.5 pr-4 align-top" style={{ color: '#6a655f' }}>Presenting issues</td>
+              <td className="py-2.5">
+                <div className="flex flex-wrap justify-end gap-1.5">
+                  <span className="badge-green text-xs">{display.issue}</span>
+                </div>
+              </td>
+            </tr>
+          )}
+        </tbody>
+      </table>
+      <div className="mt-5 text-xs rounded-xl p-3" style={{ background: '#faf6f0', color: '#6a655f' }}>
+        Code and initials only. No full names, addresses or contact details are stored.
+      </div>
+    </div>
+  )
+}
+
 export default function ChildProfile() {
   const { code } = useParams()
   const navigate = useNavigate()
@@ -479,72 +646,8 @@ This report is for school use only. It is not for sharing outside the school wit
 
       <div className="grid grid-cols-5 gap-5">
         {/* Left: About */}
-        <div className="col-span-2 card">
-          <h2 className="text-lg font-bold mb-4" style={{ fontFamily: "'Playfair Display', Georgia, serif", color: '#2d3d26' }}>
-            About
-          </h2>
-          <table className="w-full text-sm">
-            <tbody className="divide-y" style={{ '--tw-divide-opacity': 1 }}>
-              {[
-                ['Age', child.age],
-                ['Year group', child.year],
-                ['Sex', child.sex],
-                ['SEND', child.send],
-                ['Pupil Premium', child.pupilPremium],
-                ['Looked-after', child.lookedAfter],
-                ['Young carer / EAL', child.youngCarerEal],
-              ].map(([label, value]) => (
-                <tr key={label}>
-                  <td className="py-2.5 pr-4" style={{ color: '#6a655f' }}>{label}</td>
-                  <td className="py-2.5 font-medium text-right" style={{ color: '#2d3d26' }}>{value}</td>
-                </tr>
-              ))}
-              <tr>
-                <td className="py-2.5 pr-4" style={{ color: '#6a655f' }}>Consent received</td>
-                <td className="py-2.5 text-right">
-                  <div className="flex justify-end gap-2">
-                    <span
-                      className="px-3 py-0.5 rounded-full text-xs font-medium"
-                      style={child.consent ? { background: '#2d3d26', color: 'white' } : { background: '#f3f4f6', color: '#a0998f', border: '1px solid #d1c9be' }}
-                    >Yes</span>
-                    <span
-                      className="px-3 py-0.5 rounded-full text-xs font-medium border"
-                      style={!child.consent ? { background: '#fee2e2', color: '#991b1b', border: '1px solid #fca5a5' } : { borderColor: '#d1c9be', color: '#a0998f' }}
-                    >No</span>
-                  </div>
-                </td>
-              </tr>
-              {[
-                ['Referred by', child.referredBy],
-                ['Referral date', child.referralDate],
-                ['Waiting time', child.waitingTime],
-              ].map(([label, value]) => (
-                <tr key={label}>
-                  <td className="py-2.5 pr-4" style={{ color: '#6a655f' }}>{label}</td>
-                  <td className="py-2.5 font-medium text-right" style={{ color: '#2d3d26' }}>{value}</td>
-                </tr>
-              ))}
-              {child.issues.length > 0 && (
-                <tr>
-                  <td className="py-2.5 pr-4 align-top" style={{ color: '#6a655f' }}>Presenting issues</td>
-                  <td className="py-2.5">
-                    <div className="flex flex-wrap justify-end gap-1.5">
-                      {child.issues.map(i => (
-                        <span key={i} className="badge-green text-xs">{i}</span>
-                      ))}
-                    </div>
-                  </td>
-                </tr>
-              )}
-            </tbody>
-          </table>
-
-          <div
-            className="mt-5 text-xs rounded-xl p-3"
-            style={{ background: '#faf6f0', color: '#6a655f' }}
-          >
-            Code and initials only. No full names, addresses or contact details are stored.
-          </div>
+        <div className="col-span-2">
+          <AboutCard code={code} storedChild={storedChild} />
         </div>
 
         {/* Right column */}

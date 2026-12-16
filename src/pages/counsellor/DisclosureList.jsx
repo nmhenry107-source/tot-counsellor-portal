@@ -1,28 +1,47 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useCounsellorSchool } from '../../contexts/CounsellorContext'
 
-const INITIAL_DISCLOSURES = []
-
 const STATUS_STYLES = {
-  'Open':      { bg: '#fee2e2', text: '#991b1b' },
-  'Follow-up': { bg: '#fef3c7', text: '#78350f' },
-  'Closed':    { bg: '#eef4e8', text: '#2d3d26' },
+  'open':      { bg: '#fee2e2', text: '#991b1b', label: 'Open' },
+  'follow-up': { bg: '#fef3c7', text: '#78350f', label: 'Follow-up' },
+  'closed':    { bg: '#eef4e8', text: '#2d3d26', label: 'Closed' },
 }
 
-const STATUSES = ['Open', 'Follow-up', 'Closed']
+function loadDisclosures() {
+  try { return JSON.parse(localStorage.getItem('tot_disclosures') || '[]') } catch { return [] }
+}
 
 export default function DisclosureList() {
   const navigate = useNavigate()
   const { selectedSchoolId } = useCounsellorSchool()
-  const [disclosures, setDisclosures] = useState(INITIAL_DISCLOSURES)
-  const [openMenu, setOpenMenu] = useState(null)
+  const [disclosures, setDisclosures] = useState([])
 
-  const filtered = disclosures.filter(d => d.schoolId === selectedSchoolId)
+  useEffect(() => {
+    setDisclosures(loadDisclosures())
+  }, [])
 
-  const changeStatus = (id, newStatus) => {
-    setDisclosures(prev => prev.map(d => d.id === id ? { ...d, status: newStatus } : d))
-    setOpenMenu(null)
+  // Show disclosures for this school (match by schoolId or by looking up child's schoolId)
+  const allChildren = (() => {
+    try { return JSON.parse(localStorage.getItem('tot_children') || '[]') } catch { return [] }
+  })()
+
+  const childSchool = (code) => allChildren.find(c => c.code === code)?.schoolId
+
+  const filtered = disclosures
+    .map((d, idx) => ({ ...d, _idx: idx }))
+    .filter(d => {
+      if (d.schoolId) return d.schoolId === selectedSchoolId
+      if (d.childCode) return childSchool(d.childCode) === selectedSchoolId
+      return true
+    })
+    .reverse()
+
+  const changeStatus = (realIdx, newStatus) => {
+    const list = loadDisclosures()
+    list[realIdx] = { ...list[realIdx], status: newStatus }
+    localStorage.setItem('tot_disclosures', JSON.stringify(list))
+    setDisclosures([...list])
   }
 
   return (
@@ -32,10 +51,7 @@ export default function DisclosureList() {
           <h1 className="page-title">Disclosures</h1>
           <p className="page-subtitle">All safeguarding records for your caseload</p>
         </div>
-        <button
-          className="btn-primary"
-          onClick={() => navigate('/teaportal/counsellor/disclosure')}
-        >
+        <button className="btn-primary" onClick={() => navigate('/teaportal/counsellor/disclosure')}>
           Record a disclosure
         </button>
       </div>
@@ -48,57 +64,41 @@ export default function DisclosureList() {
         ) : (
           <div className="space-y-3">
             {filtered.map(d => {
-              const sc = STATUS_STYLES[d.status] || STATUS_STYLES['Open']
-              const isOpen = openMenu === d.id
+              const sc = STATUS_STYLES[d.status] || STATUS_STYLES['open']
+              const isOpen = d.status === 'open'
               return (
-                <div
-                  key={d.id}
-                  className="flex items-center gap-4 rounded-xl px-5 py-4"
-                  style={{ background: d.status === 'Open' ? '#fef2f2' : '#faf6f0' }}
+                <button
+                  key={d._idx}
+                  className="w-full flex items-center gap-4 rounded-xl px-5 py-4 text-left transition-all hover:brightness-95"
+                  style={{ background: isOpen ? '#fef2f2' : '#faf6f0' }}
+                  onClick={() => navigate(`/teaportal/counsellor/disclosure?idx=${d._idx}`)}
                 >
-                  {/* Info — click to open record */}
-                  <button
-                    className="flex-1 text-left"
-                    onClick={() => navigate('/teaportal/counsellor/disclosure')}
-                  >
-                    <div className="text-sm font-semibold" style={{ color: d.status === 'Open' ? '#c0392b' : '#2d3d26' }}>
-                      {d.code}
+                  <div className="flex-1 min-w-0">
+                    <div className="text-sm font-semibold" style={{ color: isOpen ? '#991b1b' : '#2d3d26' }}>
+                      {d.childCode || 'No child linked'} · {d.category}
                     </div>
                     <div className="text-xs mt-0.5" style={{ color: '#6a655f' }}>
-                      {d.date} · {d.category}
+                      {d.date}{d.time ? ` · ${d.time}` : ''}
+                      {d.dsl ? ` · DSL: ${d.dsl}` : ''}
                     </div>
-                  </button>
-
-                  {/* Status badge + change menu */}
-                  <div className="relative">
-                    <button
-                      onClick={() => setOpenMenu(isOpen ? null : d.id)}
-                      className="text-xs font-medium px-3 py-1.5 rounded-full flex items-center gap-1.5 transition-all"
-                      style={{ background: sc.bg, color: sc.text }}
-                    >
-                      {d.status}
-                      <span style={{ opacity: 0.6 }}>▾</span>
-                    </button>
-
-                    {isOpen && (
-                      <div
-                        className="absolute right-0 top-9 z-10 rounded-xl shadow-lg overflow-hidden"
-                        style={{ background: '#fff', border: '1px solid #e8e3dd', minWidth: 130 }}
-                      >
-                        {STATUSES.map(s => (
-                          <button
-                            key={s}
-                            onClick={() => changeStatus(d.id, s)}
-                            className="w-full text-left px-4 py-2 text-xs font-medium hover:bg-tot-mist transition-colors"
-                            style={{ color: d.status === s ? '#2d3d26' : '#6a655f', fontWeight: d.status === s ? 700 : 500 }}
-                          >
-                            {s}
-                          </button>
-                        ))}
+                    {d.words && (
+                      <div className="text-xs mt-1 truncate" style={{ color: '#a0998f' }}>
+                        "{d.words.slice(0, 80)}{d.words.length > 80 ? '…' : ''}"
                       </div>
                     )}
                   </div>
-                </div>
+                  <div className="flex flex-col items-end gap-2 shrink-0">
+                    <span className="text-xs font-medium px-3 py-1 rounded-full"
+                      style={{ background: sc.bg, color: sc.text }}>
+                      {sc.label}
+                    </span>
+                    {d.followUp === 'waiting' && (
+                      <span className="text-xs px-2 py-0.5 rounded-full" style={{ background: '#fef3c7', color: '#78350f' }}>
+                        Awaiting follow-up
+                      </span>
+                    )}
+                  </div>
+                </button>
               )
             })}
           </div>
