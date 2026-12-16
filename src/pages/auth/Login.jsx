@@ -40,7 +40,7 @@ export default function Login() {
             style={{ width: 140, height: 88, background: 'white', boxShadow: '0 2px 12px rgba(45,61,38,0.08)' }}
           >
             <img
-              src={`${import.meta.env.BASE_URL}tot-logo-sofa.webp`}
+              src="/teaportal/tot-logo-sofa.webp"
               alt="Tea of Therapy"
               style={{ width: 130, height: 82, objectFit: 'contain' }}
               onError={e => {

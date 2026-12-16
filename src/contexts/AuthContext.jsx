@@ -97,9 +97,9 @@ export function AuthProvider({ children }) {
       .eq('id', data.user.id)
       .single()
 
-    return profileError
-      ? { error: { message: 'Account found but no portal profile exists. Contact support.' } }
-      : { data: profile, error: null }
+    if (profileError) return { error: { message: 'Account found but no portal profile exists. Contact support.' } }
+    setUser(profile)
+    return { data: profile, error: null }
   }
 
   // ── verifyMFA ─────────────────────────────────────────────────────────────

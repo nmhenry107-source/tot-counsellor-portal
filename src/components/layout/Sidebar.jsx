@@ -50,13 +50,10 @@ export default function Sidebar() {
           style={{ width: 174, height: 108, background: '#faf6f0' }}
         >
           <img
-            src={`${import.meta.env.BASE_URL}tot-logo-sofa.webp`}
+            src="/teaportal/tot-logo-sofa.webp"
             alt="Tea of Therapy"
             style={{ width: 160, height: 100, objectFit: 'contain' }}
-            onError={e => {
-              e.target.style.display = 'none'
-              e.target.parentNode.innerHTML = '<div style="font-size:11px;color:#2d3d26;font-weight:700;text-align:center;padding:8px;line-height:1.3">Tea of<br/>Therapy</div>'
-            }}
+            onError={e => { e.target.style.display = 'none' }}
           />
         </div>
       </div>
