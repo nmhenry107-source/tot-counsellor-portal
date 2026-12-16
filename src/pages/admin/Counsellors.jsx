@@ -79,6 +79,10 @@ export default function AdminCounsellors() {
 
   const counsellors = mergeByEmail(inviteCounsellors, recCounsellors)
 
+  // Build assigned-schools lookup
+  const schools = getStored('tot_schools', [])
+  const assignedSchools = (counsellorId) => schools.filter(s => s.counsellorId === counsellorId)
+
   const openForm = () => { setFname(''); setFemail(''); setFinvited(false); setFerror(''); setShowForm(true) }
 
   const sendInvite = async () => {
@@ -120,7 +124,13 @@ export default function AdminCounsellors() {
 
   const openEdit = (c) => {
     setEditing(c.id)
-    setEditVals({ dbsNumber: c.dbsNumber === '—' ? '' : c.dbsNumber, dbsExpiry: c.dbsExpiry === '—' ? '' : c.dbsExpiry, membership: c.membership === '—' ? '' : c.membership, membershipNo: c.membershipNo === '—' ? '' : c.membershipNo })
+    setEditVals({
+      dbsNumber:    c.dbsNumber  === '—' ? '' : c.dbsNumber,
+      dbsExpiry:    c.dbsExpiry  === '—' ? '' : c.dbsExpiry,
+      membership:   c.membership === '—' ? '' : c.membership,
+      membershipNo: c.membershipNo === '—' ? '' : c.membershipNo,
+      checks: { ...c.checks },
+    })
   }
 
   const saveEdit = async (c) => {
@@ -133,9 +143,9 @@ export default function AdminCounsellors() {
         headers: { 'apikey': SUPABASE_ANON_KEY, 'Authorization': `Bearer ${SUPABASE_ANON_KEY}`, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
         body: JSON.stringify({ dbs_number: editVals.dbsNumber || null, dbs_expiry: editVals.dbsExpiry || null, membership: editVals.membership || null, membership_number: editVals.membershipNo || null }),
       })
-      setInviteCounsellors(prev => prev.map(x => x.id !== c.id ? x : { ...x, dbsNumber: editVals.dbsNumber || '—', dbsExpiry: editVals.dbsExpiry || '—', membership: editVals.membership || '—', membershipNo: editVals.membershipNo || '—', checks: { ...x.checks, dbs: !!editVals.dbsNumber, membership: !!editVals.membership } }))
+      setInviteCounsellors(prev => prev.map(x => x.id !== c.id ? x : { ...x, dbsNumber: editVals.dbsNumber || '—', dbsExpiry: editVals.dbsExpiry || '—', membership: editVals.membership || '—', membershipNo: editVals.membershipNo || '—', checks: { ...editVals.checks } }))
     } else {
-      const updated = recCounsellors.map(x => x.id !== c.id ? x : { ...x, dbsNumber: editVals.dbsNumber || '—', dbsExpiry: editVals.dbsExpiry || '—', membership: editVals.membership || '—', membershipNo: editVals.membershipNo || '—' })
+      const updated = recCounsellors.map(x => x.id !== c.id ? x : { ...x, dbsNumber: editVals.dbsNumber || '—', dbsExpiry: editVals.dbsExpiry || '—', membership: editVals.membership || '—', membershipNo: editVals.membershipNo || '—', checks: { ...editVals.checks } })
       setRecCounsellors(updated)
       localStorage.setItem('tot_placed_counsellors', JSON.stringify(updated))
     }
@@ -228,9 +238,16 @@ export default function AdminCounsellors() {
                 {c.dbsNumber !== '—' && (
                   <div className="text-xs mt-0.5" style={{ color: '#a0998f' }}>DBS: {c.dbsNumber}{c.dbsExpiry !== '—' ? ` (expires ${c.dbsExpiry})` : ''}</div>
                 )}
-                {c.schools?.length > 0 && (
-                  <div className="text-xs mt-1" style={{ color: '#3a3a3a' }}>Schools: {c.schools.join(', ')}</div>
-                )}
+                {(() => {
+                  const mySchools = assignedSchools(c.id)
+                  return mySchools.length > 0 ? (
+                    <div className="text-xs mt-1" style={{ color: '#3a7d44', fontWeight: 500 }}>
+                      📍 {mySchools.map(s => s.name).join(', ')}
+                    </div>
+                  ) : (
+                    <div className="text-xs mt-1" style={{ color: '#a0998f' }}>Not yet assigned to a school</div>
+                  )
+                })()}
               </div>
               <div className="flex gap-3 items-center">
                 <button
@@ -271,6 +288,23 @@ export default function AdminCounsellors() {
                       />
                     </div>
                   ))}
+                </div>
+                <div className="mb-4">
+                  <div className="text-xs font-semibold mb-2" style={{ color: '#2d3d26' }}>Compliance checks</div>
+                  <div className="grid grid-cols-2 gap-2">
+                    {Object.entries(CHECK_LABELS).map(([key, label]) => (
+                      <label key={key} className="flex items-center gap-2 text-xs cursor-pointer select-none" style={{ color: '#3a3a3a' }}>
+                        <input
+                          type="checkbox"
+                          checked={!!(editVals.checks?.[key])}
+                          onChange={e => setEditVals(v => ({ ...v, checks: { ...v.checks, [key]: e.target.checked } }))}
+                          className="rounded"
+                          style={{ accentColor: '#3a7d44', width: 14, height: 14 }}
+                        />
+                        {label}
+                      </label>
+                    ))}
+                  </div>
                 </div>
                 <div className="flex gap-3">
                   <button className="btn-primary text-sm px-5 py-2 rounded-xl" onClick={() => saveEdit(c)} disabled={saving}>
@@ -334,6 +368,7 @@ export default function AdminCounsellors() {
                   <div className="text-xs font-semibold mb-2" style={{ color: '#2d3d26' }}>Details</div>
                   <div className="space-y-1.5 text-xs">
                     {[
+                      ['Assigned school(s)', (() => { const ms = assignedSchools(c.id); return ms.length ? ms.map(s => s.name).join(', ') : 'None' })()],
                       ['Membership', c.membership],
                       ['Membership No.', c.membershipNo],
                       ['DBS number', c.dbsNumber],
