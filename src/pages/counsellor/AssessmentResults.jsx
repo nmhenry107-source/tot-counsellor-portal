@@ -31,12 +31,15 @@ function ScoreCard({ label, score, band, bandIdx, bandTotal, max }) {
 export default function AssessmentResults() {
   const { code } = useParams()
   const location = useLocation()
-  const { measure, measureName, score, cutoffs, subscaleScores } = location.state || {}
+  const { measure, measureName, score, cutoffs, subscaleScores, goals } = location.state || {}
 
-  const hasRealData = score !== undefined && score !== null
-  const bandIdx = hasRealData && cutoffs ? cutoffs.findIndex(c => score <= c.max) : -1
-  const band = hasRealData && cutoffs ? (cutoffs[bandIdx] || cutoffs[cutoffs.length - 1]) : null
+  const isGBO = measure === 'gbo' || !!goals
+  const hasRealData = isGBO ? (goals && goals.some(g => g.text?.trim())) : (score !== undefined && score !== null)
+  const bandIdx = !isGBO && hasRealData && cutoffs ? cutoffs.findIndex(c => score <= c.max) : -1
+  const band = !isGBO && hasRealData && cutoffs ? (cutoffs[bandIdx] || cutoffs[cutoffs.length - 1]) : null
   const resolvedBandIdx = bandIdx === -1 ? (cutoffs?.length ?? 1) - 1 : bandIdx
+
+  const filledGoals = goals ? goals.filter(g => g.text?.trim()) : []
 
   return (
     <div>
@@ -50,7 +53,7 @@ export default function AssessmentResults() {
         <div>
           <h1 className="page-title">{measureName || 'Assessment'} · {code}</h1>
           <p className="text-sm" style={{ color: '#6a655f' }}>
-            Opening assessment — scored automatically
+            {isGBO ? 'Opening goals — to be re-rated at closing' : 'Opening assessment — scored automatically'}
           </p>
         </div>
         <span className="px-4 py-2 rounded-full text-sm font-medium" style={{ background: '#eef4e8', color: '#2d3d26', border: '1.5px solid #c6d9b5' }}>
@@ -64,7 +67,52 @@ export default function AssessmentResults() {
         </div>
       )}
 
-      {hasRealData && (
+      {isGBO && hasRealData && (
+        <>
+          <div className="card mb-5">
+            <h2 className="text-lg font-bold mb-4" style={{ fontFamily: "'Playfair Display', Georgia, serif", color: '#2d3d26' }}>
+              Goals saved
+            </h2>
+            <div className="space-y-4">
+              {filledGoals.map((g, i) => (
+                <div key={i} className="rounded-xl p-4" style={{ background: '#faf6f0' }}>
+                  <div className="text-xs font-semibold uppercase tracking-wider mb-2" style={{ color: '#a0998f' }}>Goal {i + 1}</div>
+                  <p className="text-sm font-medium mb-3" style={{ color: '#2d3d26' }}>{g.text}</p>
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs" style={{ color: '#6a655f' }}>Opening rating:</span>
+                    <span className="text-sm font-bold px-3 py-1 rounded-full" style={{ background: '#2d3d26', color: 'white' }}>{g.opening} / 10</span>
+                    <div className="flex-1 h-1.5 rounded-full overflow-hidden ml-2" style={{ background: '#e8e0d4' }}>
+                      <div className="h-full rounded-full" style={{ width: `${(g.opening / 10) * 100}%`, background: '#9fbd84' }} />
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="mt-4 rounded-xl p-3 text-xs" style={{ background: '#eef4e8', color: '#3a5c2e' }}>
+              These goals will be re-rated at the end of the work. The difference between opening and closing scores measures progress.
+            </div>
+          </div>
+          <div className="card">
+            <h2 className="text-lg font-bold mb-4" style={{ fontFamily: "'Playfair Display', Georgia, serif", color: '#2d3d26' }}>What happens next</h2>
+            <div className="grid grid-cols-3 gap-4">
+              <div className="card-cream">
+                <div className="text-sm font-semibold mb-2" style={{ color: '#2d3d26' }}>Revisit goals</div>
+                <div className="text-sm" style={{ color: '#6a655f' }}>Check in on each goal during sessions and adjust the wording if the young person's priorities change.</div>
+              </div>
+              <div className="card-cream">
+                <div className="text-sm font-semibold mb-2" style={{ color: '#2d3d26' }}>Closing rating</div>
+                <div className="text-sm" style={{ color: '#6a655f' }}>Re-rate each goal at the end of the work to calculate how far they have moved.</div>
+              </div>
+              <div className="card-cream">
+                <div className="text-sm font-semibold mb-2" style={{ color: '#2d3d26' }}>School reports</div>
+                <div className="text-sm" style={{ color: '#6a655f' }}>Schools see only aggregate impact data — never the content of a child's individual goals.</div>
+              </div>
+            </div>
+          </div>
+        </>
+      )}
+
+      {!isGBO && hasRealData && (
         <>
           {/* Total score */}
           <div className="card mb-5">
