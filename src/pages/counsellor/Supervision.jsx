@@ -1,11 +1,9 @@
 import { useState, useEffect } from 'react'
 import { useAuth } from '../../contexts/AuthContext'
+import { supabase } from '../../lib/supabase'
 
-function getSessions() {
+function getLocalSessions() {
   try { return JSON.parse(localStorage.getItem('tot_supervision') || '[]') } catch { return [] }
-}
-function saveSessions(list) {
-  localStorage.setItem('tot_supervision', JSON.stringify(list))
 }
 
 const DURATIONS = [
@@ -24,32 +22,43 @@ export default function Supervision() {
   const [saved, setSaved]           = useState(false)
 
   useEffect(() => {
-    const all = getSessions()
-    const mine = user?.email
-      ? all.filter(s => !s.counsellorEmail || s.counsellorEmail === user.email)
-      : all
-    setSessions(mine)
-  }, [user])
+    if (!user?.email) return
+    if (!supabase) {
+      const all = getLocalSessions()
+      setSessions(all.filter(s => !s.counsellorEmail || s.counsellorEmail === user.email))
+      return
+    }
+    supabase.from('supervision_sessions')
+      .select('*')
+      .eq('counsellor_email', user.email)
+      .order('created_at', { ascending: false })
+      .then(({ data }) => {
+        setSessions((data || []).map(r => ({
+          date: r.date, duration: r.duration, supervisor: r.supervisor,
+          notes: r.notes, counsellorEmail: r.counsellor_email, savedAt: r.created_at,
+        })))
+      })
+  }, [user?.email])
 
-  const handleSave = () => {
+  const handleSave = async () => {
     if (!month.trim()) return
     const record = {
-      date: month.trim(),
-      duration: length,
-      supervisor: supervisor.trim(),
-      notes: notes.trim(),
-      counsellorEmail: user?.email || null,
-      savedAt: new Date().toISOString(),
+      date: month.trim(), duration: length,
+      supervisor: supervisor.trim(), notes: notes.trim(),
+      counsellorEmail: user?.email || null, savedAt: new Date().toISOString(),
     }
-    const all = getSessions()
-    all.push(record)
-    saveSessions(all)
-
-    const mine = user?.email
-      ? all.filter(s => !s.counsellorEmail || s.counsellorEmail === user.email)
-      : all
-    setSessions(mine)
-
+    if (supabase) {
+      await supabase.from('supervision_sessions').insert({
+        counsellor_email: user?.email || null,
+        date: record.date, duration: record.duration,
+        supervisor: record.supervisor, notes: record.notes,
+      })
+    } else {
+      const all = getLocalSessions()
+      all.push(record)
+      localStorage.setItem('tot_supervision', JSON.stringify(all))
+    }
+    setSessions(prev => [record, ...prev])
     setSaved(true)
     setMonth('')
     setSupervisor('')
