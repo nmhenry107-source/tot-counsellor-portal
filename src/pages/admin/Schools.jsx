@@ -141,19 +141,28 @@ export default function AdminSchools() {
       try { setSchools(JSON.parse(localStorage.getItem('tot_schools') || '[]')) } catch {}
       return
     }
-    const { data } = await supabase.from('schools').select('*').order('name')
-    if (data) setSchools(data.map(s => ({
-      ...s,
-      type:         s.phase || s.school_type || 'Primary',
-      package:      s.pack_type || '',
-      status:       s.status ? (s.status.charAt(0).toUpperCase() + s.status.slice(1)) : 'Active',
-      counsellorId: s.counsellor_email || null,
-      dslEmail:     s.dsl_email || '',
-      feedbackLinks: s.feedback_links || [],
-      activeChildren: s.credits_used || 0,
-      waitingChildren: 0,
-      nextSession: '—',
-    })))
+    const [{ data }, { data: childRows }] = await Promise.all([
+      supabase.from('schools').select('*').order('name'),
+      supabase.from('children').select('school_id, status'),
+    ])
+    if (data) {
+      const countsBySchool = {}
+      ;(childRows || []).forEach(c => {
+        if (c.status !== 'closed') countsBySchool[c.school_id] = (countsBySchool[c.school_id] || 0) + 1
+      })
+      setSchools(data.map(s => ({
+        ...s,
+        type:         s.phase || s.school_type || 'Primary',
+        package:      s.pack_type || '',
+        status:       s.status ? (s.status.charAt(0).toUpperCase() + s.status.slice(1)) : 'Active',
+        counsellorId: s.counsellor_email || null,
+        dslEmail:     s.dsl_email || '',
+        feedbackLinks: s.feedback_links || [],
+        activeChildren: countsBySchool[s.id] || 0,
+        waitingChildren: 0,
+        nextSession: '—',
+      })))
+    }
   }, [])
 
   useEffect(() => { loadSchools() }, [loadSchools])

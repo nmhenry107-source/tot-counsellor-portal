@@ -25,11 +25,12 @@ import Evaluations          from './pages/counsellor/Evaluations'
 import AdminDashboard   from './pages/admin/Dashboard'
 import Recruitment      from './pages/admin/Recruitment'
 import AdminSchools     from './pages/admin/Schools'
-import AdminCounsellors from './pages/admin/Counsellors'
-import AdminDisclosures from './pages/admin/Disclosures'
-import AdminReports     from './pages/admin/Reports'
-import ExportData       from './pages/admin/ExportData'
-import ChildFeedback    from './pages/admin/ChildFeedback'
+import AdminCounsellors  from './pages/admin/Counsellors'
+import AdminDisclosures  from './pages/admin/Disclosures'
+import AdminReports      from './pages/admin/Reports'
+import ExportData        from './pages/admin/ExportData'
+import ChildFeedback     from './pages/admin/ChildFeedback'
+import AdminSupervision  from './pages/admin/Supervision'
 
 
 function ProtectedRoute({ children, roles }) {
@@ -115,8 +116,9 @@ export default function App() {
               <Route path="schools"     element={<AdminSchools />} />
               <Route path="counsellors" element={<AdminCounsellors />} />
               <Route path="recruitment" element={<Recruitment />} />
-              <Route path="disclosures" element={<AdminDisclosures />} />
-              <Route path="reports"     element={<AdminReports />} />
+              <Route path="disclosures"  element={<AdminDisclosures />} />
+              <Route path="supervision"  element={<AdminSupervision />} />
+              <Route path="reports"      element={<AdminReports />} />
               <Route path="export"      element={<ExportData />} />
               <Route path="feedback"    element={<ChildFeedback />} />
               <Route path="*"           element={<Navigate to="/counsellorportal/admin/overview" replace />} />

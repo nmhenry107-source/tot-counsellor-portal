@@ -16,6 +16,7 @@ const ADMIN_NAV = [
   { label: 'Counsellors',    to: '/counsellorportal/admin/counsellors' },
   { label: 'Recruitment',    to: '/counsellorportal/admin/recruitment' },
   { label: 'Disclosures',    to: '/counsellorportal/admin/disclosures' },
+  { label: 'Supervision',    to: '/counsellorportal/admin/supervision' },
   { label: 'Impact reports', to: '/counsellorportal/admin/reports' },
   { label: 'Child feedback', to: '/counsellorportal/admin/feedback' },
   { label: 'Export data',    to: '/counsellorportal/admin/export' },
