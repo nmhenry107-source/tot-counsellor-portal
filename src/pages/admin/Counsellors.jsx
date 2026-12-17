@@ -94,7 +94,7 @@ export default function AdminCounsellors() {
           nextSupervision: '—',
           supervisionHours: 0,
           supervisionAllowance: 1,
-          status: r.status === 'completed' ? 'Ready to place' : 'Invited — awaiting details',
+          status: byEmail[r.email]?.length ? 'Active' : (r.status === 'completed' ? 'Ready to place' : 'Invited — awaiting details'),
           checks: { dbs: !!r.dbs_number, insurance: false, references: false, qualification: false, membership: !!r.membership },
         })), ...extraCounsellors])
         setLoading(false)
@@ -145,7 +145,7 @@ export default function AdminCounsellors() {
           dbsNumber: r.dbs_number || '—', dbsExpiry: r.dbs_expiry || '—',
           schools: [], activeCaseload: 0, lastSupervision: '—', nextSupervision: '—',
           supervisionHours: 0, supervisionAllowance: 1,
-          status: r.status === 'completed' ? 'Ready to place' : 'Invited — awaiting details',
+          status: schoolsByEmail[r.email]?.length ? 'Active' : (r.status === 'completed' ? 'Ready to place' : 'Invited — awaiting details'),
           checks: { dbs: !!r.dbs_number, insurance: false, references: false, qualification: false, membership: !!r.membership },
         })))
       })
