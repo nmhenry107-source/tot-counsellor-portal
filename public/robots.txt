@@ -1,0 +1,7 @@
+# Tea of Therapy — teaoftherapy.com
+# All search engines and AI assistants are welcome to read this site.
+User-agent: *
+Allow: /
+Disallow: /counsellorportal/
+
+Sitemap: https://www.teaoftherapy.com/sitemap.xml
