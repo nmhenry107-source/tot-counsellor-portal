@@ -43,7 +43,7 @@ export function CounsellorProvider({ children }) {
       .catch(() => setLoading(false))
   }, [])
 
-  // For counsellor role: find which schools they're assigned to via counsellors table
+  // For counsellor role: find which schools they're assigned to via schools table
   const [counsellorSchoolIds, setCounsellorSchoolIds] = useState(null)
 
   useEffect(() => {
@@ -51,11 +51,11 @@ export function CounsellorProvider({ children }) {
     if (IS_MOCK) return
 
     supabase
-      .from('counsellors')
-      .select('school_id')
-      .eq('email', user.email)
+      .from('schools')
+      .select('id')
+      .eq('counsellor_email', user.email)
       .then(({ data }) => {
-        setCounsellorSchoolIds((data || []).map(r => r.school_id))
+        setCounsellorSchoolIds((data || []).map(r => r.id))
       })
       .catch(() => {})
   }, [user?.email, user?.role])
