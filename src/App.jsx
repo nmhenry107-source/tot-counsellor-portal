@@ -4,9 +4,10 @@ import { CounsellorProvider } from './contexts/CounsellorContext'
 import Layout from './components/layout/Layout'
 
 // Auth
-import Login        from './pages/auth/Login'
-import MFAChallenge from './pages/auth/MFAChallenge'
-import MFASetup     from './pages/auth/MFASetup'
+import Login              from './pages/auth/Login'
+import MFAChallenge       from './pages/auth/MFAChallenge'
+import MFASetup           from './pages/auth/MFASetup'
+import StudentEvaluation  from './pages/StudentEvaluation'
 
 // Counsellor
 import Caseload             from './pages/counsellor/Caseload'
@@ -77,9 +78,10 @@ export default function App() {
       <Route path="/counsellorportal/" element={<PortalRoot />} />
 
       {/* Auth */}
-      <Route path="/counsellorportal/login"         element={<Login />} />
-      <Route path="/counsellorportal/mfa-challenge" element={<MFAChallenge />} />
-      <Route path="/counsellorportal/mfa-setup"     element={<MFASetup />} />
+      <Route path="/counsellorportal/login"              element={<Login />} />
+      <Route path="/counsellorportal/mfa-challenge"      element={<MFAChallenge />} />
+      <Route path="/counsellorportal/mfa-setup"          element={<MFASetup />} />
+      <Route path="/counsellorportal/student-evaluation" element={<StudentEvaluation />} />
 
       {/* Counsellor */}
       <Route path="/counsellorportal/counsellor/*" element={

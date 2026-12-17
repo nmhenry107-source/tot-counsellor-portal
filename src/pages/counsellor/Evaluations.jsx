@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Info, CheckCircle2 } from 'lucide-react'
+import { Info, CheckCircle2, Link2 } from 'lucide-react'
 import { useAuth } from '../../contexts/AuthContext'
 import { useCounsellorSchool } from '../../contexts/CounsellorContext'
 import { EVAL_QUESTIONS, FACES, listEvaluations, saveEvaluation, positiveScore } from '../../lib/evaluations'
@@ -16,6 +16,16 @@ export default function Evaluations() {
   const [saving, setSaving] = useState(false)
   const [message, setMessage] = useState(null)
   const [list, setList] = useState([])
+
+  const [copied, setCopied] = useState(false)
+  const studentFormUrl = `${window.location.origin}/counsellorportal/student-evaluation${selectedSchool ? `?school=${encodeURIComponent(selectedSchool.name)}` : ''}`
+
+  const copyLink = () => {
+    navigator.clipboard.writeText(studentFormUrl).then(() => {
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    })
+  }
 
   const children = (() => {
     try { return JSON.parse(localStorage.getItem('tot_children') || '[]') } catch { return [] }
@@ -71,6 +81,25 @@ export default function Evaluations() {
       <p className="page-subtitle">
         Complete this with the child at the end of their counselling.{selectedSchool ? ` · ${selectedSchool.name}` : ''}
       </p>
+
+      {/* Student self-evaluation link */}
+      <div
+        className="rounded-xl px-5 py-4 mb-5 flex items-center justify-between gap-4 flex-wrap"
+        style={{ background: '#f0eaf8', border: '1.5px solid #D69BD6' }}
+      >
+        <div className="flex items-center gap-3 text-sm" style={{ color: '#30072E' }}>
+          <Link2 size={16} className="shrink-0" />
+          <span><strong>Student self-evaluation</strong> — share this link so the student can complete the form themselves</span>
+        </div>
+        <button
+          type="button"
+          onClick={copyLink}
+          className="text-sm font-semibold px-4 py-1.5 rounded-full transition-all"
+          style={{ background: copied ? '#c6d9b5' : '#30072E', color: copied ? '#2d3d26' : 'white', border: 'none', cursor: 'pointer' }}
+        >
+          {copied ? 'Copied!' : 'Copy link'}
+        </button>
+      </div>
 
       <div
         className="rounded-xl px-5 py-4 mb-5 flex items-start gap-3 text-sm"

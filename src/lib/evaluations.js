@@ -85,6 +85,23 @@ export async function updateEvaluation(id, updates) {
   return supabase.from('child_evaluations').update(updates).eq('id', id).select().single()
 }
 
+/** Save a student self-evaluation without requiring an authenticated session. */
+export async function saveStudentEvaluation(values) {
+  const payload = { ...values, source: 'student_self', website_status: 'not_reviewed' }
+  if (supabase) {
+    const { data, error } = await supabase
+      .from('child_evaluations')
+      .insert(payload)
+      .select()
+      .single()
+    if (!error) return { data, error: null, live: true }
+  }
+  // Fallback to localStorage (demo / no Supabase configured)
+  const row = { id: `local-${Date.now()}`, created_at: new Date().toISOString(), ...payload, _local: true }
+  writeLocal([row, ...readLocal()])
+  return { data: row, error: null, live: false }
+}
+
 /** Share of answered statements that were the happy face (0–100), or null. */
 export function positiveScore(answers = {}) {
   const vals = Object.values(answers).filter(Boolean)
