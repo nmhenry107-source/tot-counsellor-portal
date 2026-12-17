@@ -41,16 +41,17 @@ export default function AdminCounsellors() {
   const [fsending, setFsending] = useState(false)
   const [ferror,   setFerror]   = useState('')
 
-  // Fetch invited counsellors + school assignments from Supabase
+  // Fetch invited counsellors + placed counsellors + school assignments from Supabase
   useEffect(() => {
     Promise.all([
       fetch(`${SUPABASE_URL}/rest/v1/counsellor_invites?order=created_at.desc`, {
         headers: { 'apikey': SUPABASE_ANON_KEY, 'Authorization': `Bearer ${SUPABASE_ANON_KEY}` }
       }).then(r => r.json()),
       supabase ? supabase.from('schools').select('id, name, counsellor_email').then(({ data }) => data || []) : Promise.resolve([]),
+      supabase ? supabase.from('counsellors').select('id, name, email, school_id').then(({ data }) => data || []) : Promise.resolve([]),
     ])
-      .then(([rows, schoolRows]) => {
-        // Build email → school names map
+      .then(([rows, schoolRows, placedRows]) => {
+        // Build email → school names map from schools table
         const byEmail = {}
         schoolRows.forEach(s => {
           if (s.counsellor_email) {
@@ -59,7 +60,25 @@ export default function AdminCounsellors() {
           }
         })
         setSchoolsByEmail(byEmail)
-        setInviteCounsellors(rows.map(r => ({
+
+        // Add counsellors from counsellors table who aren't in counsellor_invites
+        const inviteEmails = new Set(rows.map(r => r.email))
+        const extraCounsellors = placedRows
+          .filter(r => r.email && !inviteEmails.has(r.email))
+          .map(r => ({
+            id:            r.id,
+            source:        'placed',
+            name:          r.name || r.email,
+            initials:      (r.name || r.email).split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2),
+            email:         r.email,
+            membership: '—', membershipNo: '—', dbsNumber: '—', dbsExpiry: '—',
+            schools: [], activeCaseload: 0, lastSupervision: '—', nextSupervision: '—',
+            supervisionHours: 0, supervisionAllowance: 1,
+            status: 'Active',
+            checks: { dbs: false, insurance: false, references: false, qualification: false, membership: false },
+          }))
+
+        setInviteCounsellors([...rows.map(r => ({
           id:            r.id,
           source:        'invite',
           name:          r.name,
@@ -77,7 +96,7 @@ export default function AdminCounsellors() {
           supervisionAllowance: 1,
           status: r.status === 'completed' ? 'Ready to place' : 'Invited — awaiting details',
           checks: { dbs: !!r.dbs_number, insurance: false, references: false, qualification: false, membership: !!r.membership },
-        })))
+        })), ...extraCounsellors])
         setLoading(false)
       })
       .catch(() => setLoading(false))
