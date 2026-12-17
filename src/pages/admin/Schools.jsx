@@ -2,6 +2,24 @@ import React, { useState, useEffect, useCallback } from 'react'
 import { X, Send, Copy, Check, Mail } from 'lucide-react'
 import { supabase } from '../../lib/supabase'
 
+const SUPABASE_URL     = import.meta.env.VITE_SUPABASE_URL     || ''
+const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY || ''
+
+async function sendPortalInvite(email, name, schoolId) {
+  if (!SUPABASE_URL || !email) return
+  try {
+    await fetch(`${SUPABASE_URL}/functions/v1/invite-user`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'apikey': SUPABASE_ANON_KEY,
+        'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+      },
+      body: JSON.stringify({ email, name, role: 'counsellor', school_id: schoolId }),
+    })
+  } catch {}
+}
+
 function useCounsellors() {
   const [counsellors, setCounsellors] = useState([])
   useEffect(() => {
@@ -217,21 +235,22 @@ export default function AdminSchools() {
     if (supabase) {
       if (editId) {
         await supabase.from('schools').update(payload).eq('id', editId)
-        // Update counsellors table assignment
         if (femail) {
+          const counsellorName = allCounsellors.find(c => c.email === femail)?.name || femail
           await supabase.from('counsellors')
-            .upsert({ id: `${femail}-${editId}`, email: femail, school_id: editId, status: 'active',
-                      name: allCounsellors.find(c => c.email === femail)?.name || femail },
+            .upsert({ id: `${femail}-${editId}`, email: femail, school_id: editId, status: 'active', name: counsellorName },
                     { onConflict: 'id' })
+          await sendPortalInvite(femail, counsellorName, editId)
         }
       } else {
         const newId = `school-${Date.now()}`
         await supabase.from('schools').insert({ id: newId, ...payload, credits_allocated: 0, credits_used: 0, credits_remaining: 0 })
         if (femail) {
+          const counsellorName = allCounsellors.find(c => c.email === femail)?.name || femail
           await supabase.from('counsellors')
-            .upsert({ id: `${femail}-${newId}`, email: femail, school_id: newId, status: 'active',
-                      name: allCounsellors.find(c => c.email === femail)?.name || femail },
+            .upsert({ id: `${femail}-${newId}`, email: femail, school_id: newId, status: 'active', name: counsellorName },
                     { onConflict: 'id' })
+          await sendPortalInvite(femail, counsellorName, newId)
         }
       }
     }
