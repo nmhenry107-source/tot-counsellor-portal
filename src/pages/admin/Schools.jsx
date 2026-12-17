@@ -1,25 +1,14 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useCallback } from 'react'
 import { X, Send, Copy, Check, Mail } from 'lucide-react'
-
-const SUPABASE_URL      = 'https://pnmrpazsxcovzsgwwhfz.supabase.co'
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBubXJwYXpzeGNvdnpzZ3d3aGZ6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc2MTk2NDYsImV4cCI6MjA5MzE5NTY0Nn0.IWRg02Z1eFAsHvpF9jNDFCmCwqmDJ9bNbC5WVmo62Bg'
+import { supabase } from '../../lib/supabase'
 
 function useCounsellors() {
   const [counsellors, setCounsellors] = useState([])
   useEffect(() => {
-    const stored = (() => { try { return JSON.parse(localStorage.getItem('tot_placed_counsellors') || '[]') } catch { return [] } })()
-    fetch(`${SUPABASE_URL}/rest/v1/counsellor_invites?order=name.asc`, {
-      headers: { 'apikey': SUPABASE_ANON_KEY, 'Authorization': `Bearer ${SUPABASE_ANON_KEY}` }
-    })
-      .then(r => r.json())
-      .then(rows => {
-        const fromInvites = rows.map(r => ({ id: `inv_${r.id}`, name: r.name, email: r.email }))
-        const all = [...fromInvites]
-        stored.forEach(c => { if (!all.find(x => x.email === c.email)) all.push({ id: c.id, name: c.name, email: c.email }) })
-        setCounsellors(all)
-      })
-      .catch(() => {
-        setCounsellors(stored.map(c => ({ id: c.id, name: c.name, email: c.email })))
+    if (!supabase) return
+    supabase.from('counsellor_invites').select('id, name, email').eq('status', 'completed').order('name')
+      .then(({ data }) => {
+        setCounsellors((data || []).map(r => ({ id: r.id, name: r.name, email: r.email })))
       })
   }, [])
   return counsellors
@@ -126,62 +115,101 @@ function EmailPreview({ email, feedbackUrl }) {
 
 export default function AdminSchools() {
   const allCounsellors = useCounsellors()
-  const [schools, setSchools] = useState(() => {
-    try { return JSON.parse(localStorage.getItem('tot_schools') || '[]') } catch { return [] }
-  })
+  const [schools, setSchools]           = useState([])
   const [showForm, setShowForm]         = useState(false)
   const [editId, setEditId]             = useState(null)
   const [feedbackOpen, setFeedbackOpen] = useState(null)
   const [copiedId, setCopiedId]         = useState(null)
+  const [saving, setSaving]             = useState(false)
 
   // School add/edit form state
   const [fname, setFname]     = useState('')
   const [ftype, setFtype]     = useState('Primary')
   const [fpkg, setFpkg]       = useState('Half day · 3 children')
   const [fstatus, setFstatus] = useState('Onboarding')
-  const [fcid, setFcid]       = useState('')
+  const [femail, setFemail]   = useState('')  // counsellor email
   const [fdsl, setFdsl]       = useState('')
 
   // Feedback form state
-  const [fbDsl, setFbDsl]   = useState('')
-  const [fbTerm, setFbTerm] = useState(TERM_OPTIONS[0])
-  // 'form' | 'preview' | 'sent'
-  const [fbStep, setFbStep] = useState('form')
+  const [fbDsl, setFbDsl]     = useState('')
+  const [fbTerm, setFbTerm]   = useState(TERM_OPTIONS[0])
+  const [fbStep, setFbStep]   = useState('form')
   const [fbToken, setFbToken] = useState('')
 
-  useEffect(() => {
-    localStorage.setItem('tot_schools', JSON.stringify(schools))
-  }, [schools])
+  const loadSchools = useCallback(async () => {
+    if (!supabase) {
+      try { setSchools(JSON.parse(localStorage.getItem('tot_schools') || '[]')) } catch {}
+      return
+    }
+    const { data } = await supabase.from('schools').select('*').order('name')
+    if (data) setSchools(data.map(s => ({
+      ...s,
+      type:         s.phase || s.school_type || 'Primary',
+      package:      s.pack_type || '',
+      status:       s.status ? (s.status.charAt(0).toUpperCase() + s.status.slice(1)) : 'Active',
+      counsellorId: s.counsellor_email || null,
+      dslEmail:     s.dsl_email || '',
+      feedbackLinks: s.feedback_links || [],
+      activeChildren: s.credits_used || 0,
+      waitingChildren: 0,
+      nextSession: '—',
+    })))
+  }, [])
+
+  useEffect(() => { loadSchools() }, [loadSchools])
 
   const openAdd = () => {
     setEditId(null)
     setFname(''); setFtype('Primary'); setFpkg('Half day · 3 children')
-    setFstatus('Onboarding'); setFcid(''); setFdsl('')
+    setFstatus('Onboarding'); setFemail(''); setFdsl('')
     setShowForm(true)
   }
 
   const openEdit = (s) => {
     setEditId(s.id)
     setFname(s.name); setFtype(s.type); setFpkg(s.package)
-    setFstatus(s.status); setFcid(s.counsellorId || ''); setFdsl(s.dslEmail || '')
+    setFstatus(s.status); setFemail(s.counsellorId || ''); setFdsl(s.dslEmail || '')
     setShowForm(true)
   }
 
-  const save = () => {
+  const save = async () => {
     if (!fname.trim()) return
-    if (editId) {
-      setSchools(prev => prev.map(s => s.id === editId
-        ? { ...s, name: fname, type: ftype, package: fpkg, status: fstatus, counsellorId: fcid || null, dslEmail: fdsl }
-        : s
-      ))
-    } else {
-      setSchools(prev => [...prev, {
-        id: Date.now(), name: fname, type: ftype, package: fpkg,
-        status: fstatus, counsellorId: fcid || null, dslEmail: fdsl,
-        activeChildren: 0, waitingChildren: 0, nextSession: '—', feedbackLinks: [],
-        codePrefix: makeSchoolCode(fname),
-      }])
+    setSaving(true)
+    const schoolType = ['Independent'].includes(ftype) ? 'independent' : 'state'
+    const payload = {
+      name:            fname,
+      phase:           ftype,
+      school_type:     schoolType,
+      pack_type:       fpkg,
+      status:          fstatus.toLowerCase(),
+      counsellor_email: femail || null,
+      dsl_email:       fdsl || null,
+      product_type:    'full_service',
     }
+
+    if (supabase) {
+      if (editId) {
+        await supabase.from('schools').update(payload).eq('id', editId)
+        // Update counsellors table assignment
+        if (femail) {
+          await supabase.from('counsellors')
+            .upsert({ id: `${femail}-${editId}`, email: femail, school_id: editId, status: 'active',
+                      name: allCounsellors.find(c => c.email === femail)?.name || femail },
+                    { onConflict: 'id' })
+        }
+      } else {
+        const newId = `school-${Date.now()}`
+        await supabase.from('schools').insert({ id: newId, ...payload, credits_allocated: 0, credits_used: 0, credits_remaining: 0 })
+        if (femail) {
+          await supabase.from('counsellors')
+            .upsert({ id: `${femail}-${newId}`, email: femail, school_id: newId, status: 'active',
+                      name: allCounsellors.find(c => c.email === femail)?.name || femail },
+                    { onConflict: 'id' })
+        }
+      }
+    }
+    await loadSchools()
+    setSaving(false)
     setShowForm(false)
   }
 
@@ -201,30 +229,29 @@ export default function AdminSchools() {
     setFbStep('preview')
   }
 
-  const confirmSend = (schoolId) => {
-    setSchools(prev => prev.map(s => {
-      if (s.id !== schoolId) return s
-      return {
-        ...s,
-        feedbackLinks: [...s.feedbackLinks, {
-          id: `fb-${Date.now()}`, year: CURRENT_YEAR, term: fbTerm,
-          sentDate: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }),
-          dslEmail: fbDsl, token: fbToken,
-        }],
-      }
-    }))
+  const confirmSend = async (schoolId) => {
+    const s = schools.find(x => x.id === schoolId)
+    const newLink = {
+      id: `fb-${Date.now()}`, year: CURRENT_YEAR, term: fbTerm,
+      sentDate: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }),
+      dslEmail: fbDsl, token: fbToken,
+    }
+    const updatedLinks = [...(s?.feedbackLinks || []), newLink]
+    if (supabase) {
+      await supabase.from('schools').update({ feedback_links: updatedLinks }).eq('id', schoolId)
+    }
+    setSchools(prev => prev.map(x => x.id === schoolId ? { ...x, feedbackLinks: updatedLinks } : x))
     setFbStep('sent')
   }
 
   const copyLink = (token, id) => {
-    const link = `https://teaoftherapy.com/feedback/${token}`
-    navigator.clipboard?.writeText(link).catch(() => {})
+    navigator.clipboard?.writeText(`https://teaoftherapy.com/feedback/${token}`).catch(() => {})
     setCopiedId(id)
     setTimeout(() => setCopiedId(null), 2000)
   }
 
-  const counsellorName = (id) => id ? (allCounsellors.find(c => c.id === id)?.name || '—') : '—'
-  const linksThisYear  = (school) => school.feedbackLinks.filter(f => f.year === CURRENT_YEAR).length
+  const counsellorName = (email) => email ? (allCounsellors.find(c => c.email === email)?.name || email) : '—'
+  const linksThisYear  = (school) => (school.feedbackLinks || []).filter(f => f.year === CURRENT_YEAR).length
 
   return (
     <div>
@@ -274,9 +301,9 @@ export default function AdminSchools() {
             </div>
             <div>
               <label className="label">Assign counsellor</label>
-              <select className="input" value={fcid} onChange={e => setFcid(e.target.value)}>
+              <select className="input" value={femail} onChange={e => setFemail(e.target.value)}>
                 <option value="">— Unassigned —</option>
-                {allCounsellors.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
+                {allCounsellors.map(c => <option key={c.email} value={c.email}>{c.name}</option>)}
               </select>
             </div>
           </div>
@@ -287,8 +314,8 @@ export default function AdminSchools() {
           </div>
 
           <div className="flex gap-3">
-            <button className="btn-primary text-sm px-5 py-2 rounded-xl" onClick={save}>
-              {editId ? 'Save changes' : 'Add school'}
+            <button className="btn-primary text-sm px-5 py-2 rounded-xl" onClick={save} disabled={saving}>
+              {saving ? 'Saving…' : editId ? 'Save changes' : 'Add school'}
             </button>
             <button className="btn-outline text-sm px-5 py-2 rounded-xl" onClick={() => setShowForm(false)}>Cancel</button>
           </div>

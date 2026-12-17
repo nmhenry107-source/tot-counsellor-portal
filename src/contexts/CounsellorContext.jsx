@@ -1,66 +1,92 @@
 import { createContext, useContext, useState, useEffect } from 'react'
 import { useAuth } from './AuthContext'
+import { supabase } from '../lib/supabase'
 
-const SUPABASE_URL      = 'https://pnmrpazsxcovzsgwwhfz.supabase.co'
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBubXJwYXpzeGNvdnpzZ3d3aGZ6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc2MTk2NDYsImV4cCI6MjA5MzE5NTY0Nn0.IWRg02Z1eFAsHvpF9jNDFCmCwqmDJ9bNbC5WVmo62Bg'
+const IS_MOCK = !supabase
 
 const CounsellorContext = createContext(null)
 
 export function CounsellorProvider({ children }) {
   const { user } = useAuth()
-  const [allSchools, setAllSchools] = useState(() => {
-    try { return JSON.parse(localStorage.getItem('tot_schools') || '[]') } catch { return [] }
-  })
-  const [counsellorInviteId, setCounsellorInviteId] = useState(null)
+  const [allSchools, setAllSchools]   = useState([])
   const [selectedSchoolId, setSelectedSchoolId] = useState(null)
+  const [loading, setLoading] = useState(true)
 
-  // Load all schools from localStorage
+  // Load all schools from Supabase (admin sees all; counsellor filtered below)
   useEffect(() => {
-    try {
-      const stored = JSON.parse(localStorage.getItem('tot_schools') || '[]')
-      setAllSchools(stored)
-    } catch {}
+    if (IS_MOCK) {
+      // Demo mode: fall back to localStorage
+      try { setAllSchools(JSON.parse(localStorage.getItem('tot_schools') || '[]')) } catch {}
+      setLoading(false)
+      return
+    }
+    supabase
+      .from('schools')
+      .select('*, counsellors(id, name, email)')
+      .order('name')
+      .then(({ data }) => {
+        if (data) {
+          // Normalise to the shape the rest of the portal expects
+          setAllSchools(data.map(s => ({
+            ...s,
+            // Legacy display fields the portal reads
+            type:        s.school_type === 'state' ? 'Primary' : 'Independent',
+            package:     s.pack_type || '',
+            status:      s.status ? (s.status.charAt(0).toUpperCase() + s.status.slice(1)) : 'Active',
+            activeChildren:  s.credits_used   || 0,
+            waitingChildren: 0,
+            nextSession:     '—',
+          })))
+        }
+        setLoading(false)
+      })
+      .catch(() => setLoading(false))
   }, [])
 
-  // Look up this counsellor's invite record by email to get their counsellorId key
+  // For counsellor role: find which schools they're assigned to via counsellors table
+  const [counsellorSchoolIds, setCounsellorSchoolIds] = useState(null)
+
   useEffect(() => {
-    if (!user?.email) return
-    fetch(`${SUPABASE_URL}/rest/v1/counsellor_invites?email=eq.${encodeURIComponent(user.email)}&limit=1`, {
-      headers: { 'apikey': SUPABASE_ANON_KEY, 'Authorization': `Bearer ${SUPABASE_ANON_KEY}` }
-    })
-      .then(r => r.json())
-      .then(rows => {
-        if (rows?.[0]) setCounsellorInviteId(`inv_${rows[0].id}`)
-        else {
-          // Also check tot_placed_counsellors (recruitment-sourced counsellors)
-          try {
-            const placed = JSON.parse(localStorage.getItem('tot_placed_counsellors') || '[]')
-            const match = placed.find(c => c.email === user.email)
-            if (match) setCounsellorInviteId(match.id)
-          } catch {}
-        }
+    if (!user?.email || user?.role === 'admin') return
+    if (IS_MOCK) return
+
+    supabase
+      .from('counsellors')
+      .select('school_id')
+      .eq('email', user.email)
+      .then(({ data }) => {
+        setCounsellorSchoolIds((data || []).map(r => r.school_id))
       })
       .catch(() => {})
-  }, [user?.email])
+  }, [user?.email, user?.role])
 
-  // Filter schools to only those assigned to this counsellor
+  // Filter visible schools
   const schools = user?.role === 'admin'
     ? allSchools
-    : counsellorInviteId
-      ? allSchools.filter(s => s.counsellorId === counsellorInviteId)
-      : []
+    : counsellorSchoolIds !== null
+      ? allSchools.filter(s => counsellorSchoolIds.includes(s.id))
+      : IS_MOCK
+        // Demo fallback: use localStorage counsellorId matching
+        ? (() => {
+            try {
+              const placed = JSON.parse(localStorage.getItem('tot_placed_counsellors') || '[]')
+              const match  = placed.find(c => c.email === user?.email)
+              return match ? allSchools.filter(s => s.counsellorId === match.id) : []
+            } catch { return [] }
+          })()
+        : []
 
-  // Auto-select first assigned school
+  // Auto-select first school
   useEffect(() => {
     setSelectedSchoolId(prev =>
       schools.find(s => s.id === prev) ? prev : (schools[0]?.id || null)
     )
-  }, [schools.length, counsellorInviteId])
+  }, [schools.length, counsellorSchoolIds])
 
   const selectedSchool = schools.find(s => s.id === selectedSchoolId) || null
 
   return (
-    <CounsellorContext.Provider value={{ selectedSchool, selectedSchoolId, setSelectedSchoolId, schools }}>
+    <CounsellorContext.Provider value={{ selectedSchool, selectedSchoolId, setSelectedSchoolId, schools, loading }}>
       {children}
     </CounsellorContext.Provider>
   )
@@ -68,9 +94,7 @@ export function CounsellorProvider({ children }) {
 
 export function useCounsellorSchool() {
   return useContext(CounsellorContext) || {
-    selectedSchool: null,
-    selectedSchoolId: null,
-    setSelectedSchoolId: () => {},
-    schools: [],
+    selectedSchool: null, selectedSchoolId: null,
+    setSelectedSchoolId: () => {}, schools: [], loading: false,
   }
 }
