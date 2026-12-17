@@ -96,7 +96,7 @@ export default function AdminSupervision() {
           <table className="w-full text-sm">
             <thead>
               <tr style={{ background: '#faf6f0', borderBottom: '1px solid #e8e3dd' }}>
-                {['Counsellor', 'Date', 'Duration', 'Supervisor', 'Notes'].map(h => (
+                {['Counsellor', 'Date', 'Duration', 'Supervisor'].map(h => (
                   <th key={h} className="px-4 py-3 text-left text-xs font-semibold" style={{ color: '#6a655f' }}>{h}</th>
                 ))}
               </tr>
@@ -116,9 +116,6 @@ export default function AdminSupervision() {
                   <td className="px-4 py-3 text-xs" style={{ color: '#6a655f' }}>{s.date}</td>
                   <td className="px-4 py-3 text-xs" style={{ color: '#6a655f' }}>{s.duration}</td>
                   <td className="px-4 py-3 text-xs" style={{ color: '#6a655f' }}>{s.supervisor || '—'}</td>
-                  <td className="px-4 py-3 text-xs max-w-xs" style={{ color: '#6a655f' }}>
-                    <span className="line-clamp-2 whitespace-pre-wrap">{s.notes || '—'}</span>
-                  </td>
                 </tr>
               ))}
             </tbody>
