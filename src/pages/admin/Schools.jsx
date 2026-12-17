@@ -15,7 +15,7 @@ async function sendPortalInvite(email, name, schoolId) {
         'apikey': SUPABASE_ANON_KEY,
         'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
       },
-      body: JSON.stringify({ email, name, role: 'counsellor', school_id: schoolId }),
+      body: JSON.stringify({ email, name, role: 'counsellor', school_id: schoolId, secret: 'tot-invite-2024' }),
     })
   } catch {}
 }
