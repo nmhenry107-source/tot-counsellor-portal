@@ -3,29 +3,101 @@
   "buildCommand": "",
   "outputDirectory": "public",
   "rewrites": [
-    { "source": "/counsellorportal/:path*", "destination": "/counsellorportal/index.html" }
+    {
+      "source": "/school-interest",
+      "destination": "/school-interest.html"
+    },
+    {
+      "source": "/counsellorportal/:path*",
+      "destination": "/counsellorportal/index.html"
+    }
   ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Frame-Options",         "value": "SAMEORIGIN" },
-        { "key": "X-Content-Type-Options",   "value": "nosniff" },
-        { "key": "Referrer-Policy",          "value": "strict-origin-when-cross-origin" },
-        { "key": "Permissions-Policy",       "value": "camera=(), microphone=(), geolocation=()" }
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
       ]
     },
     {
       "source": "/counsellorportal/index.html",
       "headers": [
-        { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate"
+        }
       ]
     },
     {
       "source": "/counsellorportal",
       "headers": [
-        { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate"
+        }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/educators",
+      "destination": "/educators.html",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact.html",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blog",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/post/where-to-find-a-school-counsellor",
+      "destination": "/educators.html",
+      "permanent": true
+    },
+    {
+      "source": "/post/mental-health-counsellor",
+      "destination": "/educators.html",
+      "permanent": true
+    },
+    {
+      "source": "/post/youth-counsellor",
+      "destination": "/educators.html",
+      "permanent": true
+    },
+    {
+      "source": "/post/what-is-anxiety-my-tea",
+      "destination": "/article-anxiety.html",
+      "permanent": true
+    },
+    {
+      "source": "/post/:slug*",
+      "destination": "/",
+      "permanent": true
     }
   ]
 }
