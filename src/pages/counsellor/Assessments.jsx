@@ -1,7 +1,8 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { AlertTriangle, Info } from 'lucide-react'
 import { useCounsellorSchool } from '../../contexts/CounsellorContext'
+import { getChildren } from '../../lib/children'
 
 const MEASURES = [
   {
@@ -84,9 +85,11 @@ export default function Assessments() {
   const [selected, setSelected] = useState('gbo')
   const [selectedChild, setSelectedChild] = useState('')
 
-  const children = (() => {
-    try { return JSON.parse(localStorage.getItem('tot_children') || '[]') } catch { return [] }
-  })().filter(c => c.schoolId === selectedSchoolId && c.status !== 'closed')
+  const [children, setChildren] = useState([])
+  useEffect(() => {
+    if (!selectedSchoolId) return
+    getChildren(selectedSchoolId).then(kids => setChildren(kids.filter(c => c.status !== 'closed')))
+  }, [selectedSchoolId])
 
   const canStart = !!selectedChild && !!selected
 

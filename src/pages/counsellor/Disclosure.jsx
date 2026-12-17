@@ -1,67 +1,80 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Link, useNavigate, useLocation } from 'react-router-dom'
 import { useCounsellorSchool } from '../../contexts/CounsellorContext'
+import { getDisclosures as fetchDisclosures, saveDisclosure, getChildren } from '../../lib/children'
 
 const CATEGORIES = ['Neglect', 'Emotional', 'Physical', 'Online', 'Other']
-
-function getDisclosures() {
-  try { return JSON.parse(localStorage.getItem('tot_disclosures') || '[]') } catch { return [] }
-}
-function saveDisclosures(list) {
-  localStorage.setItem('tot_disclosures', JSON.stringify(list))
-}
 
 export default function Disclosure() {
   const navigate = useNavigate()
   const location = useLocation()
   const { selectedSchoolId } = useCounsellorSchool()
 
-  // Query params: ?idx=N to edit existing, ?childCode=XXX to pre-fill
   const params     = new URLSearchParams(location.search)
-  const editIdx    = params.get('idx') !== null ? parseInt(params.get('idx'), 10) : null
+  const editId     = params.get('id') || null
   const preChild   = params.get('childCode') || ''
-  const isEdit     = editIdx !== null
+  const isEdit     = !!editId
 
-  const existing = isEdit ? (getDisclosures()[editIdx] || null) : null
+  const [existing, setExisting]           = useState(null)
+  const [caseloadChildren, setCaseloadChildren] = useState([])
 
-  const allChildren = (() => {
-    try { return JSON.parse(localStorage.getItem('tot_children') || '[]') } catch { return [] }
-  })()
-  const caseloadChildren = allChildren.filter(c => c.schoolId === selectedSchoolId && c.status !== 'closed')
+  useEffect(() => {
+    getChildren(selectedSchoolId).then(kids =>
+      setCaseloadChildren(kids.filter(c => c.status !== 'closed'))
+    )
+    if (isEdit) {
+      fetchDisclosures(selectedSchoolId).then(list => {
+        const rec = list.find(d => d.id === editId)
+        if (rec) setExisting(rec)
+      })
+    }
+  }, [selectedSchoolId, editId, isEdit])
 
-  const [selectedChild, setSelectedChild] = useState(existing?.childCode || preChild || '')
-  const [date, setDate]         = useState(existing?.date     || new Date().toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }))
-  const [time, setTime]         = useState(existing?.time     || new Date().toTimeString().slice(0, 5))
-  const [words, setWords]       = useState(existing?.words    || '')
-  const [category, setCategory] = useState(existing?.category || 'Emotional')
-  const [dsl, setDsl]           = useState(existing?.dsl      || '')
-  const [timePassed, setTimePassed] = useState(existing?.timePassed || '')
-  const [followUp, setFollowUp] = useState(existing?.followUp || 'waiting')
-  const [action, setAction]     = useState(existing?.action   || '')
-  const [actionSteps, setActionSteps] = useState(existing?.actionSteps || '')
-  const [nextReview, setNextReview]   = useState(existing?.nextReview  || '')
-  const [disclosureStatus, setDisclosureStatus] = useState(existing?.status || 'open')
+  const [selectedChild, setSelectedChild] = useState(preChild)
+  const [date, setDate]         = useState(new Date().toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }))
+  const [time, setTime]         = useState(new Date().toTimeString().slice(0, 5))
+  const [words, setWords]       = useState('')
+  const [category, setCategory] = useState('Emotional')
+  const [dsl, setDsl]           = useState('')
+  const [timePassed, setTimePassed] = useState('')
+  const [followUp, setFollowUp] = useState('waiting')
+  const [action, setAction]     = useState('')
+  const [actionSteps, setActionSteps] = useState('')
+  const [nextReview, setNextReview]   = useState('')
+  const [disclosureStatus, setDisclosureStatus] = useState('open')
   const [saved, setSaved]       = useState(false)
+
+  // Populate form when existing record loads
+  useEffect(() => {
+    if (!existing) return
+    setSelectedChild(existing.childCode || '')
+    setDate(existing.date || '')
+    setTime(existing.time || '')
+    setWords(existing.words || '')
+    setCategory(existing.category || 'Emotional')
+    setDsl(existing.dsl || '')
+    setTimePassed(existing.timePassed || '')
+    setFollowUp(existing.followUp || 'waiting')
+    setAction(existing.action || '')
+    setActionSteps(existing.actionSteps || '')
+    setNextReview(existing.nextReview || '')
+    setDisclosureStatus(existing.status || 'open')
+  }, [existing])
 
   const backTo = existing?.childCode
     ? `/counsellorportal/counsellor/caseload/${existing.childCode}`
     : '/counsellorportal/counsellor/disclosures'
 
-  const handleSave = () => {
+  const handleSave = async () => {
     const record = {
       id: existing?.id || Date.now().toString(),
-      schoolId: existing?.schoolId || selectedSchoolId,
+      schoolId: selectedSchoolId,
       childCode: selectedChild || null,
       date, time, words, category, dsl, timePassed,
       followUp, action, actionSteps, nextReview,
       status: disclosureStatus,
-      recordedAt: existing?.recordedAt || new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
     }
-    const list = getDisclosures()
-    if (isEdit) list[editIdx] = record
-    else list.push(record)
-    saveDisclosures(list)
+    await saveDisclosure(record)
     setSaved(true)
     setTimeout(() => navigate(backTo), 1200)
   }

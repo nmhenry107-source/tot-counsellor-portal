@@ -1,39 +1,37 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
-
-const SUPABASE_URL      = 'https://pnmrpazsxcovzsgwwhfz.supabase.co'
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBubXJwYXpzeGNvdnpzZ3d3aGZ6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc2MTk2NDYsImV4cCI6MjA5MzE5NTY0Nn0.IWRg02Z1eFAsHvpF9jNDFCmCwqmDJ9bNbC5WVmo62Bg'
-
-function getStored(key, fallback) {
-  try { return JSON.parse(localStorage.getItem(key) || 'null') ?? fallback } catch { return fallback }
-}
+import { supabase } from '../../lib/supabase'
+import { getAllChildren } from '../../lib/children'
 
 export default function AdminDashboard() {
   const navigate = useNavigate()
-  const [schools,     setSchools]     = useState(() => getStored('tot_schools', []))
+  const [schools,     setSchools]     = useState([])
   const [counsellors, setCounsellors] = useState([])
+  const [totalChildren, setTotalChildren] = useState(0)
 
   useEffect(() => {
-    // Pull counsellor names for the lookup
-    const rec = getStored('tot_placed_counsellors', [])
-    fetch(`${SUPABASE_URL}/rest/v1/counsellor_invites?order=name.asc`, {
-      headers: { 'apikey': SUPABASE_ANON_KEY, 'Authorization': `Bearer ${SUPABASE_ANON_KEY}` }
-    })
-      .then(r => r.json())
-      .then(rows => {
-        const all = rows.map(r => ({ id: `inv_${r.id}`, name: r.name }))
-        rec.forEach(c => { if (!all.find(x => x.id === c.id)) all.push({ id: c.id, name: c.name }) })
-        setCounsellors(all)
+    if (!supabase) return
+    supabase.from('schools').select('*, counsellors(name, email)').order('name')
+      .then(({ data }) => {
+        setSchools((data || []).map(s => ({
+          ...s,
+          type:   s.phase || s.school_type,
+          package: s.pack_type || '',
+          status: s.status ? (s.status.charAt(0).toUpperCase() + s.status.slice(1)) : 'Active',
+          counsellorEmail: s.counsellor_email,
+        })))
       })
-      .catch(() => setCounsellors(rec.map(c => ({ id: c.id, name: c.name }))))
+    supabase.from('counsellor_invites').select('id, name').then(({ data }) => setCounsellors(data || []))
+    getAllChildren().then(kids => setTotalChildren(kids.filter(c => c.status !== 'closed').length))
   }, [])
 
-  const counsellorName = (id) => id ? (counsellors.find(c => c.id === id)?.name || '—') : '—'
+  const counsellorForSchool = (s) => {
+    const c = s.counsellors?.[0]
+    return c?.name || '—'
+  }
 
-  const activeSchools  = schools.filter(s => s.status === 'Active').length
-  const totalSchools   = schools.length
-  const allChildren    = getStored('tot_children', [])
-  const totalChildren  = allChildren.filter(c => c.status !== 'closed').length
+  const activeSchools = schools.filter(s => s.status === 'Active' || s.status === 'active').length
+  const totalSchools  = schools.length
 
   const kpis = [
     { label: 'Schools on programme', value: totalSchools || '—' },
@@ -100,7 +98,7 @@ export default function AdminDashboard() {
                       <div className="text-xs mt-0.5" style={{ color: '#a0998f' }}>{s.type}</div>
                     </td>
                     <td className="px-4 py-3 text-xs" style={{ color: '#6a655f' }}>{s.package}</td>
-                    <td className="px-4 py-3 text-xs" style={{ color: '#6a655f' }}>{counsellorName(s.counsellorId)}</td>
+                    <td className="px-4 py-3 text-xs" style={{ color: '#6a655f' }}>{counsellorForSchool(s)}</td>
                     <td className="px-4 py-3">
                       <span className={s.status === 'Active' ? 'badge-green' : s.status === 'Paused' ? 'badge-red' : 'badge-amber'}>
                         {s.status}
@@ -140,11 +138,11 @@ export default function AdminDashboard() {
             </div>
           </div>
 
-          {schools.filter(s => !s.counsellorId).length > 0 && (
+          {schools.filter(s => !s.counsellor_email && !(s.counsellors?.length)).length > 0 && (
             <div className="card" style={{ border: '1px solid #f0c884' }}>
               <h3 className="text-sm font-semibold mb-2" style={{ color: '#92400e' }}>Needs attention</h3>
               <div className="space-y-1.5">
-                {schools.filter(s => !s.counsellorId).map(s => (
+                {schools.filter(s => !s.counsellor_email && !(s.counsellors?.length)).map(s => (
                   <div key={s.id} className="text-xs" style={{ color: '#78350f' }}>
                     ⚠ {s.name} has no counsellor assigned
                   </div>

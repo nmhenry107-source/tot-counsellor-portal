@@ -1,6 +1,8 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Link, useParams, useNavigate } from 'react-router-dom'
 import { Copy, Check, Download, Send, ChevronDown, ChevronRight } from 'lucide-react'
+import { getChildren, updateChild, getNotes, addNote as addNoteToDb } from '../../lib/children'
+import { supabase } from '../../lib/supabase'
 
 function getFromStorage(key, fallback) {
   try { return JSON.parse(localStorage.getItem(key) || JSON.stringify(fallback)) } catch { return fallback }
@@ -167,19 +169,20 @@ function AssessmentResultsSection({ childCode }) {
 }
 
 function SessionNotesSection({ childCode }) {
-  const allNotes = getFromStorage('tot_session_notes', {})
-  const childNotes = allNotes[childCode] || []
-  const [adding, setAdding] = useState(false)
-  const [draft, setDraft] = useState('')
+  const [childNotes, setChildNotes] = useState([])
+  const [adding, setAdding]         = useState(false)
+  const [draft, setDraft]           = useState('')
 
-  const saveNote = () => {
+  useEffect(() => {
+    getNotes(childCode).then(setChildNotes)
+  }, [childCode])
+
+  const saveNote = async () => {
     if (!draft.trim()) return
-    const dateStr = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
-    const updated = { ...allNotes, [childCode]: [...childNotes, { date: dateStr, text: draft.trim() }] }
-    localStorage.setItem('tot_session_notes', JSON.stringify(updated))
+    const note = await addNoteToDb(childCode, null, draft.trim())
+    setChildNotes(prev => [note, ...prev])
     setDraft('')
     setAdding(false)
-    window.location.reload()
   }
 
   return (
@@ -300,15 +303,11 @@ function DisclosuresSection({ childCode }) {
 }
 
 function SessionsSection({ code, storedChild }) {
-  const allChildren = getFromStorage('tot_children', [])
-
-  // Session states per slot: 'upcoming' | 'attended' | 'missed'
   const [slots, setSlots] = useState(() => {
-    const stored = getFromStorage(`tot_session_slots_${code}`, null)
-    if (stored) return stored
-    const total = storedChild?.totalSessions || 8
+    const total    = storedChild?.total || storedChild?.totalSessions || 8
     const attended = storedChild?.sessionsAttended || 0
-    const missed = storedChild?.sessionsMissed || 0
+    const missed   = storedChild?.sessionsMissed   || 0
+    if (storedChild?.sessionSlots) return storedChild.sessionSlots
     return Array.from({ length: total }, (_, i) => {
       if (i < attended) return 'attended'
       if (i < attended + missed) return 'missed'
@@ -316,16 +315,16 @@ function SessionsSection({ code, storedChild }) {
     })
   })
 
-  const saveSlots = (next) => {
+  const saveSlots = async (next) => {
     setSlots(next)
-    localStorage.setItem(`tot_session_slots_${code}`, JSON.stringify(next))
-    // keep child record in sync
     const attended = next.filter(s => s === 'attended').length
-    const missed = next.filter(s => s === 'missed').length
-    const updated = allChildren.map(c =>
-      c.code === code ? { ...c, sessionsAttended: attended, sessionsMissed: missed, totalSessions: next.length } : c
-    )
-    localStorage.setItem('tot_children', JSON.stringify(updated))
+    const missed   = next.filter(s => s === 'missed').length
+    await updateChild(code, {
+      sessionSlots: next,
+      sessionsAttended: attended,
+      sessionsMissed: missed,
+      total: next.length,
+    })
   }
 
   const cycleSlot = (i) => {
@@ -477,10 +476,8 @@ function AboutCard({ code, storedChild }) {
     status:       storedChild?.status       || 'active',
   })
 
-  const save = () => {
-    const all = getFromStorage('tot_children', [])
-    const updated = all.map(c => c.code === code ? { ...c, ...form } : c)
-    localStorage.setItem('tot_children', JSON.stringify(updated))
+  const save = async () => {
+    await updateChild(code, form)
     setEditing(false)
   }
 
@@ -603,26 +600,46 @@ function AboutCard({ code, storedChild }) {
 export default function ChildProfile() {
   const { code } = useParams()
   const navigate = useNavigate()
+  const [storedChild, setStoredChild] = useState(null)
 
-  const allChildren = getFromStorage('tot_children', [])
-  const storedChild = allChildren.find(c => c.code === code) || null
+  useEffect(() => {
+    if (!supabase) {
+      const all = getFromStorage('tot_children', [])
+      setStoredChild(all.find(c => c.code === code) || null)
+      return
+    }
+    supabase.from('children').select('*').eq('code', code).single()
+      .then(({ data }) => {
+        if (!data) return
+        setStoredChild({
+          code: data.code, schoolId: data.school_id, initials: data.initials,
+          year: data.year, age: data.age, issue: data.issue,
+          status: data.status, session: data.session, total: data.total,
+          send: data.send, consent: data.consent, gender: data.gender, ethnicity: data.ethnicity,
+          pupilPremium: data.pupil_premium, lookedAfter: data.looked_after, youngCarer: data.young_carer,
+          referredBy: data.referred_by, referralNotes: data.referral_notes,
+          sessionsAttended: data.sessions_attended, sessionsMissed: data.sessions_missed,
+          sessionSlots: data.session_slots, totalSessions: data.total,
+        })
+      })
+  }, [code])
 
   const child = {
     code: code || 'UNKNOWN',
     initials: storedChild?.initials || '—',
     age: storedChild?.age || '—',
     year: storedChild?.year || '—',
-    sex: storedChild?.sex || '—',
+    sex: storedChild?.sex || storedChild?.gender || '—',
     send: storedChild?.send || '—',
     pupilPremium: storedChild?.pupilPremium || '—',
     lookedAfter: storedChild?.lookedAfter || 'No',
-    youngCarerEal: storedChild?.youngCarerEal || 'No / No',
+    youngCarerEal: storedChild?.youngCarerEal || storedChild?.youngCarer || 'No / No',
     consent: storedChild?.consent !== undefined ? storedChild.consent : true,
     referredBy: storedChild?.referredBy || '—',
     referralDate: storedChild?.referralDate || '—',
     waitingTime: storedChild?.waitingTime || '—',
     issues: storedChild?.issue ? [storedChild.issue] : [],
-    sessionTotal: storedChild?.totalSessions || 8,
+    sessionTotal: storedChild?.totalSessions || storedChild?.total || 8,
     sessionsAttended: storedChild?.sessionsAttended || 0,
     sessionsMissed: storedChild?.sessionsMissed || 0,
     status: storedChild?.status || 'active',
@@ -630,8 +647,7 @@ export default function ChildProfile() {
 
   const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
 
-  const allNotes = getFromStorage('tot_session_notes', {})
-  const sessionNotes = allNotes[code] || []
+  const sessionNotes = []
   const notesSummary = summariseNotes(sessionNotes)
 
   const halfTermAssessments = buildAssessmentText(code, false)

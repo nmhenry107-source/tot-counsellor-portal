@@ -1,15 +1,12 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useCounsellorSchool } from '../../contexts/CounsellorContext'
+import { getDisclosures, updateDisclosure } from '../../lib/children'
 
 const STATUS_STYLES = {
   'open':      { bg: '#fee2e2', text: '#991b1b', label: 'Open' },
   'follow-up': { bg: '#fef3c7', text: '#78350f', label: 'Follow-up' },
   'closed':    { bg: '#eef4e8', text: '#2d3d26', label: 'Closed' },
-}
-
-function loadDisclosures() {
-  try { return JSON.parse(localStorage.getItem('tot_disclosures') || '[]') } catch { return [] }
 }
 
 export default function DisclosureList() {
@@ -18,30 +15,15 @@ export default function DisclosureList() {
   const [disclosures, setDisclosures] = useState([])
 
   useEffect(() => {
-    setDisclosures(loadDisclosures())
-  }, [])
+    if (!selectedSchoolId) return
+    getDisclosures(selectedSchoolId).then(setDisclosures)
+  }, [selectedSchoolId])
 
-  // Show disclosures for this school (match by schoolId or by looking up child's schoolId)
-  const allChildren = (() => {
-    try { return JSON.parse(localStorage.getItem('tot_children') || '[]') } catch { return [] }
-  })()
+  const filtered = [...disclosures].reverse()
 
-  const childSchool = (code) => allChildren.find(c => c.code === code)?.schoolId
-
-  const filtered = disclosures
-    .map((d, idx) => ({ ...d, _idx: idx }))
-    .filter(d => {
-      if (d.schoolId) return d.schoolId === selectedSchoolId
-      if (d.childCode) return childSchool(d.childCode) === selectedSchoolId
-      return true
-    })
-    .reverse()
-
-  const changeStatus = (realIdx, newStatus) => {
-    const list = loadDisclosures()
-    list[realIdx] = { ...list[realIdx], status: newStatus }
-    localStorage.setItem('tot_disclosures', JSON.stringify(list))
-    setDisclosures([...list])
+  const changeStatus = async (id, newStatus) => {
+    await updateDisclosure(id, { status: newStatus })
+    setDisclosures(prev => prev.map(d => d.id === id ? { ...d, status: newStatus } : d))
   }
 
   return (
@@ -71,7 +53,7 @@ export default function DisclosureList() {
                   key={d._idx}
                   className="w-full flex items-center gap-4 rounded-xl px-5 py-4 text-left transition-all hover:brightness-95"
                   style={{ background: isOpen ? '#fef2f2' : '#faf6f0' }}
-                  onClick={() => navigate(`/counsellorportal/counsellor/disclosure?idx=${d._idx}`)}
+                  onClick={() => navigate(`/counsellorportal/counsellor/disclosure?id=${d.id}`)}
                 >
                   <div className="flex-1 min-w-0">
                     <div className="text-sm font-semibold" style={{ color: isOpen ? '#991b1b' : '#2d3d26' }}>

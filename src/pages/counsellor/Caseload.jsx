@@ -1,8 +1,9 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Search, X, FileText, CheckCircle, XCircle } from 'lucide-react'
 import { useAuth } from '../../contexts/AuthContext'
 import { useCounsellorSchool } from '../../contexts/CounsellorContext'
+import { getChildren, upsertChild, updateChild, getNotes, addNote } from '../../lib/children'
 
 const makeSchoolCode = (name = '') => {
   const words = name.trim().split(/\s+/)
@@ -37,17 +38,14 @@ export default function Caseload() {
   const firstName = user?.name?.split(' ')[0] || 'Counsellor'
 
   const [search, setSearch]     = useState('')
-  const [children, setChildren] = useState(() => {
-    try { return JSON.parse(localStorage.getItem('tot_children') || '[]') } catch { return [] }
-  })
+  const [children, setChildren] = useState([])
   const [showForm, setShowForm] = useState(false)
   const [noteOpen, setNoteOpen] = useState(null)
   const [noteDraft, setNoteDraft] = useState('')
-  const [notes, setNotes]       = useState(() => {
-    try { return JSON.parse(localStorage.getItem('tot_session_notes') || '{}') } catch { return {} }
-  })
+  const [notes, setNotes]       = useState({})  // { code: [{date, text}] }
   const [todos, setTodos]       = useState(INITIAL_TODOS)
-  const [sessionLog, setSessionLog] = useState({}) // { code: 'attended' | 'missed' }
+  const [sessionLog, setSessionLog] = useState({})
+  const [saving, setSaving]     = useState(false)
 
   // New referral form state
   const [newInitials, setNewInitials]     = useState('')
@@ -67,13 +65,20 @@ export default function Caseload() {
   const [newYoungCarer, setNewYoungCarer]     = useState('Unknown')
   const [newReferralNotes, setNewReferralNotes] = useState('')
 
-  useEffect(() => {
-    localStorage.setItem('tot_children', JSON.stringify(children))
-  }, [children])
+  // Load children + notes from Supabase when school changes
+  const loadData = useCallback(async () => {
+    if (!selectedSchoolId) return
+    const kids = await getChildren(selectedSchoolId)
+    setChildren(kids)
+    // Load notes for each child
+    const notesMap = {}
+    await Promise.all(kids.map(async c => {
+      notesMap[c.code] = await getNotes(c.code)
+    }))
+    setNotes(notesMap)
+  }, [selectedSchoolId])
 
-  useEffect(() => {
-    localStorage.setItem('tot_session_notes', JSON.stringify(notes))
-  }, [notes])
+  useEffect(() => { loadData() }, [loadData])
 
   const schoolChildren = children.filter(c => c.schoolId === selectedSchoolId)
   const filtered = schoolChildren.filter(c => {
@@ -91,8 +96,9 @@ export default function Caseload() {
   const notesDue          = schoolChildren.filter(c => c.status === 'active' && !(notes[c.code]?.length)).length
   const disclosuresCount  = todos.filter(t => t.title.toLowerCase().includes('disclosure') && !t.done).length
 
-  const changeStatus = (code, newSt) => {
+  const changeStatus = async (code, newSt) => {
     setChildren(prev => prev.map(c => c.code === code ? { ...c, status: newSt } : c))
+    await updateChild(code, { status: newSt })
   }
 
   const signOff = (code, outcome) => {
@@ -104,44 +110,35 @@ export default function Caseload() {
     setNoteDraft('')
   }
 
-  const saveNote = (code) => {
+  const saveNote = async (code) => {
     if (!noteDraft.trim()) return
-    const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
-    setNotes(prev => ({
-      ...prev,
-      [code]: [{ date: today, text: noteDraft.trim() }, ...(prev[code] || [])],
-    }))
+    const note = await addNote(code, selectedSchoolId, noteDraft.trim())
+    setNotes(prev => ({ ...prev, [code]: [note, ...(prev[code] || [])] }))
     setNoteDraft('')
     setNoteOpen(null)
   }
 
-  const addReferral = () => {
+  const addReferral = async () => {
     if (!newInitials.trim() || !newAge) return
-    const schoolCode = selectedSchool?.codePrefix || makeSchoolCode(selectedSchool?.name || 'SCH')
+    setSaving(true)
+    const schoolCode = makeSchoolCode(selectedSchool?.name || 'SCH')
     const childLetters = newInitials.replace(/[^a-zA-Z]/g, '').toUpperCase().slice(0, 2).padEnd(2, 'X')
     const base = `${schoolCode}-${childLetters}`
     const dupes = children.filter(c => c.code === base || new RegExp(`^${base}-\\d+$`).test(c.code))
     const finalCode = dupes.length === 0 ? base : `${base}-${dupes.length + 1}`
     const newChild = {
-      code: finalCode,
+      code: finalCode, schoolId: selectedSchoolId,
       initials: newInitials.trim().toUpperCase(),
-      year: newYear,
-      age: parseInt(newAge),
-      issue: newIssue,
-      session: 0,
-      total: parseInt(newSessions) || 8,
-      status: newStatus,
-      send: newSend,
-      consent: newConsent,
-      gender: newGender,
-      ethnicity: newEthnicity,
-      pupilPremium: newPupilPremium,
-      lookedAfter: newLookedAfter,
-      youngCarer: newYoungCarer,
-      referralNotes: newReferralNotes,
-      schoolId: selectedSchoolId,
+      year: newYear, age: parseInt(newAge), issue: newIssue,
+      additional: newAdditional, session: 0, total: parseInt(newSessions) || 8,
+      status: newStatus, send: newSend, consent: newConsent,
+      gender: newGender, ethnicity: newEthnicity,
+      pupilPremium: newPupilPremium, lookedAfter: newLookedAfter, youngCarer: newYoungCarer,
+      referredBy: newReferred, referralNotes: newReferralNotes,
     }
+    await upsertChild(newChild)
     setChildren(prev => [newChild, ...prev])
+    setSaving(false)
     setShowForm(false)
     setNewInitials(''); setNewAge(''); setNewReferred(''); setNewAdditional('')
     setNewSend('Unknown'); setNewConsent('Yes'); setNewStatus('active')
@@ -377,7 +374,9 @@ export default function Caseload() {
           </div>
 
           <div className="flex gap-3">
-            <button className="btn-primary text-sm px-5 py-2 rounded-xl" onClick={addReferral}>Add to caseload</button>
+            <button className="btn-primary text-sm px-5 py-2 rounded-xl" onClick={addReferral} disabled={saving}>
+              {saving ? 'Saving…' : 'Add to caseload'}
+            </button>
             <button className="btn-outline text-sm px-5 py-2 rounded-xl" onClick={() => setShowForm(false)}>Cancel</button>
           </div>
         </div>

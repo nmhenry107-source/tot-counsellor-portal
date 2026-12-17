@@ -27,9 +27,13 @@ export default function Evaluations() {
     })
   }
 
-  const children = (() => {
-    try { return JSON.parse(localStorage.getItem('tot_children') || '[]') } catch { return [] }
-  })().filter(c => c.schoolId === selectedSchoolId)
+  const [children, setChildren] = useState([])
+  useEffect(() => {
+    if (!selectedSchoolId) return
+    import('../../lib/children').then(({ getChildren }) =>
+      getChildren(selectedSchoolId).then(setChildren)
+    )
+  }, [selectedSchoolId])
 
   const load = async () => {
     const { data } = await listEvaluations({ schoolId: selectedSchoolId })
