@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { X } from 'lucide-react'
+import { supabase } from '../../lib/supabase'
 
 const SUPABASE_URL     = 'https://pnmrpazsxcovzsgwwhfz.supabase.co'
 const SUPABASE_FN_URL  = `${SUPABASE_URL}/functions/v1/send-counsellor-invite`
@@ -26,6 +27,7 @@ function mergeByEmail(a, b) {
 export default function AdminCounsellors() {
   const [inviteCounsellors, setInviteCounsellors] = useState([])
   const [recCounsellors,    setRecCounsellors]    = useState(() => getStored('tot_placed_counsellors', []))
+  const [schoolsByEmail,    setSchoolsByEmail]    = useState({})
   const [loading,  setLoading]  = useState(true)
   const [expanded, setExpanded] = useState(null)
   const [editing,  setEditing]  = useState(null)   // counsellor id being edited
@@ -39,13 +41,24 @@ export default function AdminCounsellors() {
   const [fsending, setFsending] = useState(false)
   const [ferror,   setFerror]   = useState('')
 
-  // Fetch invited counsellors from Supabase on every mount (picks up completed onboarding)
+  // Fetch invited counsellors + school assignments from Supabase
   useEffect(() => {
-    fetch(`${SUPABASE_URL}/rest/v1/counsellor_invites?order=created_at.desc`, {
-      headers: { 'apikey': SUPABASE_ANON_KEY, 'Authorization': `Bearer ${SUPABASE_ANON_KEY}` }
-    })
-      .then(r => r.json())
-      .then(rows => {
+    Promise.all([
+      fetch(`${SUPABASE_URL}/rest/v1/counsellor_invites?order=created_at.desc`, {
+        headers: { 'apikey': SUPABASE_ANON_KEY, 'Authorization': `Bearer ${SUPABASE_ANON_KEY}` }
+      }).then(r => r.json()),
+      supabase ? supabase.from('schools').select('id, name, counsellor_email').then(({ data }) => data || []) : Promise.resolve([]),
+    ])
+      .then(([rows, schoolRows]) => {
+        // Build email → school names map
+        const byEmail = {}
+        schoolRows.forEach(s => {
+          if (s.counsellor_email) {
+            if (!byEmail[s.counsellor_email]) byEmail[s.counsellor_email] = []
+            byEmail[s.counsellor_email].push(s.name)
+          }
+        })
+        setSchoolsByEmail(byEmail)
         setInviteCounsellors(rows.map(r => ({
           id:            r.id,
           source:        'invite',
@@ -79,9 +92,11 @@ export default function AdminCounsellors() {
 
   const counsellors = mergeByEmail(inviteCounsellors, recCounsellors)
 
-  // Build assigned-schools lookup
-  const schools = getStored('tot_schools', [])
-  const assignedSchools = (counsellorId) => schools.filter(s => s.counsellorId === counsellorId)
+  // Build assigned-schools lookup from Supabase data
+  const assignedSchools = (counsellor) => {
+    const names = schoolsByEmail[counsellor.email] || []
+    return names.map(n => ({ name: n }))
+  }
 
   const openForm = () => { setFname(''); setFemail(''); setFinvited(false); setFerror(''); setShowForm(true) }
 
@@ -239,7 +254,7 @@ export default function AdminCounsellors() {
                   <div className="text-xs mt-0.5" style={{ color: '#a0998f' }}>DBS: {c.dbsNumber}{c.dbsExpiry !== '—' ? ` (expires ${c.dbsExpiry})` : ''}</div>
                 )}
                 {(() => {
-                  const mySchools = assignedSchools(c.id)
+                  const mySchools = assignedSchools(c)
                   return mySchools.length > 0 ? (
                     <div className="text-xs mt-1" style={{ color: '#3a7d44', fontWeight: 500 }}>
                       📍 {mySchools.map(s => s.name).join(', ')}
@@ -368,7 +383,7 @@ export default function AdminCounsellors() {
                   <div className="text-xs font-semibold mb-2" style={{ color: '#2d3d26' }}>Details</div>
                   <div className="space-y-1.5 text-xs">
                     {[
-                      ['Assigned school(s)', (() => { const ms = assignedSchools(c.id); return ms.length ? ms.map(s => s.name).join(', ') : 'None' })()],
+                      ['Assigned school(s)', (() => { const ms = assignedSchools(c); return ms.length ? ms.map(s => s.name).join(', ') : 'None' })()],
                       ['Membership', c.membership],
                       ['Membership No.', c.membershipNo],
                       ['DBS number', c.dbsNumber],

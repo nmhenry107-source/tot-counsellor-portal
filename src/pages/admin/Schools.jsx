@@ -6,10 +6,17 @@ function useCounsellors() {
   const [counsellors, setCounsellors] = useState([])
   useEffect(() => {
     if (!supabase) return
-    supabase.from('counsellor_invites').select('id, name, email').eq('status', 'completed').order('name')
-      .then(({ data }) => {
-        setCounsellors((data || []).map(r => ({ id: r.id, name: r.name, email: r.email })))
+    // Merge counsellor_invites (onboarded counsellors) with counsellors table (assigned counsellors)
+    Promise.all([
+      supabase.from('counsellor_invites').select('name, email').eq('status', 'completed'),
+      supabase.from('counsellors').select('name, email'),
+    ]).then(([{ data: inv }, { data: placed }]) => {
+      const map = {}
+      ;[...(inv || []), ...(placed || [])].forEach(r => {
+        if (r.email && !map[r.email]) map[r.email] = r.name
       })
+      setCounsellors(Object.entries(map).map(([email, name]) => ({ email, name })))
+    })
   }, [])
   return counsellors
 }
