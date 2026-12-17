@@ -25,7 +25,18 @@ const makeSchoolCode = (name) => {
   return name.replace(/[^a-zA-Z]/g, '').toUpperCase().slice(0, 3) || 'SCH'
 }
 
-const PACKAGES     = ['Half day · 3 children', 'Full day · 5 children', '1.5 days · 8 children', '2 days · 10 children']
+const PACKAGES = [
+  'Half day · 3 sessions',
+  'Full day · 5 sessions',
+  '1.5 days · 8 sessions',
+  '2 days · 10 sessions',
+  '2.5 days · 13 sessions',
+  '3 days · 15 sessions',
+  '3.5 days · 18 sessions',
+  '4 days · 20 sessions',
+  '4.5 days · 23 sessions',
+  '5 days · 25 sessions',
+]
 const TYPES        = ['Primary', 'Secondary', 'Through school', 'Special', 'Independent']
 const STATUSES     = ['Active', 'Onboarding', 'Paused']
 const TERM_OPTIONS = ['Autumn 2026', 'Spring 2027', 'Summer 2027', 'Autumn 2027']
@@ -125,7 +136,7 @@ export default function AdminSchools() {
   // School add/edit form state
   const [fname, setFname]     = useState('')
   const [ftype, setFtype]     = useState('Primary')
-  const [fpkg, setFpkg]       = useState('Half day · 3 children')
+  const [fpkg, setFpkg]       = useState('Half day · 3 sessions')
   const [fstatus, setFstatus] = useState('Onboarding')
   const [femail, setFemail]   = useState('')  // counsellor email
   const [fdsl, setFdsl]       = useState('')
@@ -169,7 +180,7 @@ export default function AdminSchools() {
 
   const openAdd = () => {
     setEditId(null)
-    setFname(''); setFtype('Primary'); setFpkg('Half day · 3 children')
+    setFname(''); setFtype('Primary'); setFpkg('Half day · 3 sessions')
     setFstatus('Onboarding'); setFemail(''); setFdsl('')
     setShowForm(true)
   }
