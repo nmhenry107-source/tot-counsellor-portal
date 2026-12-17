@@ -7,6 +7,7 @@ const SCHOOL_NAV = [
   { label: 'Caseload',    to: '/counsellorportal/counsellor/caseload' },
   { label: 'Disclosures', to: '/counsellorportal/counsellor/disclosures' },
   { label: 'Assessments', to: '/counsellorportal/counsellor/assessments' },
+  { label: 'Evaluations', to: '/counsellorportal/counsellor/evaluations' },
 ]
 
 const ADMIN_NAV = [
@@ -16,6 +17,7 @@ const ADMIN_NAV = [
   { label: 'Recruitment',    to: '/counsellorportal/admin/recruitment' },
   { label: 'Disclosures',    to: '/counsellorportal/admin/disclosures' },
   { label: 'Impact reports', to: '/counsellorportal/admin/reports' },
+  { label: 'Child feedback', to: '/counsellorportal/admin/feedback' },
   { label: 'Export data',    to: '/counsellorportal/admin/export' },
 ]
 

@@ -18,6 +18,7 @@ import Assessments          from './pages/counsellor/Assessments'
 import AssessmentForm       from './pages/counsellor/AssessmentForm'
 import AssessmentResults    from './pages/counsellor/AssessmentResults'
 import Supervision          from './pages/counsellor/Supervision'
+import Evaluations          from './pages/counsellor/Evaluations'
 
 // Admin
 import AdminDashboard   from './pages/admin/Dashboard'
@@ -27,6 +28,7 @@ import AdminCounsellors from './pages/admin/Counsellors'
 import AdminDisclosures from './pages/admin/Disclosures'
 import AdminReports     from './pages/admin/Reports'
 import ExportData       from './pages/admin/ExportData'
+import ChildFeedback    from './pages/admin/ChildFeedback'
 
 
 function ProtectedRoute({ children, roles }) {
@@ -94,6 +96,7 @@ export default function App() {
               <Route path="assessments/:code/questions"       element={<AssessmentForm />} />
               <Route path="assessments/:code/results"         element={<AssessmentResults />} />
               <Route path="supervision"               element={<Supervision />} />
+              <Route path="evaluations"               element={<Evaluations />} />
               <Route path="*"                         element={<Navigate to="/counsellorportal/counsellor/caseload" replace />} />
             </Routes>
           </Layout>
@@ -113,6 +116,7 @@ export default function App() {
               <Route path="disclosures" element={<AdminDisclosures />} />
               <Route path="reports"     element={<AdminReports />} />
               <Route path="export"      element={<ExportData />} />
+              <Route path="feedback"    element={<ChildFeedback />} />
               <Route path="*"           element={<Navigate to="/counsellorportal/admin/overview" replace />} />
             </Routes>
           </Layout>
